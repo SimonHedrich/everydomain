@@ -20,11 +20,12 @@ Third-party TLD sites all copy from these, with their own lag and errors.
 | Field | Source | Refresh |
 | --- | --- | --- |
 | List of all TLDs | [IANA tlds-alpha-by-domain.txt](https://data.iana.org/TLD/tlds-alpha-by-domain.txt) | daily |
-| gTLD operator, operator country, delegation date, brand flag, removal, IDN (`uLabel`) | [ICANN gtlds.json](https://www.icann.org/resources/registries/gtlds/v2/gtlds.json) | daily |
-| ccTLD manager, type, created | [IANA root zone database](https://www.iana.org/domains/root/db) pages (`/domains/root/db/<tld>.html`) | monthly |
-| RDAP server per TLD | [IANA RDAP bootstrap](https://data.iana.org/rdap/dns.json) | monthly |
+| Every string IANA lists (incl. retired, reserved), status, type, manager, script | [IANA root zone database](https://www.iana.org/domains/root/db) index | daily |
+| Category, manager country, website, WHOIS, delegation state and its date, IANA reports (establishment, delegation, transfer, revocation, with dates) | IANA root zone database pages (`/domains/root/db/<tld>.html`) | monthly |
+| gTLD operator, operator country, contract and delegation date, brand flag, removal, IDN (`uLabel`) | [ICANN gtlds.json](https://www.icann.org/resources/registries/gtlds/v2/gtlds.json) | daily |
+| RDAP server per TLD | [IANA RDAP bootstrap](https://data.iana.org/rdap/dns.json) | daily |
 | Parent company of each operator | manual mapping (`data/` file, top ~30 entities cover most TLDs) | by hand |
-| Registrations per gTLD | ICANN monthly registry reports: `https://www.icann.org/sites/default/files/mrr/<tld>/<tld>-transactions-YYYYMM-en.csv`, row `Totals`, column `total-domains`. Published 3 months late. | monthly |
+| Registrations per gTLD | ICANN monthly registry reports: `https://www.icann.org/sites/default/files/mrr/<tld>/<tld>-transactions-YYYYMM-en.csv`, row `Totals`: `total-domains`, plus the month's adds, renews, deletes and the number of registrars holding names. Published ~3 months late; a missing month redirects instead of returning 404. | monthly |
 | Registrations per ccTLD | registry statistics pages, CENTR, DNIB | quarterly, by hand |
 | Default prices | [Porkbun pricing API](https://porkbun.com/llms/pricing) `GET https://api.porkbun.com/api/json/v3/pricing/get` – no key, ~915 TLDs. More registrars later. | daily |
 | Popularity | [Cloudflare Radar](https://developers.cloudflare.com/api/resources/radar/subresources/tlds) DNS magnitude (free API token); share of the [Tranco](https://tranco-list.eu/) top 1 M | weekly |
@@ -45,7 +46,19 @@ daily counts (approval per registry; terms forbid republishing contents, counts 
 | ICANN reports, full history since 2014 | ~170,000 files, ~10 GB – fetch once, slowly, keep only totals |
 | Built dataset | ~1 MB JSON, ~150 KB gzipped |
 
-Raw files are thrown away after parsing; only `data/out/` is kept.
+None of the source data is committed: it's public, and anyone can fetch it with the pipeline
+([pipeline/README.md](../pipeline/README.md)). Downloads stay in the git-ignored `data/raw/`
+as a fetch cache; ICANN report CSVs aren't stored at all, only their totals. Only the merged
+dataset in `data/out/` is committed.
+
+## Parsed files (`data/interim/`, git-ignored)
+
+| File | Content |
+| --- | --- |
+| `iana.json` | every string in the IANA root zone database with the fields above |
+| `icann-gtlds.json` | every gTLD in ICANN's `gtlds.json`, renamed to snake case |
+| `icann-registrations.json` | totals per active gTLD for one report month; `missing` lists TLDs ICANN has no report for, `not_fetched` those a run hasn't reached yet |
+
 
 ## Caveats
 
@@ -54,3 +67,9 @@ Raw files are thrown away after parsing; only `data/out/` is kept.
 - **Operators change.** TLDs get sold and reassigned; refresh the parent mapping regularly.
 - **Prices are USD** from the APIs; convert with a dated rate.
 - **Be polite:** one request at a time with a pause, a descriptive User-Agent, cache everything.
+  icann.org's `robots.txt` asks for a 10 s crawl delay, so one month of reports takes ~3 h.
+- **No creation date for old TLDs.** IANA pages give the date of the current delegation state
+  ("Delegated since …") only where IANA has one, mostly for TLDs delegated since ~2000;
+  older ccTLDs like .de have none. The dated IANA reports fill some gaps.
+- **IANA pages hold contacts** (names, phone numbers, addresses); the pipeline keeps only the
+  manager's organisation name and country.

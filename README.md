@@ -5,7 +5,8 @@ explorable 3D map. Each ending is a star, sized by how many domains are register
 grouped by the company that runs it. Click one for its owner, prices, restrictions and history;
 click a company to see everything it runs.
 
-Status: setting up. Nothing is built yet – see [docs/roadmap.md](docs/roadmap.md).
+Status: early. The pipeline fetches the IANA and ICANN data; no site yet – see
+[docs/roadmap.md](docs/roadmap.md).
 
 ## Why
 
@@ -20,12 +21,23 @@ contracts and monthly registry reports. Prices come from registrars' public pric
 number on the site carries its source and date. Full list and limits:
 [docs/data-sources.md](docs/data-sources.md).
 
+The source data isn't in this repository – it's all public. To fetch it yourself (needs
+[uv](https://docs.astral.sh/uv/)):
+
+```sh
+cd pipeline
+uv run everydomain-pipeline
+```
+
+Steps, run times and output files: [pipeline/README.md](pipeline/README.md).
+
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `pipeline/` | Python (uv) project: fetches the sources, builds the dataset |
 | `data/raw/` | raw downloads (git-ignored, re-fetchable) |
+| `data/interim/` | each source parsed into JSON (git-ignored, rebuilt by the pipeline) |
 | `data/out/` | built dataset the site reads (committed – its history is the price/size history) |
 | `docs/` | brief, data sources, decisions, roadmap |
 

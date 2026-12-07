@@ -9,7 +9,9 @@
 - **Static site, no backend.** The dataset is ~1 MB, so it ships with the site; nothing to run
   or secure. Rebuilt by a scheduled job.
 - **Built dataset committed to git.** Its history becomes price and size history for free.
-- **Raw downloads not committed.** Re-fetchable, and too big (ICANN reports ~100 MB/month).
+- **Source data not committed** – neither raw downloads (`data/raw/`) nor the per-source
+  parsed files (`data/interim/`). All of it is public and re-fetchable with the pipeline, and
+  it's big (ICANN reports ~100 MB/month). Only the merged dataset in `data/out/` goes in git.
 
 ## Open
 

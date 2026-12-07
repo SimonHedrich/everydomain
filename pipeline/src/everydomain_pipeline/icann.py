@@ -1,0 +1,216 @@
+"""ICANN: gTLD contracts and monthly registry reports.
+
+Sources:
+
+- ``gtlds.json`` – every gTLD with a registry agreement: operator, operator country,
+  contract and delegation dates, brand flag (Specification 13), removal;
+- monthly registry transaction reports, one CSV per gTLD and month, published about three
+  months late. Only the ``Totals`` row and the number of registrars are kept.
+
+ICANN's robots.txt asks for 10 s between requests, so one month of reports (~1,100 files)
+takes about three hours. The step is resumable: totals are cached per TLD and month in
+``data/raw/icann/mrr-totals.json``, so an interrupted
+run continues where it stopped and a re-run only fetches what's missing.
+
+Output: ``data/interim/icann-gtlds.json`` and ``data/interim/icann-registrations.json``.
+"""
+
+import csv
+import io
+import logging
+from datetime import UTC, date, datetime, timedelta
+
+from .fetch import Fetcher, NotFound
+from .paths import INTERIM_DIR, RAW_DIR
+from .store import read_json, write_json
+
+log = logging.getLogger(__name__)
+
+GTLDS_URL = "https://www.icann.org/resources/registries/gtlds/v2/gtlds.json"
+REPORT_URL = (
+    "https://www.icann.org/sites/default/files/mrr/{tld}/{tld}-transactions-{yyyymm}-en.csv"
+)
+
+RAW = RAW_DIR / "icann"
+TOTALS_CACHE = RAW / "mrr-totals.json"
+GTLDS_OUT = INTERIM_DIR / "icann-gtlds.json"
+REGISTRATIONS_OUT = INTERIM_DIR / "icann-registrations.json"
+
+GTLDS_MAX_AGE = timedelta(hours=12)
+MISSING_RETRY_AFTER = timedelta(days=7)
+"""A report that was missing is asked for again after this long."""
+PROBE_TLD = "xyz"
+"""Large, long-lived gTLD used to find the newest published month."""
+SAVE_EVERY = 20
+
+
+def run_gtlds(fetcher: Fetcher) -> list[dict]:
+    """Fetch ``gtlds.json`` (cached), write ``data/interim/icann-gtlds.json``, return the gTLDs."""
+    resp = fetcher.get(GTLDS_URL, RAW / "gtlds.json", GTLDS_MAX_AGE)
+    data = read_json(resp.path)
+    gtlds = sorted((parse_gtld(g) for g in data["gTLDs"]), key=lambda g: g["tld"])
+    write_json(
+        GTLDS_OUT,
+        {
+            "source": {"name": "ICANN", "url": GTLDS_URL},
+            "as_of": data["updatedOn"][:10],
+            "gtlds": gtlds,
+        },
+    )
+    log.info("ICANN: %d gTLDs, wrote %s", len(gtlds), GTLDS_OUT)
+    return gtlds
+
+
+def parse_gtld(g: dict) -> dict:
+    """Map one ``gtlds.json`` record to the dataset's field names."""
+    return {
+        "tld": g["gTLD"].lower(),
+        "unicode": g["uLabel"],
+        "operator": g["registryOperator"],
+        "operator_country": g["registryOperatorCountryCode"],
+        "application_id": g["applicationId"],
+        "contract_signed": g["dateOfContractSignature"],
+        "contract_terminated": g["contractTerminated"],
+        "delegated": g["delegationDate"],
+        "removed": g["removalDate"],
+        "brand": g["specification13"],
+        "third_level_registration": g["thirdOrLowerLevelRegistration"],
+    }
+
+
+def run_reports(
+    fetcher: Fetcher, gtlds: list[dict], month: str | None = None, limit: int | None = None
+) -> None:
+    """Fetch one month of registry report totals and write ``icann-registrations.json``.
+
+    ``month`` is ``YYYY-MM``; by default the newest month ICANN has published. Covers every
+    gTLD that is delegated and not removed. ``limit`` caps the number of downloads (testing).
+    """
+    cache = read_json(TOTALS_CACHE, {})
+    if month is None:
+        month = latest_month(fetcher, cache)
+    log.info("ICANN reports: month %s", month)
+    totals = cache.setdefault(month, {})
+
+    active = [
+        g["tld"]
+        for g in gtlds
+        if g["delegated"] and not g["removed"] and not g["contract_terminated"]
+    ]
+    todo = [t for t in active if _needs_fetch(totals.get(t))]
+    if limit is not None:
+        todo = todo[:limit]
+    log.info(
+        "ICANN reports: %d active gTLDs, %d to fetch (~%.0f min)",
+        len(active),
+        len(todo),
+        len(todo) * 10 / 60,
+    )
+
+    try:
+        for i, tld in enumerate(todo, 1):
+            url = REPORT_URL.format(tld=tld, yyyymm=month.replace("-", ""))
+            try:
+                totals[tld] = parse_report(fetcher.get_bytes(url).decode("utf-8-sig"))
+            except NotFound:
+                totals[tld] = {"missing": date.today().isoformat()}
+            except ValueError as e:
+                log.warning("ICANN reports: .%s: %s", tld, e)
+                totals[tld] = {"missing": date.today().isoformat()}
+            if i % SAVE_EVERY == 0:
+                write_json(TOTALS_CACHE, cache)
+                log.info("ICANN reports: %d/%d", i, len(todo))
+    finally:
+        write_json(TOTALS_CACHE, cache)
+
+    found = {t: totals[t] for t in active if t in totals and "missing" not in totals[t]}
+    missing = sorted(t for t in active if "missing" in totals.get(t, {}))
+    pending = sorted(t for t in active if t not in totals)
+    write_json(
+        REGISTRATIONS_OUT,
+        {
+            "source": {"name": "ICANN monthly registry reports", "url": REPORT_URL},
+            "month": month,
+            "as_of": month_end(month),
+            "tlds": found,
+            "missing": missing,
+            "not_fetched": pending,
+        },
+    )
+    log.info(
+        "ICANN reports: %d with totals, %d not published, %d not fetched yet, wrote %s",
+        len(found),
+        len(missing),
+        len(pending),
+        REGISTRATIONS_OUT,
+    )
+
+
+def parse_report(text: str) -> dict:
+    """Parse a transactions report CSV into totals for the TLD.
+
+    Returns ``total_domains`` (registered names at month end), ``registrars`` (registrars
+    holding at least one name), and the month's ``adds``, ``renews`` and ``deletes``.
+    """
+    rows = list(csv.DictReader(io.StringIO(text)))
+    total = next((r for r in rows if r.get("registrar-name") == "Totals"), None)
+    if total is None:
+        raise ValueError("no Totals row")
+
+    def num(row: dict, key: str) -> int:
+        value = (row.get(key) or "").strip()
+        return int(value) if value.isdigit() else 0
+
+    def sum_cols(prefix: str) -> int:
+        return sum(num(total, k) for k in total if k and k.startswith(prefix))
+
+    return {
+        "total_domains": num(total, "total-domains"),
+        "registrars": sum(1 for r in rows if r is not total and num(r, "total-domains") > 0),
+        "adds": sum_cols("net-adds-"),
+        "renews": sum_cols("net-renews-"),
+        "deletes": num(total, "deleted-domains-grace") + num(total, "deleted-domains-nograce"),
+    }
+
+
+def latest_month(fetcher: Fetcher, cache: dict) -> str:
+    """Return the newest month (``YYYY-MM``) for which ICANN has published reports.
+
+    Probes :data:`PROBE_TLD`, starting two months back (reports appear ~3 months late).
+    """
+    today = datetime.now(UTC).date()
+    for back in range(2, 8):
+        month = _shift_month(today, -back)
+        if "total_domains" in cache.get(month, {}).get(PROBE_TLD, {}):
+            return month
+        url = REPORT_URL.format(tld=PROBE_TLD, yyyymm=month.replace("-", ""))
+        try:
+            cache.setdefault(month, {})[PROBE_TLD] = parse_report(
+                fetcher.get_bytes(url).decode("utf-8-sig")
+            )
+            return month
+        except NotFound:
+            log.info("ICANN reports: %s not published yet", month)
+    raise RuntimeError("no ICANN monthly report found in the last 7 months")
+
+
+def month_end(month: str) -> str:
+    """Return the last day of ``YYYY-MM`` as an ISO date (reports count at month end)."""
+    y, m = map(int, month.split("-"))
+    first_next = date(y + (m == 12), m % 12 + 1, 1)
+    return (first_next - timedelta(days=1)).isoformat()
+
+
+def _shift_month(d: date, months: int) -> str:
+    """Return ``YYYY-MM`` of ``d`` shifted by ``months``."""
+    index = d.year * 12 + d.month - 1 + months
+    return f"{index // 12:04d}-{index % 12 + 1:02d}"
+
+
+def _needs_fetch(entry: dict | None) -> bool:
+    """Return True if a totals entry is absent, or a "missing" mark due for a retry."""
+    if entry is None:
+        return True
+    if "missing" not in entry:
+        return False
+    return date.today() - date.fromisoformat(entry["missing"]) >= MISSING_RETRY_AFTER
