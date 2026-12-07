@@ -25,7 +25,7 @@ Third-party TLD sites all copy from these, with their own lag and errors.
 | List of all TLDs | [IANA tlds-alpha-by-domain.txt](https://data.iana.org/TLD/tlds-alpha-by-domain.txt) | daily |
 | Every string IANA lists (incl. retired, reserved), status, type, manager, script | [IANA root zone database](https://www.iana.org/domains/root/db) index | daily |
 | Category, manager country, website, WHOIS, delegation state and its date, IANA reports (establishment, delegation, transfer, revocation, with dates) | IANA root zone database pages (`/domains/root/db/<tld>.html`) | monthly |
-| gTLD operator, operator country, contract and delegation date, brand flag, removal, IDN (`uLabel`) | [ICANN gtlds.json](https://www.icann.org/resources/registries/gtlds/v2/gtlds.json) | daily |
+| gTLD operator, contract and delegation date, brand flag, removal, IDN (`uLabel`) | [ICANN gtlds.json](https://www.icann.org/resources/registries/gtlds/v2/gtlds.json) | daily |
 | RDAP server per TLD | [IANA RDAP bootstrap](https://data.iana.org/rdap/dns.json) | daily |
 | Parent company of each operator | manual mapping (`data/` file, top ~30 entities cover most TLDs) | by hand |
 | Registrations per gTLD | ICANN monthly registry reports: `https://www.icann.org/sites/default/files/mrr/<tld>/<tld>-transactions-YYYYMM-en.csv`, row `Totals`: `total-domains`, plus the month's adds, renews, deletes and the number of registrars holding names. Published ~3 months late; a missing month redirects instead of returning 404. | monthly |
@@ -74,5 +74,9 @@ dataset in `data/out/` is committed.
 - **No creation date for old TLDs.** IANA pages give the date of the current delegation state
   ("Delegated since …") only where IANA has one, mostly for TLDs delegated since ~2000;
   older ccTLDs like .de have none. The dated IANA reports fill some gaps.
+- **ICANN's operator country is empty.** `registryOperatorCountryCode` in gtlds.json is null for
+  every gTLD; the country comes from the manager address on the IANA page.
+- **"Brand" (Specification 13) is a contract clause, not a policy.** A few flagged TLDs are open
+  to everyone, e.g. .sbs with 1.2 M domains.
 - **IANA pages hold contacts** (names, phone numbers, addresses); the pipeline keeps only the
   manager's organisation name and country.

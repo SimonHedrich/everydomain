@@ -88,13 +88,13 @@ One JSON file with every gTLD that has, or had, a registry agreement: 1,276 entr
 | `gTLD` | `tld` |
 | `uLabel` | `unicode` |
 | `registryOperator` | `operator` |
-| `registryOperatorCountryCode` | `operator_country` |
+| `registryOperatorCountryCode` | `operator_country` (empty for every gTLD as of Dec 2026; IANA's `manager_country` has it) |
 | `applicationId` | `application_id` |
 | `dateOfContractSignature` | `contract_signed` |
 | `contractTerminated` | `contract_terminated` |
 | `delegationDate` | `delegated` |
 | `removalDate` | `removed` |
-| `specification13` (brand TLD) | `brand` |
+| `specification13` (brand TLD) | `brand` (null for 157 gTLDs, mostly removed ones) |
 | `thirdOrLowerLevelRegistration` | `third_level_registration` |
 
 ## ICANN → `data/interim/icann-registrations.json`
