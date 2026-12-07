@@ -1,0 +1,21 @@
+# data
+data/raw/*
+!data/raw/.gitkeep
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# node (frontend, later)
+node_modules/
+dist/
+.astro/
+.svelte-kit/
+
+# env and OS
+.env
+.env.*
+.DS_Store

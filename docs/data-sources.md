@@ -1,0 +1,56 @@
+# Data sources
+
+## Ground truth
+
+Third-party TLD sites all copy from these, with their own lag and errors.
+
+- **Which TLDs exist, who manages each:** IANA root zone.
+- **gTLD operator and contract terms:** ICANN registry agreements (brand = Specification 13,
+  community = Specification 12). ccTLDs have no ICANN contract; the registry is the only source.
+- **Registered domains:** the registry. For gTLDs published through ICANN's monthly reports;
+  for ccTLDs only if the registry publishes statistics.
+- **Wholesale price:** the registry's registry–registrar agreement, mostly confidential.
+  Public only where ICANN caps it (.com, .net, .org) or the registry publishes a price list.
+- **Retail price:** each registrar sets its own; there is no single "price".
+- **No ground truth at all:** visitors per TLD, aftermarket sales, restriction categories
+  (prose policies that someone has to classify).
+
+## Sources per field
+
+| Field | Source | Refresh |
+| --- | --- | --- |
+| List of all TLDs | [IANA tlds-alpha-by-domain.txt](https://data.iana.org/TLD/tlds-alpha-by-domain.txt) | daily |
+| gTLD operator, operator country, delegation date, brand flag, removal, IDN (`uLabel`) | [ICANN gtlds.json](https://www.icann.org/resources/registries/gtlds/v2/gtlds.json) | daily |
+| ccTLD manager, type, created | [IANA root zone database](https://www.iana.org/domains/root/db) pages (`/domains/root/db/<tld>.html`) | monthly |
+| RDAP server per TLD | [IANA RDAP bootstrap](https://data.iana.org/rdap/dns.json) | monthly |
+| Parent company of each operator | manual mapping (`data/` file, top ~30 entities cover most TLDs) | by hand |
+| Registrations per gTLD | ICANN monthly registry reports: `https://www.icann.org/sites/default/files/mrr/<tld>/<tld>-transactions-YYYYMM-en.csv`, row `Totals`, column `total-domains`. Published 3 months late. | monthly |
+| Registrations per ccTLD | registry statistics pages, CENTR, DNIB | quarterly, by hand |
+| Default prices | [Porkbun pricing API](https://porkbun.com/llms/pricing) `GET https://api.porkbun.com/api/json/v3/pricing/get` – no key, ~915 TLDs. More registrars later. | daily |
+| Popularity | [Cloudflare Radar](https://developers.cloudflare.com/api/resources/radar/subresources/tlds) DNS magnitude (free API token); share of the [Tranco](https://tranco-list.eu/) top 1 M | weekly |
+| Restrictions | brand flag from ICANN; the rest from registry policy pages, classified by hand | by hand |
+| IDN / script | `xn--` prefix, `uLabel` | daily |
+
+Optional later: ICANN [CZDS](https://www.icann.org/resources/registries/czds) zone files for
+daily counts (approval per registry; terms forbid republishing contents, counts only).
+
+## Volume (measured Dec 2026)
+
+| Source | Size |
+| --- | --- |
+| IANA TLD list | 10 KB |
+| ICANN gtlds.json | 560 KB |
+| IANA root DB pages | ~13 KB × 1,435 ≈ 19 MB |
+| ICANN transaction reports, one month | ≈ 100 MB for 1,114 active gTLDs (1 KB for a brand TLD, ~300 KB for TLDs that list every registrar, 345 KB for .com) |
+| ICANN reports, full history since 2014 | ~170,000 files, ~10 GB – fetch once, slowly, keep only totals |
+| Built dataset | ~1 MB JSON, ~150 KB gzipped |
+
+Raw files are thrown away after parsing; only `data/out/` is kept.
+
+## Caveats
+
+- **Default price ≠ premium price.** Registries charge much more for short or dictionary
+  names, and RDAP reports reserved names as unregistered.
+- **Operators change.** TLDs get sold and reassigned; refresh the parent mapping regularly.
+- **Prices are USD** from the APIs; convert with a dated rate.
+- **Be polite:** one request at a time with a pause, a descriptive User-Agent, cache everything.
