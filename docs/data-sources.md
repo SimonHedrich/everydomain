@@ -1,5 +1,8 @@
 # Data sources
 
+Step-by-step walkthrough with clickable links for every URL and field:
+[sourcing.md](sourcing.md).
+
 ## Ground truth
 
 Third-party TLD sites all copy from these, with their own lag and errors.

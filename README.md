@@ -29,7 +29,8 @@ cd pipeline
 uv run everydomain-pipeline
 ```
 
-Steps, run times and output files: [pipeline/README.md](pipeline/README.md).
+Steps, run times and output files: [pipeline/README.md](pipeline/README.md). Exactly which URL
+each value comes from, with links to click through: [docs/sourcing.md](docs/sourcing.md).
 
 ## Layout
 
