@@ -105,7 +105,8 @@ about three months later. Overview page:
 
 `https://www.icann.org/sites/default/files/mrr/<tld>/<tld>-transactions-<YYYYMM>-en.csv`
 
-Each file is a CSV download with one row per registrar plus a `Totals` row. Examples for
+Each file is a CSV download with one row per registrar plus a `Totals` row (`TOTALS` in
+Verisign's files, e.g. .name). Examples for
 August 2026:
 [.xyz](https://www.icann.org/sites/default/files/mrr/xyz/xyz-transactions-202608-en.csv),
 [.com](https://www.icann.org/sites/default/files/mrr/com/com-transactions-202608-en.csv),

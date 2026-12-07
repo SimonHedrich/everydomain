@@ -30,7 +30,7 @@ when it is stale, so a second run right after the first sends almost no requests
 
 `reports` keeps only per-TLD totals, cached in `data/raw/icann/mrr-totals.json`; the CSVs
 themselves aren't stored. An interrupted run (Ctrl-C, kill) resumes where it stopped. Reports
-missing on ICANN's side are asked for again after a week.
+missing on ICANN's side are asked for again after a week, or right away with `--refresh`.
 
 ## Politeness
 

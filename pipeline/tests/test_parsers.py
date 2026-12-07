@@ -43,6 +43,11 @@ def test_parse_report():
     }
 
 
+def test_parse_report_uppercase_totals():
+    """Verisign's reports label the totals row "TOTALS"."""
+    assert parse_report(REPORT.replace("\nTotals,", "\nTOTALS,"))["total_domains"] == 100
+
+
 def test_parse_tld_list():
     """The header gives the zone version; labels are lowercased."""
     version, tlds = parse_tld_list("# Version 2026120700, Last Updated ...\nCOM\nXN--P1AI\n")

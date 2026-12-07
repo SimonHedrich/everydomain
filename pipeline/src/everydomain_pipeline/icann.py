@@ -84,7 +84,9 @@ def run_reports(
     """Fetch one month of registry report totals and write ``icann-registrations.json``.
 
     ``month`` is ``YYYY-MM``; by default the newest month ICANN has published. Covers every
-    gTLD that is delegated and not removed. ``limit`` caps the number of downloads (testing).
+    gTLD that is delegated and not removed. With ``fetcher.refresh``, reports marked missing
+    are asked for again right away instead of after a week. ``limit`` caps the number of
+    downloads (testing).
     """
     cache = read_json(TOTALS_CACHE, {})
     if month is None:
@@ -97,7 +99,7 @@ def run_reports(
         for g in gtlds
         if g["delegated"] and not g["removed"] and not g["contract_terminated"]
     ]
-    todo = [t for t in active if _needs_fetch(totals.get(t))]
+    todo = [t for t in active if _needs_fetch(totals.get(t), retry_missing=fetcher.refresh)]
     if limit is not None:
         todo = todo[:limit]
     log.info(
@@ -153,7 +155,8 @@ def parse_report(text: str) -> dict:
     holding at least one name), and the month's ``adds``, ``renews`` and ``deletes``.
     """
     rows = list(csv.DictReader(io.StringIO(text)))
-    total = next((r for r in rows if r.get("registrar-name") == "Totals"), None)
+    # Most registries write "Totals", Verisign's files "TOTALS".
+    total = next((r for r in rows if (r.get("registrar-name") or "").lower() == "totals"), None)
     if total is None:
         raise ValueError("no Totals row")
 
@@ -207,10 +210,14 @@ def _shift_month(d: date, months: int) -> str:
     return f"{index // 12:04d}-{index % 12 + 1:02d}"
 
 
-def _needs_fetch(entry: dict | None) -> bool:
-    """Return True if a totals entry is absent, or a "missing" mark due for a retry."""
+def _needs_fetch(entry: dict | None, retry_missing: bool = False) -> bool:
+    """Return True if a totals entry is absent, or a "missing" mark due for a retry.
+
+    ``retry_missing`` retries every "missing" mark regardless of its age.
+    """
     if entry is None:
         return True
     if "missing" not in entry:
         return False
-    return date.today() - date.fromisoformat(entry["missing"]) >= MISSING_RETRY_AFTER
+    age = date.today() - date.fromisoformat(entry["missing"])
+    return retry_missing or age >= MISSING_RETRY_AFTER

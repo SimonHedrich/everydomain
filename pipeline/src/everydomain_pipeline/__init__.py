@@ -29,7 +29,9 @@ def main() -> None:
         "interrupted and resumed.",
     )
     parser.add_argument(
-        "--refresh", action="store_true", help="revalidate every cached download, however fresh"
+        "--refresh",
+        action="store_true",
+        help="revalidate every cached download and retry missing reports, however fresh",
     )
     parser.add_argument(
         "--month", metavar="YYYY-MM", help="report month for 'reports' (default: newest published)"
