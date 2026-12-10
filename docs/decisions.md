@@ -13,8 +13,8 @@
   parsed files (`data/interim/`). All of it is public and re-fetchable with the pipeline, and
   it's big (ICANN reports ~100 MB/month). Only the merged dataset in `data/out/` goes in git.
 - **Hosting: GitHub Pages**, deployed by GitHub Actions from `site/`. Free, HTTPS included,
-  the deploy sits next to the code, and a static site needs nothing more. DNS at Hetzner like
-  the owner's other domains. Setup, records and checks: [hosting.md](hosting.md).
+  the deploy sits next to the code, and a static site needs nothing more. DNS at Hetzner.
+  Setup, records and checks: [hosting.md](hosting.md).
 
 ## Open
 
