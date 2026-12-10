@@ -10,7 +10,8 @@ of every top-level domain.
    a decision without a concrete new reason; if one changes, update that file.
 3. [docs/data-sources.md](docs/data-sources.md) – where each field comes from, volumes,
    caveats; [docs/sourcing.md](docs/sourcing.md) – exact URLs and field mapping.
-4. [docs/roadmap.md](docs/roadmap.md) – what's next.
+4. [docs/hosting.md](docs/hosting.md) – deploy, DNS records, checks.
+5. [docs/roadmap.md](docs/roadmap.md) – what's next.
 
 ## Rules
 

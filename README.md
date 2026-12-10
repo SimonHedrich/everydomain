@@ -40,8 +40,8 @@ each value comes from, with links to click through: [docs/sourcing.md](docs/sour
 | `data/raw/` | raw downloads (git-ignored, re-fetchable) |
 | `data/interim/` | each source parsed into JSON (git-ignored, rebuilt by the pipeline) |
 | `data/out/` | built dataset the site reads (committed – its history is the price/size history) |
-| `docs/` | brief, data sources, decisions, roadmap |
-| `site/` | the website; deployed to GitHub Pages on every push to `main` (placeholder for now) |
+| `docs/` | brief, data sources, decisions, hosting, roadmap |
+| `site/` | the website, live at [everydomain.space](https://everydomain.space) (placeholder for now); deploy and DNS: [docs/hosting.md](docs/hosting.md) |
 
 The frontend isn't chosen yet ([docs/decisions.md](docs/decisions.md)).
 

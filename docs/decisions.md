@@ -12,10 +12,9 @@
 - **Source data not committed** – neither raw downloads (`data/raw/`) nor the per-source
   parsed files (`data/interim/`). All of it is public and re-fetchable with the pipeline, and
   it's big (ICANN reports ~100 MB/month). Only the merged dataset in `data/out/` goes in git.
-- **Hosting: GitHub Pages**, deployed by GitHub Actions from `site/`
-  ([.github/workflows/pages.yml](../.github/workflows/pages.yml)). Free, HTTPS included, the
-  deploy sits next to the code. DNS stays at Hetzner (domain registered at Namecheap): A/AAAA
-  for `@` → GitHub Pages, `www` → CNAME `simonhedrich.github.io`.
+- **Hosting: GitHub Pages**, deployed by GitHub Actions from `site/`. Free, HTTPS included,
+  the deploy sits next to the code, and a static site needs nothing more. DNS at Hetzner like
+  the owner's other domains. Setup, records and checks: [hosting.md](hosting.md).
 
 ## Open
 
