@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>everydomain.space</title>
+    <meta
+      name="description"
+      content="Every domain ending on the internet as an explorable 3D map. Under construction."
+    />
+    <!-- Placeholder: keep it out of search results until the real site launches. -->
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #06070b;
+        --text: #e8e6df;
+        --muted: #8e8c86;
+        --accent: #f2c46d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      main {
+        position: relative;
+        padding: 0 16px;
+        max-width: 34rem;
+        text-align: center;
+      }
+      h1 {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-weight: 500;
+        font-size: clamp(1.6rem, 6vw, 2.6rem);
+        letter-spacing: -0.02em;
+        margin: 0 0 1rem;
+      }
+      h1 span {
+        color: var(--accent);
+      }
+      p {
+        line-height: 1.55;
+        margin: 0 0 0.75rem;
+        color: var(--muted);
+      }
+      p.lead {
+        color: var(--text);
+        font-size: 1.1rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <main>
+      <h1>everydomain<span>.space</span></h1>
+      <p class="lead">
+        Every domain ending on the internet – all 1,435 of them – as a map you can fly through.
+      </p>
+      <p>Who runs them, what they cost, how big they are. Under construction.</p>
+      <p><a href="https://github.com/SimonHedrich/everydomain">Follow the build on GitHub</a></p>
+    </main>
+    <script>
+      // One star per top-level domain in the root zone. A few large ones, many tiny –
+      // roughly how registrations are spread. Static when reduced motion is requested.
+      const COUNT = 1435;
+      const canvas = document.getElementById("sky");
+      const ctx = canvas.getContext("2d");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stars = Array.from({ length: COUNT }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.4 + Math.pow(Math.random(), 9) * 2.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.3 + Math.random() * 0.9,
+        warm: Math.random() < 0.08,
+      }));
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = innerWidth * dpr;
+        canvas.height = innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (still) draw(0);
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (const s of stars) {
+          const glow = still ? 0.75 : 0.55 + 0.45 * Math.sin(s.phase + (t / 1000) * s.speed);
+          ctx.globalAlpha = glow;
+          ctx.fillStyle = s.warm ? "#f2c46d" : "#cfd6e6";
+          ctx.beginPath();
+          ctx.arc(s.x * innerWidth, s.y * innerHeight, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!still) requestAnimationFrame(draw);
+      }
+
+      addEventListener("resize", resize);
+      resize();
+      if (!still) requestAnimationFrame(draw);
+    </script>
+  </body>
+</html>
