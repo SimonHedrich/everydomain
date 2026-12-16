@@ -1,0 +1,52 @@
+# Weekly data refresh: re-runs the pipeline, commits data/out/ and data/history/ when they
+# changed, then dispatches the Pages deploy. The raw download cache (data/raw/) lives in the
+# Actions cache so unchanged sources aren't fetched again. A new ICANN report month takes
+# about three hours (10 s crawl delay); the job is resumable and the timeout leaves room.
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Run the pipeline
+        working-directory: pipeline
+        run: uv run everydomain-pipeline
+      - name: Commit changed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/out data/history
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_ENV"
+          else
+            git commit -m "data: weekly refresh"
+            git push
+            echo "changed=true" >> "$GITHUB_ENV"
+          fi
+      - name: Deploy
+        if: env.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

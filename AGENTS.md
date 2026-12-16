@@ -12,6 +12,9 @@ of every top-level domain.
    caveats; [docs/sourcing.md](docs/sourcing.md) – exact URLs and field mapping.
 4. [docs/hosting.md](docs/hosting.md) – deploy, DNS records, checks.
 5. [docs/roadmap.md](docs/roadmap.md) – what's next.
+6. [PRODUCT.md](PRODUCT.md) – audience and principles; [docs/data-flow.html](docs/data-flow.html)
+   – the pipeline as a diagram (served at `/data-flow/`, update it when a step or source
+   changes).
 
 ## Rules
 
@@ -22,6 +25,9 @@ of every top-level domain.
   a pause between them, a descriptive User-Agent, cache before re-fetching.
 - **Pipeline:** Python in `pipeline/` (uv). Paths relative to the script (`Path(__file__)`),
   not the working directory. Every module and public function gets a docstring.
+- **Site:** Astro in `site/` (Node 24 via `nvm use`, pnpm). Pages read `data/out/` at build
+  time through `src/lib/data.ts`; islands fetch `/data/tlds.json` (format in `src/lib/rows.ts`).
+  Colours and fonts are tokens in `src/styles/global.css` – reuse them, don't add new ones.
 - **Docs:** current state only (git has the history). A change to a decision, source or step
   updates the matching file in `docs/` in the same commit; remove finished roadmap items.
 

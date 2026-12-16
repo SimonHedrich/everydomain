@@ -1,0 +1,179 @@
+---
+import BarList from "../components/BarList.astro";
+import WorldMap from "../components/WorldMap.astro";
+import Base from "../layouts/Base.astro";
+import { active, ACCESS_LABEL, dot, fmtCount, fmtUsd, renewal } from "../lib/data";
+
+const cc = active.filter((t) => t.kind === "country");
+const ascii = cc.filter((t) => !t.idn);
+const idn = cc.filter((t) => t.idn);
+const counted = cc.filter((t) => t.registrations).sort((a, b) => b.registrations!.count - a.registrations!.count);
+const total = counted.reduce((s, t) => s + t.registrations!.count, 0);
+const popular = cc.filter((t) => t.popularity).sort((a, b) => b.popularity!.top_1000000 - a.popularity!.top_1000000).slice(0, 15);
+const priced = cc.filter((t) => renewal(t) != null);
+const priciest = [...priced].sort((a, b) => renewal(b)! - renewal(a)!).slice(0, 10);
+const cheapest = [...priced].sort((a, b) => renewal(a)! - renewal(b)!).slice(0, 10);
+// "repurposed": small territories whose code reads as a word, ranked by real use (top sites)
+const REPURPOSED = ["ai", "io", "co", "me", "tv", "fm", "gg", "ly", "to", "sh", "so", "ws", "cc", "vc", "nu", "tk", "ac", "la", "pw", "im", "st", "cx", "ms", "gl", "sx", "is", "am", "bz", "ag"];
+const repurposed = REPURPOSED.map((x) => cc.find((t) => t.tld === x)).filter((t): t is NonNullable<typeof t> => !!t)
+  .sort((a, b) => (b.popularity?.top_1000000 ?? 0) - (a.popularity?.top_1000000 ?? 0));
+const withPolicy = cc.filter((t) => t.policy.local_presence).sort((a, b) => (b.registrations?.count ?? 0) - (a.registrations?.count ?? 0));
+const openCount = withPolicy.filter((t) => t.policy.access === "open").length;
+const scripts = new Map<string, number>();
+for (const t of idn) if (t.script) scripts.set(t.script, (scripts.get(t.script) ?? 0) + 1);
+---
+
+<Base
+  title="Country codes"
+  description="Every country-code top-level domain on a map: which is largest, most popular, most expensive, which are open to foreigners, and the small places with famous endings."
+>
+  <header class="wrap page-head">
+    <h1>Country codes</h1>
+    <p>
+      {ascii.length} two-letter endings, one for each country or territory in ISO 3166 – plus {idn.length} in
+      local scripts. Each is run under local rules, not ICANN contracts, so the data comes from the
+      registries themselves: {counted.length} publish a count, together {fmtCount(total)} domains.
+    </p>
+  </header>
+
+  <section class="wrap section">
+    <WorldMap cctlds={cc} />
+    <p class="source">Registry statistics, newest published figure per country (dates differ; see each TLD). Small territories are too small to show – see below.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="two">
+      <div>
+        <div class="section-head"><h2>Largest</h2></div>
+        <BarList caption="Largest ccTLDs" items={counted.slice(0, 15).map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: t.registrations!.count, display: fmtCount(t.registrations!.count), kind: "country", sub: t.country?.name }))} />
+      </div>
+      <div>
+        <div class="section-head"><h2>Most used</h2></div>
+        <BarList caption="ccTLDs by sites in the Tranco top 1M" items={popular.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: t.popularity!.top_1000000, display: t.popularity!.top_1000000.toLocaleString("en"), kind: "country", sub: t.country?.name }))} />
+        <p class="source">Sites in the Tranco top million.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="repurposed">
+    <div class="section-head">
+      <h2>Small places, big endings</h2>
+      <p>Codes that read like words or abbreviations – .ai for Anguilla, .io for the British Indian Ocean Territory, .tv for Tuvalu – are sold worldwide. For some of these territories the fees are a large part of public income.</p>
+    </div>
+    <div class="scroll-x">
+      <table class="table">
+        <thead><tr><th>TLD</th><th>Territory</th><th class="r">Domains</th><th class="r">Top sites</th><th class="r">Renewal</th><th>Notable</th></tr></thead>
+        <tbody>
+          {repurposed.map((t) => (
+            <tr>
+              <td><a class="tld-name" href={`/tld/${t.tld}/`}>{dot(t)}</a></td>
+              <td>{t.country?.name}</td>
+              <td class="r">{fmtCount(t.registrations?.count)}{t.registrations?.source_kind === "aggregator" ? "*" : ""}</td>
+              <td class="r">{t.popularity?.top_1000000?.toLocaleString("en") ?? "–"}</td>
+              <td class="r">{fmtUsd(renewal(t))}</td>
+              <td class="fact-cell">{t.policy.fact ?? ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="source">* aggregator estimate – the registry publishes no count.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="two">
+      <div>
+        <div class="section-head"><h2>Most expensive</h2></div>
+        <BarList caption="Most expensive ccTLD renewals" items={priciest.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: renewal(t)!, display: fmtUsd(renewal(t)!, 0), kind: "country", sub: t.country?.name }))} />
+      </div>
+      <div>
+        <div class="section-head"><h2>Cheapest</h2></div>
+        <BarList caption="Cheapest ccTLD renewals" items={cheapest.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: renewal(t)!, display: fmtUsd(renewal(t)!), kind: "country", sub: t.country?.name }))} />
+      </div>
+    </div>
+    <p class="source">Renewal per year at Porkbun (Cloudflare where Porkbun has none). {priced.length} of {cc.length} ccTLDs are sold by either.</p>
+  </section>
+
+  <section class="wrap section" id="rules">
+    <div class="section-head">
+      <h2>Who may register</h2>
+      <p>{openCount} of the {withPolicy.length} ccTLDs we have classified are open to anyone; the rest want a local address, company or trustee. Classified from registry policies – rules change, so check the source before you buy.</p>
+    </div>
+    <div class="scroll-x">
+      <table class="table">
+        <thead><tr><th>TLD</th><th>Country</th><th>Access</th><th>Conditions</th><th>Registry</th></tr></thead>
+        <tbody>
+          {withPolicy.map((t) => (
+            <tr>
+              <td><a class="tld-name" href={`/tld/${t.tld}/`}>{dot(t)}</a></td>
+              <td>{t.country?.name}</td>
+              <td><span class="access" data-access={t.policy.access}>{ACCESS_LABEL[t.policy.access]}</span></td>
+              <td class="muted cond">{t.policy.note ?? ""}</td>
+              <td class="faint">{t.policy.registry ?? ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" id="scripts">
+    <div class="section-head">
+      <h2>In local scripts</h2>
+      <p>Since 2010, countries can have endings in their own writing system. {idn.length} exist, in {scripts.size} scripts.</p>
+    </div>
+    <p class="idns">
+      {idn.sort((a, b) => (a.country?.name ?? "").localeCompare(b.country?.name ?? "")).map((t) => (
+        <a href={`/tld/${t.tld}/`} title={`${t.country?.name} · ${t.tld}`}><span class="idn-label">.{t.label}</span><span class="faint">{t.country?.name}</span></a>
+      ))}
+    </p>
+  </section>
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px 56px;
+  }
+  .source {
+    margin-top: 16px;
+  }
+  .fact-cell {
+    min-width: 280px;
+    max-width: 520px;
+    color: var(--ink-2);
+  }
+  .cond {
+    min-width: 240px;
+  }
+  .access {
+    white-space: nowrap;
+  }
+  .access[data-access="open"] {
+    color: var(--good);
+  }
+  .access[data-access="restricted"] {
+    color: var(--bad);
+  }
+  .access[data-access="partial"] {
+    color: var(--warn);
+  }
+  .idns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px 20px;
+  }
+  .idns a {
+    display: grid;
+    text-decoration: none;
+    font-size: var(--step--1);
+  }
+  .idn-label {
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+  .idns a:hover .idn-label {
+    color: var(--accent);
+  }
+</style>

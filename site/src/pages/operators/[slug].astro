@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  byTld,
+  dot,
+  fmtCount,
+  fmtFull,
+  fmtPct,
+  fmtUsd,
+  KIND_LABEL,
+  operators,
+  renewal,
+  type Operator,
+} from "../../lib/data";
+
+export function getStaticPaths() {
+  return operators.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Operator };
+const members = o.tlds
+  .map((t) => byTld.get(t)!)
+  .sort((a, b) => (b.registrations?.count ?? -1) - (a.registrations?.count ?? -1) || a.tld.localeCompare(b.tld));
+const prices = members.map(renewal).filter((p): p is number => p != null).sort((a, b) => a - b);
+const median = prices.length ? prices[Math.floor(prices.length / 2)] : null;
+---
+
+<Base
+  title={o.name}
+  description={`${o.name} runs ${o.tlds.length} top-level domain${o.tlds.length > 1 ? "s" : ""}${o.registrations ? ` with ${fmtFull(o.registrations)} registered domains` : ""}.`}
+>
+  <header class="wrap page-head">
+    <p class="crumbs"><a href="/operators/">Operators</a></p>
+    <h1>{o.name}</h1>
+    <p>
+      {o.tlds.length} TLD{o.tlds.length > 1 ? "s" : ""}
+      {o.registrations ? <>, {fmtFull(o.registrations)} registered domains</> : null}
+      {o.top_sites ? <>, {o.top_sites.toLocaleString("en")} sites in the Tranco top 1M</> : null}
+      {median != null && <>, median renewal {fmtUsd(median)}</>}.
+    </p>
+    {
+      o.entities.length > 0 && (o.entities.length > 1 || o.entities[0] !== o.name) && (
+        <p class="entities">Legal entities in IANA's records: {o.entities.join(" · ")}</p>
+      )
+    }
+  </header>
+  <div class="wrap section">
+    <div class="scroll-x">
+      <table class="table">
+        <thead>
+          <tr><th>TLD</th><th>Kind</th><th class="r">Domains</th><th class="r">1-yr growth</th><th class="r">Renewal</th><th class="r">Top sites</th><th>Since</th></tr>
+        </thead>
+        <tbody>
+          {
+            members.map((t) => (
+              <tr>
+                <td><a class="tld-name" href={`/tld/${t.tld}/`}>{dot(t)}</a></td>
+                <td><span class="kind" data-kind={t.kind}>{t.country?.name ?? KIND_LABEL[t.kind]}</span></td>
+                <td class="r">{fmtCount(t.registrations?.count)}</td>
+                <td class="r">{fmtPct(t.registrations?.yoy)}</td>
+                <td class="r">{fmtUsd(renewal(t))}</td>
+                <td class="r">{t.popularity?.top_1000000?.toLocaleString("en") ?? "–"}</td>
+                <td class="faint">{t.delegated?.slice(0, 4) ?? "–"}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    font-size: var(--step--1);
+    margin: 0 0 14px !important;
+  }
+  .entities {
+    font-size: var(--step--1) !important;
+    color: var(--ink-3) !important;
+  }
+  .page-head h1 {
+    font-size: var(--step-3);
+  }
+</style>

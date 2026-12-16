@@ -8,9 +8,9 @@ Sources:
   months late. Only the ``Totals`` row and the number of registrars are kept.
 
 ICANN's robots.txt asks for 10 s between requests, so one month of reports (~1,100 files)
-takes about three hours. The step is resumable: totals are cached per TLD and month in
-``data/raw/icann/mrr-totals.json``, so an interrupted
-run continues where it stopped and a re-run only fetches what's missing.
+takes about three hours. The step is resumable: totals are kept per TLD and month in
+``data/history/icann-mrr-totals.json`` (committed – it is the registration history), so an
+interrupted run continues where it stopped and a re-run only fetches what's missing.
 
 Output: ``data/interim/icann-gtlds.json`` and ``data/interim/icann-registrations.json``.
 """
@@ -21,7 +21,7 @@ import logging
 from datetime import UTC, date, datetime, timedelta
 
 from .fetch import Fetcher, NotFound
-from .paths import INTERIM_DIR, RAW_DIR
+from .paths import HISTORY_DIR, INTERIM_DIR, RAW_DIR
 from .store import read_json, write_json
 
 log = logging.getLogger(__name__)
@@ -32,7 +32,9 @@ REPORT_URL = (
 )
 
 RAW = RAW_DIR / "icann"
-TOTALS_CACHE = RAW / "mrr-totals.json"
+TOTALS_CACHE = HISTORY_DIR / "icann-mrr-totals.json"
+"""Totals per month and gTLD. Committed: it is the registration history (growth needs the
+month a year back), small (~100 KB a month), and slow to rebuild (~3 h per month)."""
 GTLDS_OUT = INTERIM_DIR / "icann-gtlds.json"
 REGISTRATIONS_OUT = INTERIM_DIR / "icann-registrations.json"
 
@@ -81,7 +83,7 @@ def parse_gtld(g: dict) -> dict:
 def run_reports(
     fetcher: Fetcher, gtlds: list[dict], month: str | None = None, limit: int | None = None
 ) -> None:
-    """Fetch one month of registry report totals and write ``icann-registrations.json``.
+    """Fetch one month of registry report totals, then write ``icann-registrations.json``.
 
     ``month`` is ``YYYY-MM``; by default the newest month ICANN has published. Covers every
     gTLD that is delegated and not removed. With ``fetcher.refresh``, reports marked missing
@@ -125,9 +127,30 @@ def run_reports(
     finally:
         write_json(TOTALS_CACHE, cache)
 
-    found = {t: totals[t] for t in active if t in totals and "missing" not in totals[t]}
-    missing = sorted(t for t in active if "missing" in totals.get(t, {}))
-    pending = sorted(t for t in active if t not in totals)
+    write_registrations(cache, active)
+
+
+def write_registrations(cache: dict, active: list[str]) -> None:
+    """Write ``icann-registrations.json`` from the totals cache.
+
+    ``tlds`` holds the full totals of the newest *complete* month (every active gTLD fetched),
+    so an interrupted run of a newer month never replaces good data with partial data.
+    ``history`` holds ``total_domains`` per TLD for every other cached month, which gives
+    growth over time (e.g. ``--month`` a year back for year-over-year change).
+    """
+    complete = [m for m, totals in cache.items() if all(t in totals for t in active)]
+    if not complete:
+        log.warning("ICANN reports: no complete month cached yet, nothing written")
+        return
+    month = max(complete)
+    totals = cache[month]
+    found = {t: totals[t] for t in active if "missing" not in totals[t]}
+    missing = sorted(t for t in active if "missing" in totals[t])
+    history = {
+        m: {t: v["total_domains"] for t, v in sorted(other.items()) if "total_domains" in v}
+        for m, other in sorted(cache.items())
+        if m != month
+    }
     write_json(
         REGISTRATIONS_OUT,
         {
@@ -136,14 +159,16 @@ def run_reports(
             "as_of": month_end(month),
             "tlds": found,
             "missing": missing,
-            "not_fetched": pending,
+            "history": history,
         },
     )
     log.info(
-        "ICANN reports: %d with totals, %d not published, %d not fetched yet, wrote %s",
+        "ICANN reports: %s has %d with totals, %d not published; %d other month(s) in "
+        "history; wrote %s",
+        month,
         len(found),
         len(missing),
-        len(pending),
+        len(history),
         REGISTRATIONS_OUT,
     )
 

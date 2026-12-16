@@ -5,7 +5,10 @@ explorable 3D map. Each ending is a star, sized by how many domains are register
 grouped by the company that runs it. Click one for its owner, prices, restrictions and history;
 click a company to see everything it runs.
 
-Status: early. The pipeline fetches the IANA and ICANN data; no site yet – see
+Live at **[everydomain.space](https://everydomain.space)**: the galaxy, a sortable explorer of
+every TLD, insights (largest, growth, prices, popularity), country codes on a map, brand and
+retired endings, which sought-after names are still free, and a page per TLD and operator.
+How the data is built: [docs/data-flow.html](docs/data-flow.html). Next:
 [docs/roadmap.md](docs/roadmap.md).
 
 ## Why
@@ -17,8 +20,10 @@ one is, or how prices compare – at a glance. Details: [docs/brief.md](docs/bri
 ## Data
 
 Built from the official sources wherever one exists: IANA's root zone, ICANN's registry
-contracts and monthly registry reports. Prices come from registrars' public price lists. Every
-number on the site carries its source and date. Full list and limits:
+contracts and monthly registry reports, ccTLD registries' own statistics. Prices come from
+Porkbun's public API and Cloudflare's at-cost list, popularity from the Tranco top million,
+name availability from live RDAP and DNS checks. Every number on the site carries its source
+and date. Full list and limits:
 [docs/data-sources.md](docs/data-sources.md).
 
 The source data isn't in this repository – it's all public. To fetch it yourself (needs
@@ -39,11 +44,15 @@ each value comes from, with links to click through: [docs/sourcing.md](docs/sour
 | `pipeline/` | Python (uv) project: fetches the sources, builds the dataset |
 | `data/raw/` | raw downloads (git-ignored, re-fetchable) |
 | `data/interim/` | each source parsed into JSON (git-ignored, rebuilt by the pipeline) |
+| `data/manual/` | curated tables, one source URL per row (parents, ccTLD counts and rules, record sales) |
+| `data/history/` | ICANN totals per month (committed – growth is computed from it) |
 | `data/out/` | built dataset the site reads (committed – its history is the price/size history) |
-| `docs/` | brief, data sources, decisions, hosting, roadmap |
-| `site/` | the website, live at [everydomain.space](https://everydomain.space) (placeholder for now); deploy and DNS: [docs/hosting.md](docs/hosting.md) |
+| `docs/` | brief, data sources and flow, decisions, hosting, roadmap |
+| `site/` | the website (Astro + React islands), live at [everydomain.space](https://everydomain.space); deploy and DNS: [docs/hosting.md](docs/hosting.md) |
+| `PRODUCT.md` | who the site is for and its principles (design context) |
 
-The frontend isn't chosen yet ([docs/decisions.md](docs/decisions.md)).
+Run the site locally: `cd site && nvm use && pnpm install && pnpm dev`. Why Astro, which
+libraries and which look: [docs/decisions.md](docs/decisions.md).
 
 ## License
 

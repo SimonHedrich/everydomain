@@ -125,8 +125,45 @@ exists.
 | `Totals` row, sum of `net-renews-1-yr` … `net-renews-10-yr` | `renews` |
 | `Totals` row, `deleted-domains-grace` + `deleted-domains-nograce` | `deletes` |
 
-`month` is the report month, and `as_of` is that month's last day. `missing` lists the TLDs
-with no published report for that month.
+`month` is the newest month fetched for every active gTLD, and `as_of` is its last day.
+`missing` lists the TLDs with no published report for that month. Totals of every fetched
+month are kept in `data/history/icann-mrr-totals.json`; `history` carries the other months'
+`total_domains`, from which the build computes year-over-year growth. Fetch an older month
+with `uv run everydomain-pipeline reports --month 2025-08`.
+
+## Prices → `data/interim/prices.json`
+
+| URL | Taken | Becomes |
+| --- | --- | --- |
+| `POST https://api.porkbun.com/api/json/v3/pricing/get` | `pricing.<tld>.registration/renewal/transfer` (strings like `"2,060.25"`), top-level TLDs only, 0 dropped | `registrars.porkbun.prices.<tld>` |
+| <https://cfdomainpricing.com/prices.json> | `<tld>.registration/renewal`, newest `updatedAt` | `registrars.cloudflare.prices.<tld>`, `as_of` |
+
+Check by hand: Porkbun's [price page](https://porkbun.com/products/domains), Cloudflare's
+registrar dashboard (account needed).
+
+## Tranco → `data/interim/tranco.json`
+
+1. <https://tranco-list.eu/api/lists/date/latest> → `list_id`, `created_on` (`as_of`).
+2. `https://tranco-list.eu/download/<list_id>/1000000` → CSV `rank,domain`. The TLD is the last
+   label of each domain; counts per tier and the first three rows per TLD are kept.
+
+## Names → `data/interim/names.json`
+
+For each word in `data/manual/names.txt` and each of the 60 TLDs with the most Tranco entries:
+
+1. `GET <rdap server from dns.json>domain/<word>.<tld>` – 404: no registration; 200: the record's
+   `registration` event and the registrar (`vcardArray` `fn`, `publicIds` IANA ID).
+2. NS query for the name (system resolver). Marketplace or parking nameservers mark it for
+   sale / parked (lists in `names.py`).
+
+Check by hand: `curl https://rdap.verisign.com/com/v1/domain/money.com`,
+`dig NS money.com`.
+
+## Build → `data/out/`
+
+Offline merge in `pipeline/src/everydomain_pipeline/build.py`: joins everything by TLD, adds
+the curated tables from `data/manual/`, and writes `tlds.json` (one record per IANA string),
+`operators.json`, `names.json`, `sales.json` and `meta.json` (sources with `as_of`, totals).
 
 ## Checking a value yourself
 

@@ -1,0 +1,26 @@
+# Sought-after words checked in the TLDs most used by top sites (pipeline step "names").
+# One word per line. Short, generic, commercially valuable – the names people ask about.
+ai
+app
+art
+bank
+best
+bet
+car
+cloud
+crypto
+food
+free
+game
+hello
+home
+love
+mail
+money
+music
+news
+pay
+shop
+tech
+travel
+web

@@ -9,6 +9,9 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "beautifulsoup4>=4.15.0",
+    "dnspython>=2.9.2",
+    "pycountry>=26.2.16",
+    "truststore>=0.10.5",
 ]
 
 [project.scripts]

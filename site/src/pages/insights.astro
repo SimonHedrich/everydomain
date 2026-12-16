@@ -1,0 +1,223 @@
+---
+import BarList from "../components/BarList.astro";
+import PriceScatter from "../components/Scatter.tsx";
+import Timeline from "../components/Timeline.tsx";
+import Base from "../layouts/Base.astro";
+import {
+  active,
+  dot,
+  fmtCount,
+  fmtMonth,
+  fmtPct,
+  fmtUsd,
+  meta,
+  operators,
+  renewal,
+} from "../lib/data";
+
+const s = meta.sources;
+const regs = active.filter((t) => t.registrations);
+const largest = [...regs].sort((a, b) => b.registrations!.count - a.registrations!.count).slice(0, 15);
+
+const growth = regs.filter((t) => t.registrations!.yoy != null && (t.registrations!.count_year_before ?? 0) >= 50_000);
+const growers = [...growth].sort((a, b) => b.registrations!.yoy! - a.registrations!.yoy!).slice(0, 10);
+const shrinkers = [...growth].sort((a, b) => a.registrations!.yoy! - b.registrations!.yoy!).slice(0, 10);
+
+const publicPriced = active.filter((t) => renewal(t) != null && t.kind !== "brand");
+const priciest = [...publicPriced].sort((a, b) => renewal(b)! - renewal(a)!).slice(0, 12);
+const cheapest = [...publicPriced].sort((a, b) => renewal(a)! - renewal(b)!).slice(0, 12);
+const teasers = publicPriced
+  .filter((t) => t.prices?.porkbun?.registration && t.prices.porkbun.renewal)
+  .map((t) => ({ t, jump: t.prices!.porkbun!.renewal! / t.prices!.porkbun!.registration! }))
+  .filter((x) => x.jump > 1.01)
+  .sort((a, b) => b.jump - a.jump)
+  .slice(0, 12);
+
+const punch = active
+  .filter((t) => t.registrations && t.registrations.count >= 100_000 && t.popularity)
+  .map((t) => ({ t, v: t.popularity!.top_1000000 / (t.registrations!.count / 1000) }))
+  .sort((a, b) => b.v - a.v)
+  .slice(0, 15);
+
+const points = active
+  .filter((t) => t.registrations && t.registrations.count > 0 && renewal(t) && t.kind !== "brand")
+  .map((t) => ({ t: t.tld, l: t.label, k: t.kind, r: t.registrations!.count, p: renewal(t)! }));
+
+const years = new Map<number, Record<string, number>>();
+for (const t of active) {
+  const y = t.delegated ? Number(t.delegated.slice(0, 4)) : null;
+  if (!y) continue;
+  const row = years.get(y) ?? { generic: 0, brand: 0, country: 0, sponsored: 0 };
+  const k = t.kind in row ? t.kind : "generic";
+  row[k]++;
+  years.set(y, row);
+}
+const yearRows = [...years.entries()]
+  .sort((a, b) => a[0] - b[0])
+  .map(([year, r]) => ({ year, ...r })) as { year: number; generic: number; brand: number; country: number; sponsored: number }[];
+const wave = yearRows.filter((r) => r.year >= 2013 && r.year <= 2017).reduce((s, r) => s + r.generic + r.brand + r.country + r.sponsored, 0);
+const undated = active.filter((t) => !t.delegated).length;
+
+const backends = new Map<string, number>();
+for (const t of active) if (t.backend) backends.set(t.backend, (backends.get(t.backend) ?? 0) + 1);
+const topBackends = [...backends.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+const withBackend = [...backends.values()].reduce((a, b) => a + b, 0);
+---
+
+<Base
+  title="Insights"
+  description="The biggest top-level domains, the fastest growing, the most expensive, the most used by real sites – and who runs them."
+>
+  <header class="wrap page-head">
+    <h1>Patterns in the root zone</h1>
+    <p>
+      Size, growth, price and popularity rarely line up. Each chart links through to the TLDs it shows.
+    </p>
+  </header>
+
+  <section class="wrap section" id="largest">
+    <div class="section-head">
+      <h2>The largest endings</h2>
+      <p>Registered domains. One .com outweighs every other TLD on this list combined.</p>
+    </div>
+    <BarList
+      caption="Largest TLDs by registered domains"
+      items={largest.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: t.registrations!.count, display: fmtCount(t.registrations!.count), kind: t.kind, sub: t.registrations!.source_kind === "aggregator" ? "est." : undefined }))}
+    />
+    <p class="source">gTLDs: ICANN monthly reports ({fmtMonth(s.icann_reports?.as_of)}); ccTLDs: registry statistics, latest published.</p>
+  </section>
+
+  <section class="wrap section" id="price-size">
+    <div class="section-head">
+      <h2>Price against size</h2>
+      <p>
+        Each dot is a TLD you can register. Up and left: expensive and small. Down and right: cheap
+        and huge – the promotional new gTLDs crowd there. Click a dot to open it.
+      </p>
+    </div>
+    <PriceScatter client:visible points={points} />
+    <p class="source">{points.length} TLDs with both a renewal price (Porkbun, else Cloudflare) and a registration count. Both axes logarithmic.</p>
+  </section>
+
+  {
+    growth.length > 0 ? (
+      <section class="wrap section" id="growth">
+        <div class="section-head">
+          <h2>Who grew, who shrank</h2>
+          <p>Twelve-month change in registrations, gTLDs with at least 50,000 names a year ago. Cheap promotions inflate growth and then the deletions follow.</p>
+        </div>
+        <div class="two">
+          <BarList tone="good" caption="Fastest growing gTLDs" items={growers.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: t.registrations!.yoy!, display: fmtPct(t.registrations!.yoy!) }))} />
+          <BarList tone="bad" caption="Fastest shrinking gTLDs" items={shrinkers.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: t.registrations!.yoy!, display: fmtPct(t.registrations!.yoy!) }))} />
+        </div>
+        <p class="source">ICANN monthly reports, {fmtMonth(s.icann_reports?.as_of)} against the same month a year earlier.</p>
+      </section>
+    ) : null
+  }
+
+  <section class="wrap section" id="prices">
+    <div class="section-head">
+      <h2>What a year costs</h2>
+      <p>Renewal prices – what you pay every year after the first. Median across {meta.totals.with_price} priced TLDs: {fmtUsd(meta.totals.median_renewal)}.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="sub">Most expensive</h3>
+        <BarList caption="Most expensive renewals" items={priciest.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: renewal(t)!, display: fmtUsd(renewal(t)!, 0), kind: t.kind }))} />
+      </div>
+      <div>
+        <h3 class="sub">Cheapest</h3>
+        <BarList caption="Cheapest renewals" items={cheapest.map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: renewal(t)!, display: fmtUsd(renewal(t)!), kind: t.kind }))} />
+      </div>
+    </div>
+    <h3 class="sub teaser-head">The first-year teaser</h3>
+    <p class="muted teaser-text">How many times the first year's price you pay to renew. A $1 first year that renews at $30 is a 30× jump.</p>
+    <BarList caption="Renewal as a multiple of the first-year price" items={teasers.map(({ t, jump }) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: jump, display: `${jump.toFixed(0)}×`, kind: t.kind, sub: `${fmtUsd(t.prices!.porkbun!.registration!)} → ${fmtUsd(t.prices!.porkbun!.renewal!)}` }))} />
+    <p class="source">Porkbun price list, {fmtMonth(s.porkbun?.as_of)}; Cloudflare's at-cost list where Porkbun has none.</p>
+  </section>
+
+  <section class="wrap section" id="popularity">
+    <div class="section-head">
+      <h2>Used by real sites</h2>
+      <p>Sites in the Tranco top million per thousand registered domains – how much of a TLD is actually visited. TLDs with 100,000+ names.</p>
+    </div>
+    <BarList caption="Top sites per thousand registrations" items={punch.map(({ t, v }) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: v, display: v.toFixed(1), kind: t.kind }))} />
+    <p class="source"><a href={s.tranco?.url}>Tranco list</a> {fmtMonth(s.tranco?.as_of)} against registrations.</p>
+  </section>
+
+  <section class="wrap section" id="timeline">
+    <div class="section-head">
+      <h2>When the endings arrived</h2>
+      <p>Active TLDs by year of delegation. ICANN's 2012 round added {wave} between 2013 and 2017; the next round's 1,600+ applications arrive from 2027/28.</p>
+    </div>
+    <Timeline client:visible rows={yearRows} />
+    <p class="source">ICANN delegation dates, IANA for others. {undated} older TLDs (mostly ccTLDs from 1985–2000) have no date in IANA's records and are left out.</p>
+  </section>
+
+  <section class="wrap section" id="operators">
+    <div class="section-head">
+      <h2>Few hands</h2>
+      <p>Who runs the most TLDs, and whose servers answer for them.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="sub">Operators by TLDs</h3>
+        <BarList plain caption="Operators by number of TLDs" items={operators.slice(0, 12).map((o) => ({ label: o.name, href: `/operators/${o.slug}/`, value: o.tlds.length, display: String(o.tlds.length) }))} />
+      </div>
+      <div>
+        <h3 class="sub">Registry back-ends</h3>
+        <BarList plain caption="Back-end providers by number of TLDs" items={topBackends.map(([b, n]) => ({ label: b, value: n, display: String(n) }))} />
+        <p class="source">From each TLD's RDAP server; {withBackend} TLDs publish one.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px 56px;
+  }
+  .sub {
+    font-family: var(--font-ui);
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .teaser-head {
+    margin-top: 48px;
+    margin-bottom: 4px;
+  }
+  .teaser-text {
+    margin-bottom: 16px;
+    max-width: 60ch;
+  }
+  .source {
+    margin-top: 18px;
+  }
+  :global(.scatter-legend) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 12px;
+  }
+  :global(.recharts-wrapper .gt),
+  :global(.gt) {
+    display: grid;
+    gap: 2px;
+    padding: 6px 10px;
+    background: rgb(11 13 20 / 0.95);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: var(--step--1);
+  }
+  :global(.gt b) {
+    font-family: var(--font-data);
+    font-weight: 500;
+  }
+  :global(.gt span) {
+    color: var(--ink-2);
+  }
+</style>

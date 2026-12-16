@@ -1,0 +1,121 @@
+---
+/**
+ * ccTLD registrations on a world map, rendered at build time to static SVG (d3-geo +
+ * world-atlas 110m). Sequential single-hue scale on log10(registrations); countries without
+ * a published figure stay neutral. Every country links to its TLD page and has a <title>.
+ */
+import { geoEqualEarth, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import world from "world-atlas/countries-110m.json";
+import type { Tld } from "../lib/data";
+
+interface Props {
+  cctlds: Tld[];
+}
+const { cctlds } = Astro.props;
+const byNumeric = new Map<string, Tld>();
+for (const t of cctlds) {
+  // ASCII ccTLD wins over its IDN variants for the same country
+  if (t.country?.numeric && (!byNumeric.has(t.country.numeric) || !t.idn)) byNumeric.set(t.country.numeric, t);
+}
+const countries = feature(world as any, (world as any).objects.countries) as unknown as {
+  features: { id: string; properties: { name: string } }[];
+};
+const width = 960;
+const height = 470;
+const projection = geoEqualEarth().fitExtent([[4, 4], [width - 4, height - 4]], countries as any);
+const path = geoPath(projection);
+
+// single-hue ramp of the country colour (--k-country), dark → light on the night background
+const RAMP = ["#12302d", "#164340", "#1a5853", "#1f6f68", "#24877e", "#2fa596", "#6fd3c3"];
+const counts = cctlds.map((t) => t.registrations?.count).filter((n): n is number => !!n);
+const lo = Math.log10(Math.min(...counts));
+const hi = Math.log10(Math.max(...counts));
+const colour = (n: number) => RAMP[Math.min(RAMP.length - 1, Math.floor(((Math.log10(n) - lo) / (hi - lo)) * RAMP.length))];
+const fmt = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const stops = RAMP.map((c, i) => ({ c, v: 10 ** (lo + ((hi - lo) * i) / RAMP.length) }));
+---
+
+<figure class="map">
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-title">
+    <title id="map-title">Registered domains per country-code TLD</title>
+    {
+      countries.features.map((f) => {
+        const t = byNumeric.get(f.id);
+        const n = t?.registrations?.count;
+        const d = path(f as any) ?? "";
+        const label = t ? `.${t.label} ${t.country?.name}: ${n ? `${fmt.format(n)} domains` : "no published figure"}` : f.properties.name;
+        return t ? (
+          <a href={`/tld/${t.tld}/`} aria-label={label}>
+            <path d={d} fill={n ? colour(n) : "#171b26"} class="land"><title>{label}</title></path>
+          </a>
+        ) : (
+          <path d={d} fill="#11141d" class="land"><title>{label}</title></path>
+        );
+      })
+    }
+  </svg>
+  <figcaption>
+    <span class="legend" aria-hidden="true">
+      {stops.map((s) => <span style={`background:${s.c}`} />)}
+    </span>
+    <span class="legend-labels"><span>{fmt.format(stops[0].v)}</span><span>{fmt.format(10 ** hi)} domains</span></span>
+    <span class="faint"><span class="nodata" /> no published figure</span>
+  </figcaption>
+</figure>
+
+<style>
+  .map svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .land {
+    stroke: #06070b;
+    stroke-width: 0.5;
+    transition: filter 160ms var(--ease-out);
+  }
+  a:hover .land,
+  a:focus-visible .land {
+    filter: brightness(1.35);
+    stroke: var(--ink);
+    stroke-width: 0.8;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 14px;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .legend {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .legend span {
+    width: 28px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .legend-labels {
+    display: inline-flex;
+    gap: 8px;
+    font-family: var(--font-data);
+  }
+  .legend-labels span + span::before {
+    content: "→ ";
+    color: var(--ink-3);
+  }
+  .nodata {
+    display: inline-block;
+    width: 12px;
+    height: 10px;
+    border-radius: 2px;
+    background: #171b26;
+    border: 1px solid var(--line-strong);
+    vertical-align: -1px;
+    margin-right: 4px;
+  }
+</style>

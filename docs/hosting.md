@@ -1,19 +1,27 @@
 # Hosting
 
-The site is plain static files in `site/`, served by GitHub Pages at
+The site is an Astro project in `site/`, built to static files and served by GitHub Pages at
 <https://everydomain.space>. Why GitHub Pages: [decisions.md](decisions.md).
 
 ## Deploy
 
 [.github/workflows/pages.yml](../.github/workflows/pages.yml) runs on every push to `main` that
-touches `site/` or the workflow itself, and on demand (Actions → Pages → *Run workflow*). It
-uploads `site/` as is – no build step until the frontend is chosen; then the workflow builds
-first and uploads the build output instead.
+touches `site/`, `data/out/`, `docs/data-flow.html` or the workflow, and on demand (Actions →
+Pages → *Run workflow*). It installs with pnpm on Node 24 (`site/.nvmrc`), runs `pnpm build`
+and uploads `site/dist/`.
+
+[refresh.yml](../.github/workflows/refresh.yml) re-runs the pipeline every Monday, commits
+`data/out/` and `data/history/` when they changed, and dispatches the Pages workflow (pushes
+made with the workflow token don't trigger workflows on their own). `data/raw/` persists in
+the Actions cache. [ci.yml](../.github/workflows/ci.yml) lints and tests the pipeline and
+builds the site on every other branch and pull request.
+
+Locally: `cd site && nvm use && pnpm install && pnpm dev` (or `pnpm build && pnpm preview`).
 
 GitHub settings this relies on:
 
 - Repo → Settings → Pages: Source **GitHub Actions**, custom domain `everydomain.space`,
-  **Enforce HTTPS** on. `site/CNAME` holds the same name; with an Actions deploy the setting is
+  **Enforce HTTPS** on. `site/public/CNAME` holds the same name; with an Actions deploy the setting is
   what counts, the file just documents it.
 - Account → Settings → Pages: `everydomain.space` is a **verified domain**, so no other GitHub
   account can serve a Pages site on it.

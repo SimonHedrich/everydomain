@@ -1,0 +1,37 @@
+---
+import Explorer from "../components/Explorer.tsx";
+import Base from "../layouts/Base.astro";
+import { fmtMonth, meta } from "../lib/data";
+
+const s = meta.sources;
+---
+
+<Base
+  title="Explore every TLD"
+  description="Sort and filter all top-level domains by registrations, growth, first-year and renewal price, popularity, kind and who may register."
+>
+  <header class="wrap page-head">
+    <h1>Every ending, side by side</h1>
+    <p>
+      Sort by any column, filter by kind or price. Prices are one year in USD; the renewal price is
+      what you pay from year two on.
+    </p>
+  </header>
+  <div class="wrap">
+    <Explorer client:only="react" />
+    <p class="source notes">
+      Domains: <a href={s.icann_reports?.url}>ICANN monthly registry reports</a> ({fmtMonth(s.icann_reports?.as_of)})
+      for gTLDs, registry statistics for ccTLDs (* = aggregator estimate). Prices: <a
+        href="https://porkbun.com/products/domains">Porkbun</a
+      > and <a href="https://www.cloudflare.com/products/registrar/">Cloudflare Registrar</a> ({fmtMonth(s.porkbun?.as_of)}).
+      Top sites: <a href={s.tranco?.url}>Tranco top 1M</a> ({fmtMonth(s.tranco?.as_of)}). All sources: <a href="/about/">About</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .notes {
+    padding-block: 28px 8px;
+    max-width: 80ch;
+  }
+</style>

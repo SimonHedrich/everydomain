@@ -1,0 +1,357 @@
+---
+/**
+ * One page per string in the IANA root zone database (active, retired, reserved):
+ * everything the dataset knows about it, each figure with its source.
+ */
+import Base from "../../layouts/Base.astro";
+import {
+  ACCESS_LABEL,
+  dot,
+  fmtFull,
+  fmtMonth,
+  fmtPct,
+  fmtUsd,
+  KIND_LABEL,
+  meta,
+  names,
+  operatorByName,
+  registrationSource,
+  sales,
+  tlds,
+  type Tld,
+} from "../../lib/data";
+
+export function getStaticPaths() {
+  return tlds.map((t) => ({ params: { tld: t.tld }, props: { t } }));
+}
+
+const { t } = Astro.props as { t: Tld };
+const op = t.parent ? operatorByName.get(t.parent) : undefined;
+const siblings = op ? op.tlds.filter((x) => x !== t.tld) : [];
+const r = t.registrations;
+const src = registrationSource(t);
+const pb = t.prices?.porkbun;
+const cf = t.prices?.cloudflare;
+const pop = t.popularity;
+const tldSales = sales.filter((s) => s.tld === t.tld).sort((a, b) => b.price_usd - a.price_usd);
+const tldNames = Object.entries(names.names ?? {}).filter(([n]) => n.endsWith(`.${t.tld}`));
+const statusLabel: Record<string, string> = {
+  available: "not registered",
+  reserved: "held by the registry",
+  for_sale: "listed for sale",
+  parked: "parked",
+  in_use: "in use",
+  registered: "registered, inactive",
+  unknown: "unknown",
+};
+const kindText: Record<string, string> = {
+  generic: "a generic top-level domain",
+  country: "a country-code top-level domain",
+  brand: "a brand top-level domain",
+  sponsored: "a sponsored top-level domain",
+  special: "a special-use name",
+  test: "a test name",
+};
+const title = t.idn ? `${dot(t)} (${t.tld})` : dot(t);
+const summary = [
+  `${dot(t)} is ${kindText[t.kind]}`,
+  t.country ? `for ${t.country.name}` : null,
+  t.manager ? `run by ${t.manager}` : null,
+].filter(Boolean).join(" ");
+const description = `${summary}. ${r ? `${fmtFull(r.count)} registered domains. ` : ""}${pb?.renewal ? `Renews at ${fmtUsd(pb.renewal)}/yr. ` : ""}Sources and history on everydomain.space.`;
+---
+
+<Base title={`${title} domain`} description={description}>
+  <article class="wrap">
+    <header class="tld-head">
+      <p class="crumbs"><a href="/explore/">All TLDs</a> / <span class="kind" data-kind={t.kind}>{KIND_LABEL[t.kind]}</span></p>
+      <h1 class="tld-title">{dot(t)}</h1>
+      {t.idn && <p class="idn">A-label <code>{t.tld}</code>{t.transliteration && <> · reads “{t.transliteration}”</>} · script {t.script}</p>}
+      <p class="lede">
+        {summary}{t.status !== "active" && <> – <strong>{t.status}</strong>{t.removed && <> since {t.removed}</>}</>}.
+      </p>
+    </header>
+
+    <section class="figures" aria-label="Key figures">
+      <div>
+        <h2>Registered domains</h2>
+        <p class="fig">{r ? fmtFull(r.count) : "–"}{r?.note?.startsWith("Lower bound") && "+"}</p>
+        {r?.yoy != null && <p class={r.yoy >= 0 ? "up" : "down"}>{fmtPct(r.yoy)} in a year</p>}
+        {src ? <p class="source"><a href={src.url}>{src.label}</a></p> : <p class="source">No public figure{t.kind === "country" ? " – the registry publishes none" : ""}.</p>}
+        {r?.note && <p class="source">{r.note}</p>}
+      </div>
+      <div>
+        <h2>Price per year</h2>
+        <p class="fig">{pb?.renewal != null ? fmtUsd(pb.renewal) : cf?.renewal != null ? fmtUsd(cf.renewal) : "–"}</p>
+        {(pb || cf) ? (
+          <dl class="prices">
+            {pb?.registration != null && <><dt>First year (Porkbun)</dt><dd>{fmtUsd(pb.registration)}</dd></>}
+            {pb?.renewal != null && <><dt>Renewal (Porkbun)</dt><dd>{fmtUsd(pb.renewal)}</dd></>}
+            {pb?.transfer != null && <><dt>Transfer (Porkbun)</dt><dd>{fmtUsd(pb.transfer)}</dd></>}
+            {cf?.renewal != null && <><dt>At cost (Cloudflare)</dt><dd>{fmtUsd(cf.renewal)}</dd></>}
+          </dl>
+        ) : <p class="source">{t.kind === "brand" ? "Not sold – brand TLDs are closed." : "Neither price list sells it."}</p>}
+        {(pb || cf) && <p class="source">Registrar price lists, {fmtMonth(meta.sources.porkbun?.as_of)}. Premium names cost more.</p>}
+      </div>
+      <div>
+        <h2>Top sites</h2>
+        <p class="fig">{pop ? fmtFull(pop.top_1000000) : "0"}</p>
+        <p class="muted">in the Tranco top 1M{pop && pop.top_10000 > 0 ? `, ${pop.top_10000} in the top 10k` : ""}</p>
+        {pop && pop.best.length > 0 && (
+          <p class="best">Highest ranked: {pop.best.map(([rank, d], i) => <>{i > 0 && ", "}<span class="data">{d}</span> <span class="faint">#{rank.toLocaleString("en")}</span></>)}</p>
+        )}
+        <p class="source"><a href={meta.sources.tranco?.url}>Tranco list</a>, {fmtMonth(meta.sources.tranco?.as_of)}</p>
+      </div>
+    </section>
+
+    <section class="facts-grid">
+      <div>
+        <h2>Who runs it</h2>
+        <dl class="kv">
+          <dt>Manager (IANA)</dt><dd>{t.manager ?? "–"}{t.manager_country && <span class="faint"> · {t.manager_country}</span>}</dd>
+          {op && t.parent !== t.manager && <><dt>Parent company</dt><dd><a href={`/operators/${op.slug}/`}>{t.parent}</a></dd></>}
+          {op && t.parent === t.manager && op.tlds.length > 1 && <><dt>Operator page</dt><dd><a href={`/operators/${op.slug}/`}>{op.tlds.length} TLDs</a></dd></>}
+          {t.backend && <><dt>Registry back-end</dt><dd>{t.backend}</dd></>}
+          {t.website && <><dt>Website</dt><dd><a href={t.website} rel="nofollow">{t.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></dd></>}
+          {t.rdap && <><dt>RDAP</dt><dd class="data">{t.rdap}</dd></>}
+          {t.whois && <><dt>WHOIS</dt><dd class="data">{t.whois}</dd></>}
+        </dl>
+      </div>
+      <div>
+        <h2>Who may register</h2>
+        <p class="access">{ACCESS_LABEL[t.policy.access]}</p>
+        {t.policy.note && <p class="muted">{t.policy.note}</p>}
+        {t.policy.direct_second_level && <p class="muted">Direct second-level registration: {t.policy.direct_second_level}.</p>}
+        {t.policy.fact && <p class="fact">{t.policy.fact}</p>}
+        {t.policy.source_url && <p class="source"><a href={t.policy.source_url}>Policy source</a>{t.policy.more_sources?.map((u, i) => <>, <a href={u}>{i + 2}</a></>)}</p>}
+      </div>
+      <div>
+        <h2>Timeline</h2>
+        <dl class="kv">
+          {t.contract_signed && <><dt>ICANN contract</dt><dd>{t.contract_signed}</dd></>}
+          {t.delegated && <><dt>In the root zone since</dt><dd>{t.delegated}</dd></>}
+          {t.first_report && <><dt>First IANA report</dt><dd>{t.first_report}</dd></>}
+          {t.removed && <><dt>Removed</dt><dd>{t.removed}</dd></>}
+          {r?.registrars != null && <><dt>Registrars holding names</dt><dd>{r.registrars}</dd></>}
+          {r?.adds != null && <><dt>New in {fmtMonth(r.as_of)}</dt><dd>{fmtFull(r.adds)} added, {fmtFull(r.deletes)} deleted</dd></>}
+        </dl>
+        {!t.contract_signed && !t.delegated && !t.first_report && <p class="muted">IANA's records give no delegation date – {dot(t)} predates them (most ccTLDs were set up between 1985 and 2000).</p>}
+        <p class="source"><a href={`https://www.iana.org/domains/root/db/${t.tld}.html`}>IANA root zone database</a></p>
+      </div>
+    </section>
+
+    {tldNames.length > 0 && (
+      <section class="block">
+        <h2>Sought-after names in {dot(t)}</h2>
+        <ul class="names">
+          {tldNames.map(([n, v]) => (
+            <li data-status={v.status}><span class="data">{n}</span> <span class="faint">{statusLabel[v.status]}{v.registered ? ` · since ${v.registered.slice(0, 4)}` : ""}</span></li>
+          ))}
+        </ul>
+        <p class="source">RDAP and DNS checks, {names.as_of}. <a href="/names/">How the check works</a>.</p>
+      </section>
+    )}
+
+    {tldSales.length > 0 && (
+      <section class="block">
+        <h2>Record sales</h2>
+        <ul class="sales">
+          {tldSales.map((s) => (
+            <li><span class="data">{s.domain}</span> – {fmtUsd(s.price_usd, 0)}{s.year && <> ({s.year})</>}{s.note && <span class="faint"> · {s.note}</span>} <a class="source" href={s.source_url}>source</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {siblings.length > 0 && (
+      <section class="block">
+        <h2>More from {t.parent}</h2>
+        <p class="siblings">
+          {siblings.slice(0, 80).map((s) => <a class="tld-name" href={`/tld/${s}/`}>.{tlds.find((x) => x.tld === s)?.label ?? s}</a>)}
+          {siblings.length > 80 && <a href={`/operators/${op!.slug}/`}>+{siblings.length - 80} more</a>}
+        </p>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .tld-head {
+    padding-block: clamp(40px, 7vw, 88px) 32px;
+  }
+  .crumbs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  .crumbs a {
+    color: var(--ink-2);
+  }
+  .tld-title {
+    margin-top: 14px;
+    font-family: var(--font-data);
+    font-weight: 500;
+    font-size: clamp(3rem, 2rem + 6vw, 7.5rem);
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  .idn {
+    margin-top: 8px;
+    color: var(--ink-2);
+  }
+  .lede {
+    margin-top: 18px;
+    font-size: var(--step-1);
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 0;
+    border-block: 1px solid var(--line-strong);
+  }
+  .figures > div {
+    padding: 28px 28px 28px 0;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+  }
+  .figures > div + div {
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .figures > div + div {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+  .figures h2,
+  .facts-grid h2,
+  .block h2 {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 0;
+  }
+  .block h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .fig {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.05;
+  }
+  .up {
+    color: var(--good);
+  }
+  .down {
+    color: var(--bad);
+  }
+  .prices {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    margin: 6px 0 0;
+    font-size: var(--step--1);
+  }
+  .prices dt {
+    color: var(--ink-2);
+  }
+  .prices dd {
+    margin: 0;
+    text-align: right;
+    font-family: var(--font-data);
+  }
+  .best {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px;
+    padding-block: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts-grid > div {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 18px;
+    margin: 4px 0 0;
+    font-size: var(--step--1);
+  }
+  .kv dt {
+    color: var(--ink-3);
+  }
+  .kv dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .access {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+  }
+  .fact {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .block {
+    padding-block: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .names {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    font-size: var(--step--1);
+  }
+  .names li::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .names li[data-status="available"]::before {
+    background: var(--good);
+  }
+  .names li[data-status="for_sale"]::before,
+  .names li[data-status="parked"]::before {
+    background: var(--warn);
+  }
+  .sales {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .siblings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: var(--step--1);
+  }
+  .siblings .tld-name {
+    color: var(--ink-2);
+  }
+</style>

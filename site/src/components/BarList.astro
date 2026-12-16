@@ -1,0 +1,124 @@
+---
+/**
+ * Horizontal bar list in plain HTML: label, bar, value. No JavaScript; the numbers are text,
+ * so it reads without colour and in any screen reader. Bars may be diverging (negative values
+ * grow left from a centre line).
+ */
+interface Item {
+  label: string;
+  href?: string;
+  value: number;
+  display: string;
+  kind?: string;
+  sub?: string;
+}
+interface Props {
+  items: Item[];
+  diverging?: boolean;
+  caption: string;
+  /** labels are names (operators, years), not TLDs: set them in the UI font */
+  plain?: boolean;
+  /** colour every bar with a status colour (growth/shrink lists that share one sign) */
+  tone?: "good" | "bad";
+}
+const { items, diverging = false, caption, plain = false, tone } = Astro.props;
+const max = Math.max(...items.map((i) => Math.abs(i.value)), 1e-9);
+---
+
+<figure class="bars" class:list={{ diverging }} data-tone={tone}>
+  <figcaption class="visually-hidden">{caption}</figcaption>
+  <ol>
+    {
+      items.map((i) => {
+        const pct = (Math.abs(i.value) / max) * 100;
+        return (
+          <li>
+            <span class="bl-label">
+              {i.href ? <a class:list={[plain ? "plain-link" : "tld-name"]} href={i.href}>{i.label}</a> : i.label}
+              {i.sub && <span class="faint"> {i.sub}</span>}
+            </span>
+            <span class="bl-track">
+              <span
+                class="bl-bar"
+                data-kind={i.kind}
+                data-sign={i.value < 0 ? "neg" : "pos"}
+                style={diverging ? `width:${pct / 2}%;${i.value < 0 ? `right:50%` : `left:50%`}` : `width:${Math.max(pct, 0.6)}%`}
+              />
+            </span>
+            <span class="bl-value">{i.display}</span>
+          </li>
+        );
+      })
+    }
+  </ol>
+</figure>
+
+<style>
+  .bars ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .bars li {
+    display: grid;
+    grid-template-columns: minmax(90px, 11rem) 1fr minmax(64px, auto);
+    align-items: center;
+    gap: 14px;
+    font-size: var(--step--1);
+  }
+  .plain-link {
+    text-decoration: none;
+  }
+  .bl-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bl-track {
+    position: relative;
+    height: 12px;
+  }
+  .diverging .bl-track::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    bottom: -3px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .bl-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 0 4px 4px 0;
+    background: var(--ink-3);
+  }
+  .diverging .bl-bar[data-sign="neg"] {
+    border-radius: 4px 0 0 4px;
+    background: var(--bad);
+  }
+  .diverging .bl-bar[data-sign="pos"] {
+    background: var(--good);
+  }
+  [data-tone="good"] .bl-bar {
+    background: var(--good);
+  }
+  [data-tone="bad"] .bl-bar {
+    background: var(--bad);
+  }
+  .bl-bar[data-kind="generic"] { background: var(--k-generic); }
+  .bl-bar[data-kind="country"] { background: var(--k-country); }
+  .bl-bar[data-kind="brand"] { background: var(--k-brand); }
+  .bl-bar[data-kind="sponsored"] { background: var(--k-sponsored); }
+  .bl-bar[data-kind="special"] { background: var(--k-special); }
+  .bl-value {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--ink-2);
+  }
+</style>

@@ -27,12 +27,16 @@ Third-party TLD sites all copy from these, with their own lag and errors.
 | Category, manager country, website, WHOIS, delegation state and its date, IANA reports (establishment, delegation, transfer, revocation, with dates) | IANA root zone database pages (`/domains/root/db/<tld>.html`) | monthly |
 | gTLD operator, contract and delegation date, brand flag, removal, IDN (`uLabel`) | [ICANN gtlds.json](https://www.icann.org/resources/registries/gtlds/v2/gtlds.json) | daily |
 | RDAP server per TLD | [IANA RDAP bootstrap](https://data.iana.org/rdap/dns.json) | daily |
-| Parent company of each operator | manual mapping (`data/` file, top ~30 entities cover most TLDs) | by hand |
+| Parent company of each operator | curated `data/manual/operators.csv` (shell entities → parent, one source per row); other managers stand alone, spelling variants merged | by hand |
+| Registry back-end | host of the TLD's RDAP server, named via `data/manual/backends.csv` | daily |
 | Registrations per gTLD | ICANN monthly registry reports: `https://www.icann.org/sites/default/files/mrr/<tld>/<tld>-transactions-YYYYMM-en.csv`, row `Totals`: `total-domains`, plus the month's adds, renews, deletes and the number of registrars holding names. Published ~3 months late; a missing month redirects instead of returning 404. | monthly |
-| Registrations per ccTLD | registry statistics pages, CENTR, DNIB | quarterly, by hand |
-| Default prices | [Porkbun pricing API](https://porkbun.com/llms/pricing) `GET https://api.porkbun.com/api/json/v3/pricing/get` – no key, ~915 TLDs. More registrars later. | daily |
-| Popularity | [Cloudflare Radar](https://developers.cloudflare.com/api/resources/radar/subresources/tlds) DNS magnitude (free API token); share of the [Tranco](https://tranco-list.eu/) top 1 M | weekly |
-| Restrictions | brand flag from ICANN; the rest from registry policy pages, classified by hand | by hand |
+| Registrations per ccTLD | registry statistics pages and press releases, curated in `data/manual/cctld-registrations.csv` (78 TLDs; aggregator figures flagged `source_kind=aggregator`) | quarterly, by hand |
+| Growth | ICANN totals of the same month a year earlier, kept in `data/history/` | monthly |
+| Default prices | [Porkbun pricing API](https://porkbun.com/llms/pricing) `GET https://api.porkbun.com/api/json/v3/pricing/get` – no key, ~820 TLDs at top level; [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) at-cost prices via the MIT mirror `https://cfdomainpricing.com/prices.json` (~410 TLDs) | daily |
+| Popularity | entries per TLD in the [Tranco](https://tranco-list.eu/) top 1M (top 1k/10k/100k/1M, best-ranked three). Cloudflare Radar not used (token, relative score only). | weekly |
+| Availability of sought-after names | registry RDAP (`<rdap>/domain/<name>`) + NS lookup, 24 words (`data/manual/names.txt`) × the 60 open TLDs with the most Tranco entries | monthly |
+| Record sales | curated `data/manual/record-sales.csv` (press releases, filings, trade press) | by hand |
+| Restrictions | brand flag from ICANN; legacy restricted TLDs fixed in `build.py`; ccTLDs from `data/manual/cctld-policies.csv` (100 TLDs, classified by hand) | by hand |
 | IDN / script | `xn--` prefix, `uLabel` | daily |
 
 Optional later: ICANN [CZDS](https://www.icann.org/resources/registries/czds) zone files for
@@ -60,7 +64,20 @@ dataset in `data/out/` is committed.
 | --- | --- |
 | `iana.json` | every string in the IANA root zone database with the fields above |
 | `icann-gtlds.json` | every gTLD in ICANN's `gtlds.json`, renamed to snake case |
-| `icann-registrations.json` | totals per active gTLD for one report month; `missing` lists TLDs ICANN has no report for, `not_fetched` those a run hasn't reached yet |
+| `icann-registrations.json` | totals per active gTLD for the newest complete report month; `missing` lists TLDs ICANN has no report for; `history` holds `total_domains` of every other cached month |
+| `prices.json` | per registrar: first-year, renewal, transfer in USD |
+| `tranco.json` | per TLD: entries in the top 1k … 1M, best three domains |
+| `names.json` | per name: status, which checks support it, registrar, registration date, nameservers |
+
+## Committed data
+
+| Path | Content |
+| --- | --- |
+| `data/out/` | `tlds.json`, `operators.json`, `names.json`, `sales.json`, `meta.json` – the dataset the site reads |
+| `data/history/icann-mrr-totals.json` | ICANN totals per month and gTLD |
+| `data/manual/` | curated CSVs, one source URL per row |
+
+How they connect: [data-flow.html](data-flow.html) (also at <https://everydomain.space/data-flow/>).
 
 
 ## Caveats
@@ -68,7 +85,14 @@ dataset in `data/out/` is committed.
 - **Default price ≠ premium price.** Registries charge much more for short or dictionary
   names, and RDAP reports reserved names as unregistered.
 - **Operators change.** TLDs get sold and reassigned; refresh the parent mapping regularly.
-- **Prices are USD** from the APIs; convert with a dated rate.
+- **Prices are USD** from the APIs; convert with a dated rate. Porkbun lists unsold TLDs at
+  0 – those are dropped.
+- **"Not registered" isn't "buyable".** Registries answer RDAP 404 for reserved and premium
+  names; the site says so next to every such result.
+- **Tranco favours spam-heavy TLDs** a little (.casino has 1,225 entries for 111k domains);
+  ratios are shown only for TLDs with 100k+ registrations.
+- **ccTLD dates differ** – each registry publishes when it likes; every figure shows its own
+  date, and aggregator estimates are marked.
 - **Be polite:** one request at a time with a pause, a descriptive User-Agent, cache everything.
   icann.org's `robots.txt` asks for a 10 s crawl delay, so one month of reports takes ~3 h.
 - **No creation date for old TLDs.** IANA pages give the date of the current delegation state

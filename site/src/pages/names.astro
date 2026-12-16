@@ -1,0 +1,255 @@
+---
+import BarList from "../components/BarList.astro";
+import Base from "../layouts/Base.astro";
+import { byTld, fmtCount, fmtUsd, names, sales, type NameResult } from "../lib/data";
+
+const words = names.words ?? [];
+const nameTlds = names.tlds ?? [];
+const results = names.names ?? {};
+const STATUS: { key: NameResult["status"]; label: string; text: string }[] = [
+  { key: "available", label: "Not registered", text: "The registry has no record and the name isn't in DNS. It may still be reserved or premium-priced – registries answer the same way for both." },
+  { key: "for_sale", label: "Listed for sale", text: "Registered and pointing at a marketplace (Afternic, Dan.com, Sedo)." },
+  { key: "parked", label: "Parked", text: "Registered and showing ads via a parking service; often for sale on request." },
+  { key: "reserved", label: "Held by registry", text: "The registry itself holds it (reserved or premium inventory)." },
+  { key: "in_use", label: "In use", text: "Registered with its own nameservers." },
+  { key: "registered", label: "Registered, inactive", text: "Registered but not in DNS." },
+  { key: "unknown", label: "Unsure", text: "No RDAP answer and not in DNS – can't tell." },
+];
+const counts = Object.fromEntries(STATUS.map((s) => [s.key, 0])) as Record<string, number>;
+for (const r of Object.values(results)) counts[r.status]++;
+const total = Object.keys(results).length;
+const free = Object.entries(results).filter(([, r]) => r.status === "available").map(([n]) => n);
+const forSale = Object.entries(results).filter(([, r]) => r.status === "for_sale" || r.status === "parked");
+const oldest = Object.entries(results).filter(([, r]) => r.registered).sort((a, b) => a[1].registered!.localeCompare(b[1].registered!)).slice(0, 8);
+const label = (t: string) => byTld.get(t)?.label ?? t;
+const alltime = sales.filter((s) => s.list === "alltime").sort((a, b) => b.price_usd - a.price_usd);
+const tldTop = sales.filter((s) => s.list === "tld_top").sort((a, b) => b.price_usd - a.price_usd);
+const statusOf = Object.fromEntries(STATUS.map((s) => [s.key, s.label]));
+---
+
+<Base
+  title="Names"
+  description="Which sought-after names like shop, ai or money are still unregistered in the most used TLDs, which are for sale – and the record prices paid for domains."
+>
+  <header class="wrap page-head">
+    <h1>Is <em>money</em> still free?</h1>
+    <p>
+      {words.length} sought-after words, checked in the {nameTlds.length} endings the world's top sites use
+      most: {total.toLocaleString("en")} names, each asked at the registry and in DNS{names.as_of && <>, last on {names.as_of}</>}.
+    </p>
+  </header>
+
+  {total === 0 ? (
+    <section class="wrap section"><p class="muted">The availability check hasn't run yet.</p></section>
+  ) : (
+    <section class="wrap section">
+      <ul class="legend" aria-label="Status legend">
+        {STATUS.filter((s) => counts[s.key] > 0).map((s) => (
+          <li><span class="cell-key" data-status={s.key} /> <b>{s.label}</b> <span class="faint">{counts[s.key]}</span></li>
+        ))}
+      </ul>
+      <div class="grid-wrap scroll-x">
+        <table class="grid">
+          <caption class="visually-hidden">Status of each word in each TLD</caption>
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Word</span></th>{nameTlds.map((t) => <th scope="col"><a href={`/tld/${t}/`}>.{label(t)}</a></th>)}</tr>
+          </thead>
+          <tbody>
+            {words.map((w) => (
+              <tr>
+                <th scope="row">{w}</th>
+                {nameTlds.map((t) => {
+                  const r = results[`${w}.${t}`];
+                  const s = r?.status ?? "unknown";
+                  const extra = r?.marketplace ?? r?.parking ?? (r?.registered ? `since ${r.registered.slice(0, 4)}` : "");
+                  return <td data-status={s} title={`${w}.${label(t)}: ${statusOf[s]}${extra ? ` (${extra})` : ""}`}><span class="visually-hidden">{statusOf[s]}</span></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <dl class="explain">
+        {STATUS.filter((s) => counts[s.key] > 0).map((s) => <div><dt><span class="cell-key" data-status={s.key} /> {s.label}</dt><dd>{s.text}</dd></div>)}
+      </dl>
+    </section>
+  )}
+
+  {total > 0 && (
+    <section class="wrap section">
+      <div class="two">
+        <div>
+          <div class="section-head"><h2>Not registered</h2></div>
+          {free.length ? (
+            <p class="names-list">{free.map((n) => {
+              const t = n.split(".").pop()!;
+              const r = results[n];
+              return <span title={r.condition ?? ""}><span class="data">{n.replace(/\.[^.]+$/, "")}.{label(t)}</span> <span class="faint">{r.condition ? "local rules" : names.renewal?.[t] != null ? `${fmtUsd(names.renewal[t])}/yr` : "no list price"}</span></span>;
+            })}</p>
+          ) : <p class="muted">Every one of them is taken.</p>}
+          <p class="source">Standard renewal price shown; registries often charge premium prices for such names or keep them reserved. “Local rules”: the ending asks for a local address, company or trustee. Check at a registrar before you get excited.</p>
+        </div>
+        <div>
+          <div class="section-head"><h2>For sale or parked</h2></div>
+          {forSale.length ? (
+            <ul class="plain">{forSale.slice(0, 40).map(([n, r]) => <li><span class="data">{n}</span> <span class="faint">{r.marketplace ?? r.parking}</span></li>)}</ul>
+          ) : <p class="muted">None point at a marketplace or parking service.</p>}
+          <h3 class="sub gap">Registered first</h3>
+          <ul class="plain">{oldest.map(([n, r]) => <li><span class="data">{n}</span> <span class="faint">{r.registered}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section" id="sales">
+    <div class="section-head">
+      <h2>Record sales</h2>
+      <p>The highest publicly reported prices. Several bundled a whole business with the domain – read the note before quoting.</p>
+    </div>
+    <BarList caption="Largest reported domain sales" items={alltime.slice(0, 20).map((s) => ({ label: s.domain, value: s.price_usd, display: `$${fmtCount(s.price_usd)}`, sub: s.year ? String(s.year) : undefined }))} />
+    <div class="scroll-x sales-table">
+      <table class="table">
+        <thead><tr><th>Domain</th><th class="r">Price</th><th>Year</th><th>Buyer</th><th>Note</th><th>Source</th></tr></thead>
+        <tbody>
+          {alltime.map((s) => (
+            <tr><td class="data">{s.domain}</td><td class="r">${s.price_usd.toLocaleString("en")}</td><td>{s.year ?? "–"}</td><td>{s.buyer ?? "–"}</td><td class="muted note">{s.note ?? ""}</td><td><a href={s.source_url}>link</a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub gap">Top sale outside .com, per ending</h3>
+    <BarList caption="Highest reported sale per TLD" items={tldTop.map((s) => ({ label: s.domain, href: `/tld/${s.tld}/`, value: s.price_usd, display: `$${fmtCount(s.price_usd)}`, sub: s.year ? String(s.year) : undefined }))} />
+    <p class="source">Curated from press releases, filings and trade press (DNJournal, Domain Name Wire); every row links its source. Currency converted at the time of sale.</p>
+  </section>
+</Base>
+
+<style>
+  .page-head h1 em {
+    color: var(--ink-2);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    font-size: var(--step--1);
+  }
+  .legend b {
+    font-weight: 500;
+  }
+  .cell-key,
+  .grid td {
+    background: var(--surface-3);
+  }
+  .cell-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    vertical-align: -1px;
+  }
+  [data-status="available"] { background: var(--good) !important; }
+  [data-status="for_sale"] { background: var(--warn) !important; }
+  [data-status="parked"] { background: repeating-linear-gradient(45deg, var(--warn) 0 2px, transparent 2px 5px) !important; box-shadow: inset 0 0 0 1px var(--warn); }
+  [data-status="reserved"] { background: var(--k-sponsored) !important; }
+  [data-status="in_use"] { background: #3a4153 !important; }
+  [data-status="registered"] { background: #252a38 !important; }
+  [data-status="unknown"] { background: transparent !important; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .grid-wrap {
+    position: relative;
+  }
+  .grid td {
+    position: relative;
+  }
+  .grid {
+    border-collapse: separate;
+    border-spacing: 2px;
+    font-size: 0.72rem;
+  }
+  .grid th {
+    font-weight: 500;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .grid thead th {
+    height: 64px;
+    vertical-align: bottom;
+    padding: 0;
+  }
+  .grid thead th a {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-decoration: none;
+    font-family: var(--font-data);
+    color: var(--ink-2);
+  }
+  .grid thead th a:hover {
+    color: var(--accent);
+  }
+  .grid tbody th {
+    text-align: right;
+    padding-right: 10px;
+    font-family: var(--font-data);
+    color: var(--ink-2);
+  }
+  .grid td {
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 3px;
+  }
+  .explain {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 14px 32px;
+    margin: 28px 0 0;
+    font-size: var(--step--1);
+  }
+  .explain dt {
+    font-weight: 500;
+  }
+  .explain dd {
+    margin: 4px 0 0;
+    color: var(--ink-2);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px 56px;
+  }
+  .names-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px 18px;
+    font-size: var(--step--1);
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    font-size: var(--step--1);
+  }
+  .sub {
+    font-family: var(--font-ui);
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .gap {
+    margin-top: 32px;
+  }
+  .source {
+    margin-top: 16px;
+  }
+  .sales-table {
+    margin-top: 32px;
+  }
+  .note {
+    min-width: 260px;
+  }
+</style>

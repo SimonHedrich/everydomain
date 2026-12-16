@@ -1,0 +1,63 @@
+{
+ "as_of": "2026-12-16",
+ "sources": {
+  "cloudflare": {
+   "as_of": "2026-12-15",
+   "name": "Cloudflare Registrar (at cost)",
+   "url": "https://cfdomainpricing.com/prices.json"
+  },
+  "iana": {
+   "as_of": "2026-12-07",
+   "name": "IANA",
+   "url": "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
+  },
+  "icann": {
+   "as_of": "2026-12-16",
+   "name": "ICANN",
+   "url": "https://www.icann.org/resources/registries/gtlds/v2/gtlds.json"
+  },
+  "icann_reports": {
+   "as_of": "2026-08-31",
+   "name": "ICANN monthly registry reports",
+   "url": "https://www.icann.org/sites/default/files/mrr/{tld}/{tld}-transactions-{yyyymm}-en.csv"
+  },
+  "names": {
+   "as_of": "2026-12-16",
+   "name": "Registry RDAP servers and DNS",
+   "url": "https://data.iana.org/rdap/dns.json"
+  },
+  "porkbun": {
+   "as_of": "2026-12-16",
+   "name": "Porkbun",
+   "url": "https://api.porkbun.com/api/json/v3/pricing/get"
+  },
+  "registries": {
+   "as_of": "2026-12-16",
+   "name": "ccTLD registry statistics (curated, one source URL per TLD)",
+   "url": "data/manual/cctld-registrations.csv"
+  },
+  "tranco": {
+   "as_of": "2026-12-15",
+   "name": "Tranco top 1M",
+   "url": "https://tranco-list.eu/list/XNGGN/1000000"
+  }
+ },
+ "totals": {
+  "active": 1435,
+  "idn": 151,
+  "kinds": {
+   "brand": 366,
+   "country": 309,
+   "generic": 744,
+   "special": 1,
+   "sponsored": 15
+  },
+  "median_renewal": 31.41,
+  "operators": 735,
+  "registrations": 403831622,
+  "retired": 155,
+  "strings": 1603,
+  "with_price": 545,
+  "with_registrations": 1192
+ }
+}

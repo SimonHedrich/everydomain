@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the data is built · everydomain.space</title>
+<meta name="description" content="Where every number on everydomain.space comes from: sources, pipeline steps, files and the pages they feed.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--
+  Self-contained on purpose: this file lives in docs/ of the repository and is served
+  unchanged by the site at /data-flow/. No external scripts, fonts or styles.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #06070b; --surface: #0b0d14; --surface-2: #11141d; --surface-3: #181c28;
+    --line: #222838; --line-strong: #2f3648;
+    --ink: #ece8df; --ink-2: #b3b5bf; --ink-3: #868a99;
+    --accent: #f2c46d; --accent-ink: #1a1306;
+    --official: #6a98f0; --market: #c98c2a; --research: #35ad86; --curated: #9c84e6;
+    --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: inherit; text-decoration-color: rgb(242 196 109 / 0.55); text-underline-offset: 0.2em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code, .mono { font-family: var(--mono); font-size: 0.86em; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--serif); font-size: 1.4rem; text-decoration: none; }
+  .brand i { font-style: italic; }
+  .brand b { font-weight: 400; color: var(--accent); }
+  .top nav { display: flex; gap: 18px; font-size: 0.88rem; color: var(--ink-2); }
+  .top nav a { text-decoration: none; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.05; text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); }
+  h2 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem); }
+  .lede { margin: 18px 0 0; max-width: 64ch; font-size: 1.15rem; color: var(--ink-2); }
+  section { padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line); }
+  .head { padding: clamp(48px, 8vw, 104px) 0 clamp(32px, 4vw, 48px); }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin-bottom: 28px; }
+  .sec-head p { margin: 0; max-width: 62ch; color: var(--ink-2); }
+
+  /* legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--ink-2); }
+  .legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--c); vertical-align: 0; }
+
+  /* the flow */
+  .flow { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 36px; align-items: start; }
+  .col { display: grid; gap: 12px; position: relative; z-index: 1; }
+  .col > h3 { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+  .node { position: relative; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; font-size: 0.84rem; cursor: pointer; transition: border-color 200ms var(--ease), opacity 200ms var(--ease), transform 200ms var(--ease); }
+  .node:hover { border-color: var(--ink-3); }
+  .node .t { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+  .node .t::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); box-shadow: 0 0 8px var(--c, transparent); }
+  .node .d { margin-top: 4px; color: var(--ink-2); line-height: 1.45; }
+  .node .m { margin-top: 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); overflow-wrap: anywhere; }
+  .node[data-kind="official"] { --c: var(--official); }
+  .node[data-kind="market"] { --c: var(--market); }
+  .node[data-kind="research"] { --c: var(--research); }
+  .node[data-kind="curated"] { --c: var(--curated); }
+  .node[data-kind="file"] { --c: var(--ink-3); }
+  .node[data-kind="out"] { --c: var(--accent); }
+  .flow.focus .node { opacity: 0.28; }
+  .flow.focus .node.on { opacity: 1; border-color: var(--accent); }
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  svg.wires path { fill: none; stroke: #39415a; stroke-width: 1.2; transition: stroke 200ms var(--ease), opacity 200ms var(--ease); }
+  .flow.focus svg.wires path { opacity: 0.12; }
+  .flow.focus svg.wires path.on { opacity: 1; stroke: var(--accent); stroke-width: 1.6; }
+  .hint { margin-top: 18px; font-size: 0.85rem; color: var(--ink-3); }
+  @media (max-width: 1180px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+    svg.wires { display: none; }
+    .col.stage { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) { .flow { grid-template-columns: 1fr; } }
+
+  /* steps */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  ol.steps > li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0 20px; padding: 22px 0; border-top: 1px solid var(--line); counter-increment: s; }
+  ol.steps > li::before { content: counter(s); font-family: var(--serif); font-size: 2.2rem; line-height: 1; color: var(--accent); }
+  ol.steps h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+  ol.steps p { margin: 0; max-width: 72ch; color: var(--ink-2); }
+  ol.steps p + p { margin-top: 8px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { text-align: left; font-weight: 500; color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+  td:first-child { color: var(--ink); white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 56px; }
+  ul.list { margin: 0; padding-left: 1.1em; color: var(--ink-2); display: grid; gap: 8px; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">every<i>domain</i><b>.space</b></a>
+  <nav><a href="/">Galaxy</a><a href="/explore/">Explore</a><a href="/about/">About</a><a href="https://github.com/SimonHedrich/everydomain">GitHub</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>How the data is built</h1>
+    <p class="lede">Every number on the site comes from a public source, passes through one small, tested step of the pipeline, and ends up in a single dataset the static site reads. Click any box to follow its data from source to page.</p>
+    <ul class="legend">
+      <li style="--c: var(--official)">Official record (IANA, ICANN, registries)</li>
+      <li style="--c: var(--market)">Market data (registrar price lists)</li>
+      <li style="--c: var(--research)">Research data and live checks (Tranco, RDAP, DNS)</li>
+      <li style="--c: var(--curated)">Curated by hand, one source URL per row</li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="flow-title">
+    <div class="sec-head">
+      <h2 id="flow-title">Source to page</h2>
+      <p>Three layers that only talk through files: <b>fetch</b> (polite, cached HTTP), <b>parse</b> (one module per source → one JSON file), <b>build</b> (offline merge). Raw and parsed files stay out of git; only the merged dataset is committed, so its history is price and size history.</p>
+    </div>
+
+    <div class="flow" id="flow">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+      <div class="col">
+        <h3>Sources</h3>
+        <div class="node" data-kind="official" id="s-iana" data-to="p-iana" tabindex="0">
+          <div class="t">IANA root zone database</div>
+          <div class="d">Every TLD that exists or existed: type, status, manager, country, dates, WHOIS/RDAP servers.</div>
+          <div class="m">iana.org/domains/root/db · ~1,600 pages · monthly</div>
+        </div>
+        <div class="node" data-kind="official" id="s-rdapboot" data-to="p-iana" tabindex="0">
+          <div class="t">IANA RDAP bootstrap</div>
+          <div class="d">The RDAP server of each TLD – reveals the back-end provider.</div>
+          <div class="m">data.iana.org/rdap/dns.json · daily</div>
+        </div>
+        <div class="node" data-kind="official" id="s-gtlds" data-to="p-icann" tabindex="0">
+          <div class="t">ICANN gtlds.json</div>
+          <div class="d">Every gTLD contract: operator, signing and delegation dates, brand flag, removal.</div>
+          <div class="m">icann.org/…/gtlds.json · 560 KB · daily</div>
+        </div>
+        <div class="node" data-kind="official" id="s-mrr" data-to="p-reports" tabindex="0">
+          <div class="t">ICANN monthly registry reports</div>
+          <div class="d">Registered domains, adds, deletes and registrars per gTLD and month.</div>
+          <div class="m">1 CSV per gTLD/month · ~100 MB/month · 3 months lag · 10 s crawl delay</div>
+        </div>
+        <div class="node" data-kind="market" id="s-porkbun" data-to="p-prices" tabindex="0">
+          <div class="t">Porkbun pricing API</div>
+          <div class="d">Retail first-year, renewal and transfer price for ~820 TLDs. No key needed.</div>
+          <div class="m">api.porkbun.com/…/pricing/get · daily</div>
+        </div>
+        <div class="node" data-kind="market" id="s-cf" data-to="p-prices" tabindex="0">
+          <div class="t">Cloudflare Registrar (at cost)</div>
+          <div class="d">Wholesale + ICANN fee, no markup – the price floor. Via an MIT-licensed mirror.</div>
+          <div class="m">cfdomainpricing.com/prices.json · ~410 TLDs · daily</div>
+        </div>
+        <div class="node" data-kind="research" id="s-tranco" data-to="p-tranco" tabindex="0">
+          <div class="t">Tranco top 1M</div>
+          <div class="d">Research ranking of the most visited sites, combined from five providers over 30 days.</div>
+          <div class="m">tranco-list.eu · 10 MB zip · daily list, fetched weekly</div>
+        </div>
+        <div class="node" data-kind="research" id="s-rdap" data-to="p-names" tabindex="0">
+          <div class="t">Registry RDAP + DNS</div>
+          <div class="d">Live lookup of each sought-after name: registered? by whom, since when, which nameservers.</div>
+          <div class="m">24 words × 60 TLDs · re-checked monthly</div>
+        </div>
+        <div class="node" data-kind="curated" id="s-manual" data-to="m-manual" tabindex="0">
+          <div class="t">Registry statistics, policies, press</div>
+          <div class="d">ccTLD counts (78) and rules (100), parent companies, record sales (54) – each row with its source URL.</div>
+          <div class="m">researched by hand · reviewed per refresh</div>
+        </div>
+      </div>
+
+      <div class="col stage">
+        <h3>Pipeline step</h3>
+        <div class="node" data-kind="file" id="p-iana" data-to="i-iana" tabindex="0">
+          <div class="t">iana</div>
+          <div class="d">Parses the index and one page per TLD; keeps organisation names, drops personal contacts.</div>
+          <div class="m">iana.py · BeautifulSoup</div>
+        </div>
+        <div class="node" data-kind="file" id="p-icann" data-to="i-gtlds" tabindex="0">
+          <div class="t">icann</div>
+          <div class="d">Renames gtlds.json fields to snake case.</div>
+          <div class="m">icann.py</div>
+        </div>
+        <div class="node" data-kind="file" id="p-reports" data-to="i-regs" tabindex="0">
+          <div class="t">reports</div>
+          <div class="d">Keeps only the Totals row per CSV; resumable; one cached month per year for growth.</div>
+          <div class="m">icann.py · ~3 h per month</div>
+        </div>
+        <div class="node" data-kind="file" id="p-prices" data-to="i-prices" tabindex="0">
+          <div class="t">prices</div>
+          <div class="d">Normalises both lists to USD floats; a 0 price means "not sold".</div>
+          <div class="m">prices.py</div>
+        </div>
+        <div class="node" data-kind="file" id="p-tranco" data-to="i-tranco" tabindex="0">
+          <div class="t">tranco</div>
+          <div class="d">Counts sites per TLD in the top 1k / 10k / 100k / 1M, keeps the three best-ranked.</div>
+          <div class="m">tranco.py</div>
+        </div>
+        <div class="node" data-kind="file" id="p-names" data-to="i-names" tabindex="0">
+          <div class="t">names</div>
+          <div class="d">RDAP 404 + not in DNS = free; registry-held IDs = reserved; marketplace NS = for sale; else unsure.</div>
+          <div class="m">names.py · dnspython</div>
+        </div>
+      </div>
+
+      <div class="col stage">
+        <h3>Parsed (data/interim, not in git)</h3>
+        <div class="node" data-kind="file" id="i-iana" data-to="b-build" tabindex="0"><div class="t">iana.json</div><div class="m">1,603 strings</div></div>
+        <div class="node" data-kind="file" id="i-gtlds" data-to="b-build" tabindex="0"><div class="t">icann-gtlds.json</div><div class="m">1,276 contracts</div></div>
+        <div class="node" data-kind="file" id="i-regs" data-to="b-build" tabindex="0"><div class="t">icann-registrations.json</div><div class="m">1,114 gTLDs + history</div></div>
+        <div class="node" data-kind="file" id="i-prices" data-to="b-build" tabindex="0"><div class="t">prices.json</div><div class="m">2 registrars, USD</div></div>
+        <div class="node" data-kind="file" id="i-tranco" data-to="b-build" tabindex="0"><div class="t">tranco.json</div><div class="m">~1,000 TLDs</div></div>
+        <div class="node" data-kind="file" id="i-names" data-to="b-build" tabindex="0"><div class="t">names.json</div><div class="m">1,440 checks</div></div>
+        <div class="node" data-kind="curated" id="m-manual" data-to="b-build" tabindex="0"><div class="t">data/manual/*.csv</div><div class="d">In git: operators, back-ends, ccTLD counts and policies, record sales.</div></div>
+      </div>
+
+      <div class="col stage">
+        <h3>Build (offline)</h3>
+        <div class="node" data-kind="out" id="b-build" data-to="o-tlds o-ops o-names o-sales o-meta" tabindex="0">
+          <div class="t">build</div>
+          <div class="d">Merges by TLD; classifies kind (generic, country, brand, sponsored, special); maps managers to parent companies and RDAP hosts to back-ends; computes growth; attaches source + date to every figure.</div>
+          <div class="m">build.py · no network · tested</div>
+        </div>
+      </div>
+
+      <div class="col stage">
+        <h3>Dataset (data/out, in git)</h3>
+        <div class="node" data-kind="out" id="o-tlds" data-to="w-galaxy w-explore w-tld w-insights w-countries w-special" tabindex="0"><div class="t">tlds.json</div><div class="m">1 record per TLD · 1.6 MB</div></div>
+        <div class="node" data-kind="out" id="o-ops" data-to="w-ops w-galaxy" tabindex="0"><div class="t">operators.json</div><div class="m">738 operators</div></div>
+        <div class="node" data-kind="out" id="o-names" data-to="w-names w-tld" tabindex="0"><div class="t">names.json</div></div>
+        <div class="node" data-kind="out" id="o-sales" data-to="w-names w-tld" tabindex="0"><div class="t">sales.json</div></div>
+        <div class="node" data-kind="out" id="o-meta" data-to="w-about" tabindex="0"><div class="t">meta.json</div><div class="m">sources, dates, totals</div></div>
+      </div>
+
+      <div class="col stage">
+        <h3>Site (Astro, static)</h3>
+        <div class="node" data-kind="out" id="w-galaxy" tabindex="0"><div class="t">Galaxy</div><div class="d">3D network: size, kind, operator clusters.</div></div>
+        <div class="node" data-kind="out" id="w-explore" tabindex="0"><div class="t">Explore</div><div class="d">Sort and filter every TLD.</div></div>
+        <div class="node" data-kind="out" id="w-tld" tabindex="0"><div class="t">1,603 TLD pages</div><div class="d">Everything about one ending, with sources.</div></div>
+        <div class="node" data-kind="out" id="w-insights" tabindex="0"><div class="t">Insights</div><div class="d">Largest, growth, prices, popularity, timeline.</div></div>
+        <div class="node" data-kind="out" id="w-countries" tabindex="0"><div class="t">Countries</div><div class="d">Map, rankings, local-presence rules.</div></div>
+        <div class="node" data-kind="out" id="w-special" tabindex="0"><div class="t">Special</div><div class="d">Brands, sponsored, reserved, retired.</div></div>
+        <div class="node" data-kind="out" id="w-names" tabindex="0"><div class="t">Names</div><div class="d">Availability grid, record sales.</div></div>
+        <div class="node" data-kind="out" id="w-ops" tabindex="0"><div class="t">Operators</div><div class="d">738 pages, parent companies.</div></div>
+        <div class="node" data-kind="out" id="w-about" tabindex="0"><div class="t">About</div><div class="d">Sources with as-of dates.</div></div>
+      </div>
+    </div>
+    <p class="hint">Click or focus a box to light up everything it feeds and everything it depends on. Press Escape to clear.</p>
+  </section>
+
+  <section aria-labelledby="steps-title">
+    <div class="sec-head"><h2 id="steps-title">What I did, in order</h2></div>
+    <ol class="steps">
+      <li><div><h3>Found the ground truth</h3><p>Third-party TLD sites copy from a few official records with their own lag and errors. The root zone (IANA) says what exists and who manages it; ICANN's contracts and monthly reports say who operates each gTLD and how many names it holds. ccTLDs have no ICANN contract, so only their registries know their size.</p></div></li>
+      <li><div><h3>Built a polite fetcher first</h3><p>One request at a time, a pause per host (10 s for icann.org as its robots.txt asks), a User-Agent naming the project, conditional requests and an on-disk cache. Re-running is free; an interrupted three-hour run resumes where it stopped. Servers that say "come back tomorrow" get skipped, not waited on.</p></div></li>
+      <li><div><h3>One parser per source, one file per parser</h3><p>Each source module turns its downloads into one clean JSON file with <code>source</code> and <code>as_of</code>. The parsers are unit-tested on small hand-written samples of each format (Verisign's upper-case TOTALS row, Porkbun's "2,060.25" prices, RDAP's vCard arrays…).</p></div></li>
+      <li><div><h3>Chose price sources by what's open</h3><p>Registries don't publish retail prices, and most wholesale prices are confidential. Porkbun has a public API; Cloudflare sells at cost, which approximates wholesale. Namecheap, Spaceship, NameSilo and tld-list.com block automated access, so they're out rather than scraped around.</p></div></li>
+      <li><div><h3>Made availability honest</h3><p>"Free" is hard to know: registries answer RDAP 404 for reserved and premium names too. So each name is checked twice – RDAP at the registry and NS records in DNS – and every result says which check supports it. Nameservers at a marketplace mean "listed for sale"; anything ambiguous is shown as unsure.</p></div></li>
+      <li><div><h3>Curated what has no API</h3><p>ccTLD counts, registration rules, parent companies and record sales were researched by hand into CSV files in <code>data/manual/</code>, every row with a source URL. Aggregator figures (e.g. DomainTools) are flagged as estimates on the site.</p></div></li>
+      <li><div><h3>Merged offline</h3><p>The build step has no network access: it merges interim and manual files by TLD, classifies kinds, groups shell companies under parents (Binky Moon and Dog Beach → Identity Digital), derives the back-end from RDAP hosts, computes growth, and writes the dataset with sorted keys so unchanged data gives an unchanged file.</p></div></li>
+      <li><div><h3>Rendered statically</h3><p>Astro renders one page per TLD and per operator at build time; only the galaxy, the explorer, search and two charts run in the browser, and they fetch a slim 200 KB JSON instead of the full dataset. GitHub Actions builds and deploys on every push.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="fields-title">
+    <div class="sec-head"><h2 id="fields-title">Which source answers which question</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Question</th><th>Field</th><th>Source</th><th>Caveat</th></tr></thead>
+        <tbody>
+          <tr><td>Which TLDs exist?</td><td><code>status</code>, <code>kind</code></td><td>IANA root zone database</td><td>"Sponsored" isn't shown by IANA any more; kept as a fixed list.</td></tr>
+          <tr><td>Who runs it?</td><td><code>manager</code>, <code>parent</code>, <code>backend</code></td><td>IANA; curated parent table; RDAP host</td><td>Parent companies only for groups we could source.</td></tr>
+          <tr><td>How big is it?</td><td><code>registrations</code></td><td>ICANN reports (gTLD), registries (ccTLD)</td><td>ICANN lags ~3 months; ccTLD dates differ.</td></tr>
+          <tr><td>Is it growing?</td><td><code>yoy</code></td><td>ICANN reports, same month a year earlier</td><td>gTLDs only; promotions distort it.</td></tr>
+          <tr><td>What does it cost?</td><td><code>prices</code></td><td>Porkbun, Cloudflare</td><td>Standard price; premium names cost more.</td></tr>
+          <tr><td>Is it used?</td><td><code>popularity</code></td><td>Tranco top 1M</td><td>Rank lists favour big sites and spam-heavy TLDs.</td></tr>
+          <tr><td>Can I register it?</td><td><code>policy</code></td><td>ICANN brand flag; registry policies</td><td>ccTLD rules classified by hand; check before buying.</td></tr>
+          <tr><td>Is the name free?</td><td><code>names</code></td><td>RDAP + DNS</td><td>Reserved/premium look free; marketplace NS is a hint.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="two">
+      <div>
+        <h2 id="run-title">Run it yourself</h2>
+        <p class="lede" style="font-size:1rem">Needs <a href="https://docs.astral.sh/uv/">uv</a>. A first full run takes about three hours, almost all of it ICANN's crawl delay.</p>
+<pre class="mono" style="background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:16px;overflow-x:auto;color:var(--ink-2)">cd pipeline
+uv run everydomain-pipeline          # every step
+uv run everydomain-pipeline prices tranco build
+uv run pytest</pre>
+      </div>
+      <div>
+        <h2>What it doesn't do</h2>
+        <ul class="list" style="margin-top:18px">
+          <li>No zone files (ICANN CZDS) – their terms forbid republishing contents; counts from reports suffice.</li>
+          <li>No scraping of sites that block bots or ask not to be crawled.</li>
+          <li>No visitor tracking; the site is static files.</li>
+          <li>No personal data: IANA contact names are dropped at parse time.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">everydomain.space · code and data pipeline: <a href="https://github.com/SimonHedrich/everydomain">github.com/SimonHedrich/everydomain</a> (MIT) · this page: <code>docs/data-flow.html</code></div></footer>
+
+<script>
+  // Draw connectors between boxes (data-to) and highlight a box's upstream and downstream.
+  (function () {
+    const flow = document.getElementById("flow");
+    const svg = document.getElementById("wires");
+    const nodes = [...flow.querySelectorAll(".node")];
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    const edges = [];
+    for (const n of nodes) for (const to of (n.dataset.to || "").split(" ").filter(Boolean)) if (byId[to]) edges.push([n.id, to]);
+
+    function draw() {
+      const box = flow.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      svg.innerHTML = "";
+      for (const [a, b] of edges) {
+        const ra = byId[a].getBoundingClientRect();
+        const rb = byId[b].getBoundingClientRect();
+        const x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top;
+        const x2 = rb.left - box.left, y2 = rb.top + Math.min(rb.height / 2, 22) - box.top;
+        const dx = Math.max(16, (x2 - x1) / 2);
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`);
+        p.dataset.a = a; p.dataset.b = b;
+        svg.appendChild(p);
+      }
+      apply();
+    }
+
+    let active = null;
+    function related(id) {
+      const set = new Set([id]);
+      const walk = (start, dir) => {
+        const stack = [start];
+        while (stack.length) {
+          const cur = stack.pop();
+          for (const [a, b] of edges) {
+            const next = dir === "down" ? (a === cur ? b : null) : (b === cur ? a : null);
+            if (next && !set.has(next)) { set.add(next); stack.push(next); }
+          }
+        }
+      };
+      walk(id, "down"); walk(id, "up");
+      return set;
+    }
+    function apply() {
+      const set = active ? related(active) : null;
+      flow.classList.toggle("focus", !!set);
+      for (const n of nodes) n.classList.toggle("on", !!set && set.has(n.id));
+      for (const p of svg.querySelectorAll("path")) p.classList.toggle("on", !!set && set.has(p.dataset.a) && set.has(p.dataset.b));
+    }
+    for (const n of nodes) {
+      n.addEventListener("click", () => { active = active === n.id ? null : n.id; apply(); });
+      n.addEventListener("focus", () => { active = n.id; apply(); });
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { active = null; apply(); document.activeElement?.blur?.(); } });
+    new ResizeObserver(draw).observe(flow);
+    window.addEventListener("load", draw);
+  })();
+</script>
+</body>
+</html>

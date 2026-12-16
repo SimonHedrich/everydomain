@@ -1,0 +1,209 @@
+---
+import Galaxy from "../components/Galaxy.tsx";
+import Base from "../layouts/Base.astro";
+import {
+  active,
+  dot,
+  fmtCount,
+  fmtMonth,
+  fmtPct,
+  fmtUsd,
+  meta,
+  operators,
+  renewal,
+} from "../lib/data";
+
+const t = meta.totals;
+const withRegs = active.filter((x) => x.registrations);
+const bySize = [...withRegs].sort((a, b) => b.registrations!.count - a.registrations!.count);
+const com = bySize[0];
+const comShare = com.registrations!.count / t.registrations;
+const growers = withRegs
+  .filter((x) => x.registrations!.yoy != null && (x.registrations!.count_year_before ?? 0) >= 50_000)
+  .sort((a, b) => b.registrations!.yoy! - a.registrations!.yoy!);
+const priced = active.filter((x) => renewal(x) != null && x.kind !== "brand");
+const priciest = [...priced].sort((a, b) => renewal(b)! - renewal(a)!)[0];
+const cheapest = [...priced].sort((a, b) => renewal(a)! - renewal(b)!)[0];
+const topOp = operators[0];
+const punch = active
+  .filter((x) => x.registrations && x.registrations.count >= 500_000 && x.popularity)
+  .map((x) => ({ t: x, ratio: x.popularity!.top_1000000 / (x.registrations!.count / 1000) }))
+  .sort((a, b) => b.ratio - a.ratio)[0];
+const brands = t.kinds.brand ?? 0;
+---
+
+<Base
+  title="everydomain.space – every top-level domain, charted"
+  description={`All ${t.active.toLocaleString("en")} top-level domains as an explorable galaxy: operators, registrations, prices, popularity and who may register – from IANA and ICANN records.`}
+  bare
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <Galaxy client:only="react" />
+    <div class="hero-text">
+      <h1 id="hero-title">
+        {t.active.toLocaleString("en")} endings.<br /><em>One sky.</em>
+      </h1>
+      <p>
+        Every top-level domain in the root zone, sized by how many names it holds and clustered
+        by the company that runs it.
+      </p>
+      <p class="hint">Drag to turn · zoom in · click a star</p>
+    </div>
+  </section>
+
+  <section class="wrap findings" aria-labelledby="findings-title">
+    <h2 id="findings-title">What the records say</h2>
+    <ol class="facts">
+      <li>
+        <p class="fact-figure">{fmtPct(comShare).replace("+", "")}</p>
+        <p>
+          of the {fmtCount(t.registrations)} domains we can count are <a href="/tld/com/">.com</a>:{" "}
+          {fmtCount(com.registrations!.count)} names. The next largest, <a
+            href={`/tld/${bySize[1].tld}/`}>{dot(bySize[1])}</a
+          >, has {fmtCount(bySize[1].registrations!.count)}.
+        </p>
+      </li>
+      <li>
+        <p class="fact-figure">{topOp.tlds.length}</p>
+        <p>
+          TLDs belong to <a href={`/operators/${topOp.slug}/`}>{topOp.name}</a>, hidden behind
+          entity names like “Binky Moon, LLC” and “Dog Beach, LLC”. No one runs more.
+        </p>
+      </li>
+      <li>
+        <p class="fact-figure">{brands}</p>
+        <p>
+          are <a href="/special/#brands">brand TLDs</a> such as .google or .bmw – in the root zone,
+          but closed to everyone except the company that owns them.
+        </p>
+      </li>
+      {
+        growers[0] && (
+          <li>
+            <p class="fact-figure">{fmtPct(growers[0].registrations!.yoy!)}</p>
+            <p>
+              in a year: <a href={`/tld/${growers[0].tld}/`}>{dot(growers[0])}</a> grew fastest among
+              gTLDs with 50k+ names (to {fmtMonth(growers[0].registrations!.as_of)}).
+              <a href="/insights/#growth">See all movers</a>.
+            </p>
+          </li>
+        )
+      }
+      <li>
+        <p class="fact-figure">{fmtUsd(renewal(priciest)!, 0)}</p>
+        <p>
+          a year renews <a href={`/tld/${priciest.tld}/`}>{dot(priciest)}</a>, the most expensive
+          public ending. The cheapest, <a href={`/tld/${cheapest.tld}/`}>{dot(cheapest)}</a>, renews
+          for {fmtUsd(renewal(cheapest)!)}. Median: {fmtUsd(t.median_renewal)}.
+        </p>
+      </li>
+      {
+        punch && (
+          <li>
+            <p class="fact-figure">{punch.ratio.toFixed(1)}</p>
+            <p>
+              top-million sites per thousand registrations make{" "}
+              <a href={`/tld/${punch.t.tld}/`}>{dot(punch.t)}</a> the ending real projects use most,
+              relative to its size. <a href="/insights/#popularity">Popularity vs size</a>.
+            </p>
+          </li>
+        )
+      }
+    </ol>
+    <p class="findings-more">
+      <a href="/explore/">Sort and filter all {t.active.toLocaleString("en")}</a>
+      <a href="/countries/">Country codes on a map</a>
+      <a href="/names/">Which famous names are still free</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+  }
+  .hero-text {
+    position: absolute;
+    left: var(--gutter);
+    top: clamp(96px, 16vh, 160px);
+    max-width: 30rem;
+    pointer-events: none;
+  }
+  .hero-text h1 {
+    font-size: clamp(2.6rem, 1.6rem + 4vw, 5.2rem);
+    text-shadow: 0 2px 24px rgb(6 7 11 / 0.9);
+  }
+  .hero-text em {
+    color: var(--accent);
+  }
+  .hero-text .hint {
+    margin-top: 10px;
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  .hero-text p {
+    margin-top: 16px;
+    color: var(--ink-2);
+    max-width: 34ch;
+    text-shadow: 0 1px 12px rgb(6 7 11 / 0.95);
+  }
+  @media (max-width: 760px) {
+    .hero-text {
+      top: auto;
+      bottom: 24px;
+      right: var(--gutter);
+    }
+    .hero-text h1 {
+      font-size: 2.4rem;
+    }
+    .hero-text p:not(.hint) {
+      display: none;
+    }
+  }
+  .findings {
+    padding-block: clamp(56px, 9vw, 120px);
+  }
+  .findings h2 {
+    font-size: var(--step-3);
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 40px clamp(24px, 4vw, 56px);
+  }
+  .facts li {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+  }
+  .fact-figure {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .facts p:not(.fact-figure) {
+    color: var(--ink-2);
+  }
+  .findings-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: clamp(40px, 6vw, 72px);
+    font-weight: 500;
+  }
+  .findings-more a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .findings-more a::after {
+    content: " →";
+  }
+  .findings-more a:hover {
+    text-decoration: underline;
+  }
+</style>

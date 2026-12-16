@@ -1,11 +1,12 @@
-# Publishes site/ to GitHub Pages (everydomain.space) on every push to main that touches it.
-# The site is plain static files for now – no build step until the frontend is chosen.
+# Builds the Astro site from data/out/ and publishes it to GitHub Pages (everydomain.space).
+# Runs on pushes to main that change the site or the dataset, and when the weekly data
+# refresh dispatches it (pushes made with GITHUB_TOKEN don't trigger workflows themselves).
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: [site/**, .github/workflows/pages.yml]
+    paths: [site/**, data/out/**, docs/data-flow.html, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -23,11 +24,24 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site/dist
       - id: deployment
         uses: actions/deploy-pages@v4

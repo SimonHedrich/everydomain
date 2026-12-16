@@ -1,0 +1,8677 @@
+{
+ "as_of": "2026-12-16",
+ "names": {
+  "ai.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.app": {
+   "checked": "2026-12-16",
+   "registered": "2026-02-24",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.ar": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "ai.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.biz": {
+   "checked": "2026-12-16",
+   "registered": "2020-07-09",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "ai.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-09-22",
+   "registrar": "Tucows.com Co.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-10-13",
+   "registrar": "Alibaba Cloud Computing (Beijing) Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "ai.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.com": {
+   "checked": "2026-12-16",
+   "registered": "1993-05-04",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.cz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-18",
+   "registrar": "ZONER a. s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.eu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.fi": {
+   "checked": "2026-12-16",
+   "registered": "2016-09-12",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.fr": {
+   "checked": "2026-12-16",
+   "registered": "2015-03-11",
+   "registrar": "EXCEPTIONNEL",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.gr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.id": {
+   "checked": "2026-12-16",
+   "registered": "2026-01-27",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.in": {
+   "checked": "2026-12-16",
+   "registered": "2021-09-03",
+   "registrar": "National Internet Exchange of India",
+   "status": "reserved",
+   "via": "rdap+dns"
+  },
+  "ai.info": {
+   "checked": "2026-12-16",
+   "registered": "2024-06-17",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.it": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.jp": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.live": {
+   "checked": "2026-12-16",
+   "registered": "2018-08-28",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.mx": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.net": {
+   "checked": "2026-12-16",
+   "registered": "1995-01-20",
+   "registrar": "Domain.com - Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.nl": {
+   "checked": "2026-12-16",
+   "registered": "2000-12-15",
+   "registrar": "team.blue nl B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.online": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2025-06-14",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "ai.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-09-20",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.pl": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-19",
+   "registrar": "Dinfo.pl Sylwia Wierońska",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.pro": {
+   "checked": "2026-12-16",
+   "registered": "2023-07-11",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "ai.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "ai.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.top": {
+   "checked": "2026-12-16",
+   "registered": "2017-02-28",
+   "registrar": "阿里云计算有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.tv": {
+   "checked": "2026-12-16",
+   "registered": "2004-04-16",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "ai.ua": {
+   "checked": "2026-12-16",
+   "registered": "2014-03-11",
+   "registrar": "Internet Invest LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-11",
+   "registrar": "GoDaddy.com, LLC.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.us": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "ai.vip": {
+   "checked": "2026-12-16",
+   "registered": "2017-07-25",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "ai.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "ai.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2022-03-28",
+   "registrar": "TLD Registrar Solutions Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "ai.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "app.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.app": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "app.ar": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-30",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.br": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.ca": {
+   "checked": "2026-12-16",
+   "registered": "2005-04-19",
+   "registrar": "Tucows.com Co.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "app.cc": {
+   "checked": "2026-12-16",
+   "registered": "2015-05-09",
+   "registrar": "eName Technology Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "app.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "app.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.com": {
+   "checked": "2026-12-16",
+   "registered": "1994-07-07",
+   "registrar": "GoDaddy Corporate Domains, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.cz": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-10",
+   "registrar": "INTERNET CZ, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.fi": {
+   "checked": "2026-12-16",
+   "registered": "2010-11-15",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.fr": {
+   "checked": "2026-12-16",
+   "registered": "2021-05-09",
+   "registrar": "TLD Registrar Solutions Ltd",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.id": {
+   "checked": "2026-12-16",
+   "registered": "2016-07-22",
+   "registrar": "PT JC Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.in": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "app.info": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2026-11-01",
+   "registrar": "UM DOMAINS PTE. LTD",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "app.io": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "app.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.jp": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "app.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.live": {
+   "checked": "2026-12-16",
+   "registered": "2024-12-30",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.me": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "app.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.net": {
+   "checked": "2026-12-16",
+   "registered": "2000-09-26",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.nl": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-20",
+   "registrar": "Hosting Secure",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "app.org": {
+   "checked": "2026-12-16",
+   "registered": "1997-05-14",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.pl": {
+   "checked": "2026-12-16",
+   "registered": "2006-09-21",
+   "registrar": "premium.pl Sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.pro": {
+   "checked": "2026-12-16",
+   "registered": "2012-01-25",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "app.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "app.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "app.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.top": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "registered": "2015-01-05",
+   "registrar": "阿里云计算有限公司",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "app.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.tv": {
+   "checked": "2026-12-16",
+   "registered": "2010-03-19",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.tw": {
+   "checked": "2026-12-16",
+   "registered": "2006-04-14",
+   "registrar": "NET-CHINESE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.ua": {
+   "checked": "2026-12-16",
+   "registered": "2009-07-03",
+   "registrar": "NIC.UA LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.uk": {
+   "checked": "2026-12-16",
+   "registered": "2017-09-29",
+   "registrar": "Christopher Clark",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-07-05",
+   "registrar": "22net, Inc.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "app.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "app.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2019-07-17",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "app.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "art.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Dynadot Inc",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "art.app": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2019-07-18",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "art.ar": {
+   "checked": "2026-12-16",
+   "registered": "2024-08-23",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "art.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.au": {
+   "checked": "2026-12-16",
+   "status": "unknown"
+  },
+  "art.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "EuroDNS SA",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.br": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-16",
+   "registrar": "CSC Corporate Domains (Canada) Company",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-30",
+   "registrar": "eNom, LLC",
+   "status": "registered",
+   "via": "rdap"
+  },
+  "art.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "art.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "art.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "art.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.com": {
+   "checked": "2026-12-16",
+   "registered": "1998-11-24",
+   "registrar": "CSC Corporate Domains, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.cz": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-30",
+   "registrar": "ACTIVE 24, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-01",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.fr": {
+   "checked": "2026-12-16",
+   "registered": "1997-06-12",
+   "registrar": "CSC CORPORATE DOMAINS INC.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.id": {
+   "checked": "2026-12-16",
+   "registered": "2021-05-06",
+   "registrar": "PT Jagat Informasi Solusi (int)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-29",
+   "registrar": "Easyspace Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "art.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-09-21",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-06-06",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.nl": {
+   "checked": "2026-12-16",
+   "registered": "1999-08-16",
+   "registrar": "Registrar.eu",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.online": {
+   "checked": "2026-12-16",
+   "registered": "2026-01-09",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-01-09",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.pl": {
+   "checked": "2026-12-16",
+   "registered": "1995-01-01",
+   "registrar": "Consulting Service Sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.pro": {
+   "checked": "2026-12-16",
+   "registered": "2019-12-04",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "art.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "art.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "art.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.top": {
+   "checked": "2026-12-16",
+   "registered": "2017-03-09",
+   "registrar": "阿里云计算有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "art.tv": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2001-02-21",
+   "registrar": "eNom, LLC",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "art.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "art.ua": {
+   "checked": "2026-12-16",
+   "registered": "2005-03-07",
+   "registrar": "Hosting Ukraine LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.uk": {
+   "checked": "2026-12-16",
+   "registered": "2019-06-21",
+   "registrar": "CSC Corporate Domains, Inc",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "art.us": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "art.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-31",
+   "registrar": "Chengdu West Dimension Digital Technology Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "art.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2020-12-28",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "art.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-15",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-02",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.ar": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bank.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.be": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.biz": {
+   "checked": "2026-12-16",
+   "registered": "2025-06-13",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bank.ca": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2005-02-08",
+   "registrar": "CanSpace Solutions Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "bank.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-09",
+   "registrar": "Gandi SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "bank.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bank.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.com": {
+   "checked": "2026-12-16",
+   "registered": "1998-12-12",
+   "registrar": "SafeNames Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.cz": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-30",
+   "registrar": "WEDOS Internet, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.es": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "status": "parked",
+   "via": "dns"
+  },
+  "bank.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.fi": {
+   "checked": "2026-12-16",
+   "registered": "2008-01-18",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.fr": {
+   "checked": "2026-12-16",
+   "registered": "2000-04-26",
+   "registrar": "SAFEBRANDS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.id": {
+   "checked": "2026-12-16",
+   "registered": "2023-02-14",
+   "registrar": "PT Cloud Hosting Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-17",
+   "registrar": "National Internet Exchange of India",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bank.io": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.live": {
+   "checked": "2026-12-16",
+   "registered": "2016-04-04",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-11-21",
+   "registrar": "Domain.com - Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.nl": {
+   "checked": "2026-12-16",
+   "registered": "1999-03-03",
+   "registrar": "ZXCS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bank.org": {
+   "checked": "2026-12-16",
+   "registered": "1999-03-01",
+   "registrar": "eNom, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.pl": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-04",
+   "registrar": "home.pl sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-08-22",
+   "registrar": "EuroDNS S.A.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bank.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.top": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "registered": "2020-12-04",
+   "registrar": "阿里云计算有限公司",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "bank.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.tv": {
+   "checked": "2026-12-16",
+   "registered": "2007-06-18",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-11-06",
+   "registrar": "PCHOME",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.ua": {
+   "checked": "2026-12-16",
+   "registered": "2004-04-02",
+   "registrar": "Hosting Ukraine LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.uk": {
+   "checked": "2026-12-16",
+   "registered": "2019-06-21",
+   "registrar": "CSC Corporate Domains, Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bank.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-10-27",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bank.vn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bank.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2021-11-08",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bank.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "best.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.app": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2020-07-17",
+   "registrar": "Porkbun LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "best.ar": {
+   "checked": "2026-12-16",
+   "registered": "2020-09-15",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Chengdu West Dimension Digital Technology Co., Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "best.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-09-30",
+   "registrar": "easyDNS Technologies Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.cc": {
+   "checked": "2026-12-16",
+   "registered": "2004-12-14",
+   "registrar": "Alibaba Cloud Computing (Beijing) Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.cl": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "best.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.com": {
+   "checked": "2026-12-16",
+   "registered": "1994-08-31",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.cz": {
+   "checked": "2026-12-16",
+   "registered": "1996-09-04",
+   "registrar": "ACTIVE 24, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.fi": {
+   "checked": "2026-12-16",
+   "registered": "2008-09-18",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.fr": {
+   "checked": "2026-12-16",
+   "registered": "1998-01-05",
+   "registrar": "ECRITEL",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.gr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "best.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.id": {
+   "checked": "2026-12-16",
+   "registered": "2026-10-13",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "#1 Indian Domains dba Mitsu.in",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.info": {
+   "checked": "2026-12-16",
+   "registered": "2002-07-13",
+   "registrar": "Ascio Technologies, Inc. Danmark - Filial af Ascio technologies, Inc. USA",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.io": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "best.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "best.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.live": {
+   "checked": "2026-12-16",
+   "registered": "2024-10-22",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.mx": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "best.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-11-18",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.nl": {
+   "checked": "2026-12-16",
+   "registered": "1997-06-02",
+   "registrar": "team.blue nl B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "best.org": {
+   "checked": "2026-12-16",
+   "registered": "1996-05-25",
+   "registrar": "Amazon Registrar, Inc.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.pl": {
+   "checked": "2026-12-16",
+   "registered": "1998-07-13",
+   "registrar": "OVH SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.pro": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2005-03-02",
+   "registrar": "Name.com, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "best.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.shop": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "best.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.top": {
+   "checked": "2026-12-16",
+   "registered": "2015-10-28",
+   "registrar": "厦门易名科技股份有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "best.tv": {
+   "checked": "2026-12-16",
+   "registered": "2000-05-01",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "FET/NCIC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.ua": {
+   "checked": "2026-12-16",
+   "registered": "2010-08-13",
+   "registrar": "Internet Invest LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.uk": {
+   "checked": "2026-12-16",
+   "registered": "2015-07-03",
+   "registrar": "Cloudscape Connect Limited",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "best.us": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "best.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-08-23",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "best.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "best.xyz": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "best.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-02",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.ar": {
+   "checked": "2026-12-16",
+   "registered": "2019-08-27",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.be": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Sav.com LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.br": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.ca": {
+   "checked": "2026-12-16",
+   "registered": "2009-02-05",
+   "registrar": "SN Domains LTD.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.cc": {
+   "checked": "2026-12-16",
+   "registered": "2006-08-13",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2026-10-21",
+   "registrar": "Dominet (HK) Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.com": {
+   "checked": "2026-12-16",
+   "registered": "1995-09-11",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.cz": {
+   "checked": "2026-12-16",
+   "registered": "1998-11-20",
+   "registrar": "Webglobe, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-09",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.fr": {
+   "checked": "2026-12-16",
+   "registered": "2004-05-13",
+   "registrar": "SCALEWAY",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bet.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.id": {
+   "checked": "2026-12-16",
+   "registered": "2022-03-25",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bet.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-17",
+   "registrar": "SafeNames Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bet.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-08-06",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.kr": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "bet.live": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2023-09-21",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "bet.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.net": {
+   "checked": "2026-12-16",
+   "registered": "1997-02-10",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.nl": {
+   "checked": "2026-12-16",
+   "registered": "2001-02-06",
+   "registrar": "team.blue nl B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.online": {
+   "checked": "2026-12-16",
+   "registered": "2021-02-16",
+   "registrar": "Namify Domains Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-07-03",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-12-10",
+   "registrar": "Gandi SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.pro": {
+   "checked": "2026-12-16",
+   "registered": "2023-08-31",
+   "registrar": "Dynadot Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.se": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bet.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "bet.sk": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.top": {
+   "checked": "2026-12-16",
+   "registered": "2018-06-21",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "bet.tv": {
+   "checked": "2026-12-16",
+   "registered": "2000-06-14",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bet.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "FET/NCIC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bet.ua": {
+   "checked": "2026-12-16",
+   "registered": "2020-06-11",
+   "registrar": "NIC.UA LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.uk": {
+   "checked": "2026-12-16",
+   "registered": "2019-06-21",
+   "registrar": "Safenames Ltd",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "bet.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-26",
+   "registrar": "SHENZHEN EIMS INFORMATION TECHNOLOGY CO. ,LTD",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "bet.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2019-01-05",
+   "registrar": "NameSilo, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "bet.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.app": {
+   "checked": "2026-12-16",
+   "registered": "2019-08-12",
+   "registrar": "InterNetX GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.ar": {
+   "checked": "2026-12-16",
+   "registered": "2022-01-14",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "car.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-28",
+   "registrar": "Internic.ca Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-10-12",
+   "registrar": "eName Technology Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2016-03-04",
+   "registrar": "Alibaba Cloud Computing Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.com": {
+   "checked": "2026-12-16",
+   "registered": "1994-07-06",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.cz": {
+   "checked": "2026-12-16",
+   "registered": "2000-02-04",
+   "registrar": "ACTIVE 24, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-01",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.fr": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-11",
+   "registrar": "OVH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-13",
+   "registrar": "PT Cyberindo Aditama",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "Ascio Technologies, Inc. Danmark - Filial af Ascio technologies, Inc. USA",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.jp": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.live": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2016-06-29",
+   "registrar": "Name.com, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "car.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.net": {
+   "checked": "2026-12-16",
+   "registered": "1995-04-30",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.nl": {
+   "checked": "2026-12-16",
+   "registered": "1996-12-26",
+   "registrar": "Realtime Register",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "car.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-08-31",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.pl": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-04",
+   "registrar": "home.pl sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.pro": {
+   "checked": "2026-12-16",
+   "registered": "2011-01-13",
+   "registrar": "eNom, LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.pt": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "car.ro": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.se": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "car.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.top": {
+   "checked": "2026-12-16",
+   "registered": "2015-02-16",
+   "registrar": "成都西维数码科技有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "car.tv": {
+   "checked": "2026-12-16",
+   "registered": "2010-09-23",
+   "registrar": "Dynadot Inc",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "NET-CHINESE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.ua": {
+   "checked": "2026-12-16",
+   "registered": "2006-09-05",
+   "registrar": "PE Soloviov Valentyn",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-11",
+   "registrar": "Unison Automotive Limited t/a Unison Automotive Limited (03143909)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "car.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-26",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "car.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "car.xyz": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "car.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "cloud.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-15",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.app": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "cloud.ar": {
+   "checked": "2026-12-16",
+   "registered": "2019-11-06",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "cloud.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "cloud.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.biz": {
+   "checked": "2026-12-16",
+   "registered": "2004-01-16",
+   "registrar": "InternetX GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "cloud.ca": {
+   "checked": "2026-12-16",
+   "registered": "2003-06-18",
+   "registrar": "Go Daddy Domains Canada, Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.cc": {
+   "checked": "2026-12-16",
+   "registered": "2008-04-20",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "cloud.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "cloud.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "cloud.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.com": {
+   "checked": "2026-12-16",
+   "registered": "2000-12-13",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.cz": {
+   "checked": "2026-12-16",
+   "registered": "2008-12-28",
+   "registrar": "ACTIVE 24, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.fi": {
+   "checked": "2026-12-16",
+   "registered": "2009-10-21",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.fr": {
+   "checked": "2026-12-16",
+   "registered": "2022-07-27",
+   "registrar": "Hosting Concepts B.V. d/b/a Openprovider",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-04-17",
+   "registrar": "PT Infinys System Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.in": {
+   "checked": "2026-12-16",
+   "registered": "2007-10-22",
+   "registrar": "Hostin Services Pvt. Ltd",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.info": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2004-11-21",
+   "registrar": "Dynadot Inc",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "cloud.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-09-21",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.net": {
+   "checked": "2026-12-16",
+   "registered": "1997-05-20",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.nl": {
+   "checked": "2026-12-16",
+   "registered": "2004-04-04",
+   "registrar": "Cloud.nl",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "cloud.org": {
+   "checked": "2026-12-16",
+   "registered": "1996-12-13",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.pl": {
+   "checked": "2026-12-16",
+   "registered": "2007-01-30",
+   "registrar": "RegistryGate GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.pro": {
+   "checked": "2026-12-16",
+   "registered": "2009-04-10",
+   "registrar": "TurnCommerce, Inc. DBA NameBright.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.pt": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "cloud.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "cloud.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "cloud.sk": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "cloud.top": {
+   "checked": "2026-12-16",
+   "registered": "2016-09-10",
+   "registrar": "阿里云计算有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.tv": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2019-04-10",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "cloud.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-11-01",
+   "registrar": "HINET",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "cloud.ua": {
+   "checked": "2026-12-16",
+   "registered": "2010-10-01",
+   "registrar": "Ukrainian internet names Center LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-10",
+   "registrar": "123-Reg Limited t/a 123-reg",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-17",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "cloud.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2014-03-20",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "cloud.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "crypto.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Key-Systems GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-02",
+   "registrar": "CloudFlare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2023-06-23",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "crypto.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Namebay SAM",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "crypto.ca": {
+   "checked": "2026-12-16",
+   "registered": "2003-01-08",
+   "registrar": "Go Get Canada Domain Registrar Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.cc": {
+   "checked": "2026-12-16",
+   "registered": "2007-08-07",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "crypto.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2016-02-23",
+   "registrar": "Epik LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "crypto.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.com": {
+   "checked": "2026-12-16",
+   "registered": "1993-05-06",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.cz": {
+   "checked": "2026-12-16",
+   "registered": "1999-05-05",
+   "registrar": "Webglobe, s.r.o.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "crypto.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.es": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "crypto.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.fi": {
+   "checked": "2026-12-16",
+   "registered": "2012-01-25",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.fr": {
+   "checked": "2026-12-16",
+   "registered": "1996-11-11",
+   "registrar": "NAMEBAY",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-08-16",
+   "registrar": "PT Jagat Informasi Solusi (int)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.in": {
+   "checked": "2026-12-16",
+   "registered": "2008-03-17",
+   "registrar": "GoDaddy",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "crypto.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.live": {
+   "checked": "2026-12-16",
+   "registered": "2016-07-07",
+   "registrar": "Dynadot Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.mx": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "status": "parked",
+   "via": "dns"
+  },
+  "crypto.net": {
+   "checked": "2026-12-16",
+   "registered": "1997-01-25",
+   "registrar": "Gandi SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.nl": {
+   "checked": "2026-12-16",
+   "registered": "2001-06-15",
+   "registrar": "team.blue nl B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.online": {
+   "checked": "2026-12-16",
+   "registered": "2015-08-29",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.org": {
+   "checked": "2026-12-16",
+   "registered": "1996-04-29",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.pl": {
+   "checked": "2026-12-16",
+   "registered": "2000-06-05",
+   "registrar": "Aftermarket.pl Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.pro": {
+   "checked": "2026-12-16",
+   "registered": "2008-04-01",
+   "registrar": "Internet Domain Service BS Corp",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "crypto.site": {
+   "checked": "2026-12-16",
+   "registered": "2015-07-15",
+   "registrar": "united-domains GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.top": {
+   "checked": "2026-12-16",
+   "registered": "2016-08-15",
+   "registrar": "Dynadot LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.tv": {
+   "checked": "2026-12-16",
+   "registered": "2007-07-02",
+   "registrar": "NameCheap, Inc.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "crypto.tw": {
+   "checked": "2026-12-16",
+   "registered": "2008-06-12",
+   "registrar": "GoDaddy",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.ua": {
+   "checked": "2026-12-16",
+   "registered": "2019-01-24",
+   "registrar": "Internet Invest LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.uk": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-03",
+   "registrar": "Andrew Bell",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "crypto.vip": {
+   "checked": "2026-12-16",
+   "registered": "2017-08-17",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "crypto.vn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "crypto.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2015-08-20",
+   "registrar": "GoDaddy Online Services Cayman Islands Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "crypto.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "food.ai": {
+   "checked": "2026-12-16",
+   "registered": "2025-03-03",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-02",
+   "registrar": "Squarespace Domains II LLC.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2024-07-13",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "food.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "food.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Megazone Corp.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "food.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-27",
+   "registrar": "Go Get Canada Domain Registrar Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.cc": {
+   "checked": "2026-12-16",
+   "registered": "2012-03-18",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "food.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2016-01-19",
+   "registrar": "Blacknight Internet Solutions Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "food.co": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "food.com": {
+   "checked": "2026-12-16",
+   "registered": "1998-12-30",
+   "registrar": "Nom-iq Ltd. dba COM LAUDE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.cz": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2004-03-21",
+   "registrar": "ONE.CZ s.r.o.",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "food.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-04",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.fr": {
+   "checked": "2026-12-16",
+   "registered": "2001-03-11",
+   "registrar": "EPAG Domainservices GmbH",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "food.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-08-15",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.in": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2005-02-16",
+   "registrar": "Hosting Concepts B.V. dba Openprovider",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "food.info": {
+   "checked": "2026-12-16",
+   "registered": "2002-07-13",
+   "registrar": "NordNet SA",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "food.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.kr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "rdap"
+  },
+  "food.live": {
+   "checked": "2026-12-16",
+   "registered": "2025-06-20",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-11-14",
+   "registrar": "Amazon Registrar, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.nl": {
+   "checked": "2026-12-16",
+   "registered": "1999-02-17",
+   "registrar": "The Registrar Company B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "food.org": {
+   "checked": "2026-12-16",
+   "registered": "1998-03-17",
+   "registrar": "Tucows Domains Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.pl": {
+   "checked": "2026-12-16",
+   "registered": "2026-03-28",
+   "registrar": "premium.pl Sp. z o.o.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "food.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-18",
+   "registrar": "EnCirca, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.ro": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "food.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "food.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "food.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.top": {
+   "checked": "2026-12-16",
+   "registered": "2018-11-16",
+   "registrar": "阿里云计算有限公司",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "food.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "food.tv": {
+   "checked": "2026-12-16",
+   "registered": "2002-12-28",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "TWNIC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "food.ua": {
+   "checked": "2026-12-16",
+   "registered": "2026-09-03",
+   "registrar": "NIC.UA LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-10",
+   "registrar": "Ionos SE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-16",
+   "registrar": "Chengdu West Dimension Digital Technology Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "food.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2021-09-06",
+   "registrar": "TLD Registrar Solutions Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "food.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "free.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Atom.com Domains LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.app": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2022-07-17",
+   "registrar": "GrepApps Technology Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "free.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2024-05-17",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "free.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "free.be": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "free.biz": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2022-06-09",
+   "registrar": "Spaceship, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "free.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "free.ca": {
+   "checked": "2026-12-16",
+   "registered": "2002-06-25",
+   "registrar": "Go Daddy Domains Canada, Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.cc": {
+   "checked": "2026-12-16",
+   "registered": "2004-07-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.cl": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "free.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.com": {
+   "checked": "2026-12-16",
+   "registered": "1997-07-24",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.cz": {
+   "checked": "2026-12-16",
+   "registered": "1998-03-16",
+   "registrar": "INTERNET CZ, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "free.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-01",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "free.fr": {
+   "checked": "2026-12-16",
+   "registered": "1999-03-15",
+   "registrar": "SCALEWAY",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.id": {
+   "checked": "2026-12-16",
+   "registered": "2015-10-09",
+   "registrar": "PT Jetcoms Netindo",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Realtime Register B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "free.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.jp": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "free.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.live": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-16",
+   "registrar": "Global Domains International, Inc. DBA DomainCostClub.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.net": {
+   "checked": "2026-12-16",
+   "registered": "1993-04-16",
+   "registrar": "Regional Network Information Center, JSC dba RU-CENTER",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.nl": {
+   "checked": "2026-12-16",
+   "registered": "1994-09-28",
+   "registrar": "RdR Holding B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "free.org": {
+   "checked": "2026-12-16",
+   "registered": "1994-06-08",
+   "registrar": "Scaleway SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.pl": {
+   "checked": "2026-12-16",
+   "registered": "2022-03-15",
+   "registrar": "Aftermarket.pl Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-10",
+   "registrar": "EnCirca, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.ro": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "status": "parked",
+   "via": "dns"
+  },
+  "free.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "free.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "free.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.top": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2026-11-04",
+   "registrar": "邦宁数字技术股份有限公司",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "free.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.tv": {
+   "checked": "2026-12-16",
+   "registered": "2000-06-09",
+   "registrar": "eNom, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "free.ua": {
+   "checked": "2026-12-16",
+   "registered": "2009-06-26",
+   "registrar": "Hosting Ukraine LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.uk": {
+   "checked": "2026-12-16",
+   "registered": "2016-10-02",
+   "registrar": "Anthony Appleby",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.vip": {
+   "checked": "2026-12-16",
+   "registered": "2021-01-23",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "free.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "free.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2017-11-25",
+   "registrar": "Global Domains International, Inc. DBA DomainCostClub.com",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "free.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Zenaida.cate.ai",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.app": {
+   "checked": "2026-12-16",
+   "registered": "2019-08-13",
+   "registrar": "Sav.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.ar": {
+   "checked": "2026-12-16",
+   "registered": "2020-09-15",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Chengdu West Dimension Digital Technology Co., Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "game.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "game.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-22",
+   "registrar": "Netfirms, LTD",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.cc": {
+   "checked": "2026-12-16",
+   "registered": "2004-10-12",
+   "registrar": "eName Technology Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.cl": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "status": "parked",
+   "via": "dns"
+  },
+  "game.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2025-06-07",
+   "registrar": "Dynadot, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.com": {
+   "checked": "2026-12-16",
+   "registered": "1998-05-29",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.cz": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2000-12-08",
+   "registrar": "ONE.CZ s.r.o.",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "game.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.dk": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.eu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.fi": {
+   "checked": "2026-12-16",
+   "registered": "2006-06-29",
+   "status": "registered",
+   "via": "rdap"
+  },
+  "game.fr": {
+   "checked": "2026-12-16",
+   "registered": "2007-11-16",
+   "registrar": "OVH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.id": {
+   "checked": "2026-12-16",
+   "registered": "2025-08-29",
+   "registrar": "PT Media Cloud Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.info": {
+   "checked": "2026-12-16",
+   "registered": "2023-10-20",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.it": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.kr": {
+   "checked": "2026-12-16",
+   "condition": "Local presence in Korea required; registrars supply a local presence service",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "game.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-09-21",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.me": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-10-25",
+   "registrar": "Abion AB",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.nl": {
+   "checked": "2026-12-16",
+   "registered": "2001-12-13",
+   "registrar": "team.blue nl B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "game.org": {
+   "checked": "2026-12-16",
+   "registered": "1994-12-02",
+   "registrar": "Tucows Domains Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.pl": {
+   "checked": "2026-12-16",
+   "registered": "1998-01-21",
+   "registrar": "premium.pl Sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.pro": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2005-01-08",
+   "registrar": "Porkbun LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "game.pt": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.se": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "game.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "game.sk": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "game.top": {
+   "checked": "2026-12-16",
+   "registered": "2014-12-22",
+   "registrar": "厦门易名科技股份有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.tv": {
+   "checked": "2026-12-16",
+   "registered": "2002-06-24",
+   "registrar": "Gandi SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.tw": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.ua": {
+   "checked": "2026-12-16",
+   "registered": "2005-08-30",
+   "registrar": "Internet Invest LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.uk": {
+   "checked": "2026-12-16",
+   "registered": "2015-11-03",
+   "registrar": "Abion AB",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "game.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-31",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "game.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "game.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2016-02-25",
+   "registrar": "Chengdu West Dimension Digital Technology Co., Ltd.",
+   "status": "registered",
+   "via": "rdap"
+  },
+  "game.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "hello.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-15",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.app": {
+   "checked": "2026-12-16",
+   "registered": "2019-07-17",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.ar": {
+   "checked": "2026-12-16",
+   "registered": "2020-09-15",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Entorno Digital, S.A.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "hello.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-11-27",
+   "registrar": "Rebel.ca Corp.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-12-04",
+   "registrar": "eNom, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.ch": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "hello.cl": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2026-04-30",
+   "registrar": "Dynadot, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "hello.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.com": {
+   "checked": "2026-12-16",
+   "registered": "1997-04-30",
+   "registrar": "Squarespace Domains II LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.cz": {
+   "checked": "2026-12-16",
+   "registered": "2002-10-28",
+   "registrar": "INTERNET CZ, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.fi": {
+   "checked": "2026-12-16",
+   "registered": "2011-03-02",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.fr": {
+   "checked": "2026-12-16",
+   "registered": "2018-08-18",
+   "registrar": "OVH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.id": {
+   "checked": "2026-12-16",
+   "registered": "2016-11-11",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Hosting Concepts B.V. dba Openprovider",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "Entorno Digital, S.A.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "hello.it": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "hello.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.live": {
+   "checked": "2026-12-16",
+   "registered": "2015-10-28",
+   "registrar": "Dynadot Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.mx": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "hello.net": {
+   "checked": "2026-12-16",
+   "registered": "2001-11-04",
+   "registrar": "Entorno Digital, S.A.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.nl": {
+   "checked": "2026-12-16",
+   "registered": "1996-10-17",
+   "registrar": "Realtime Register",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.online": {
+   "checked": "2026-12-16",
+   "registered": "2022-04-22",
+   "registrar": "Radix Technologies Inc. SEZC / CO Services Cayman Limited",
+   "status": "reserved",
+   "via": "rdap+dns"
+  },
+  "hello.org": {
+   "checked": "2026-12-16",
+   "registered": "1996-10-03",
+   "registrar": "Wild West Domains, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-02-01",
+   "registrar": "nazwa.pl sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-10",
+   "registrar": "DomainPeople, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.ro": {
+   "checked": "2026-12-16",
+   "status": "unknown"
+  },
+  "hello.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "hello.se": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "hello.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "hello.site": {
+   "checked": "2026-12-16",
+   "registered": "2024-02-28",
+   "registrar": "Radix Technologies Inc. SEZC / CO Services Cayman Limited",
+   "status": "reserved",
+   "via": "rdap+dns"
+  },
+  "hello.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.top": {
+   "checked": "2026-12-16",
+   "registered": "2018-04-16",
+   "registrar": "阿里云计算有限公司",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "hello.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "hello.tv": {
+   "checked": "2026-12-16",
+   "registered": "2006-03-31",
+   "registrar": "Entorno Digital, S.A.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "NET-CHINESE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.ua": {
+   "checked": "2026-12-16",
+   "condition": "Direct .ua requires a trademark registered/valid in Ukraine; com.ua and other public SLDs open to all",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "hello.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-20",
+   "registrar": "Lee Allen t/a AllenHQ",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-07-15",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "hello.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2014-03-20",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "hello.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "home.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Dynadot Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.app": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "home.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2021-10-29",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "home.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "home.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-05",
+   "registrar": "CENTRALNIC CANADA INC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.cc": {
+   "checked": "2026-12-16",
+   "registered": "2007-02-17",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "home.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "home.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "home.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.com": {
+   "checked": "2026-12-16",
+   "registered": "1993-12-16",
+   "registrar": "GoDaddy Corporate Domains, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.cz": {
+   "checked": "2026-12-16",
+   "registered": "1996-10-25",
+   "registrar": "INTERNET CZ, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-04",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.fr": {
+   "checked": "2026-12-16",
+   "registered": "2002-12-17",
+   "registrar": "SCALEWAY",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "home.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-08-15",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-04",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "home.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "home.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.live": {
+   "checked": "2026-12-16",
+   "registered": "2016-11-09",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.mx": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "home.net": {
+   "checked": "2026-12-16",
+   "registered": "1995-05-18",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.nl": {
+   "checked": "2026-12-16",
+   "registered": "1996-07-21",
+   "registrar": "Liberty Global Technology Services BV",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "home.org": {
+   "checked": "2026-12-16",
+   "registered": "1994-08-16",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.pl": {
+   "checked": "2026-12-16",
+   "registered": "1997-12-05",
+   "registrar": "home.pl sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-14",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.shop": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "home.site": {
+   "checked": "2026-12-16",
+   "registered": "2020-11-10",
+   "registrar": "Radix Technologies Inc. SEZC / CO Services Cayman Limited",
+   "status": "reserved",
+   "via": "rdap+dns"
+  },
+  "home.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.top": {
+   "checked": "2026-12-16",
+   "registered": "2015-04-27",
+   "registrar": "江苏邦宁科技有限公司",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "home.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.tv": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2000-05-01",
+   "registrar": "InternetX GmbH",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "home.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "home.ua": {
+   "checked": "2026-12-16",
+   "registered": "2015-06-09",
+   "registrar": "Internet Invest LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-12-11",
+   "registrar": "GoDaddy.com, LLC.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.us": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "home.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-02",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "home.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "home.xyz": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "home.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "love.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Spaceship, Inc.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "love.app": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2018-05-03",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "love.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2020-04-22",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "love.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "GoDaddy Online Services Cayman Islands Ltd.",
+   "status": "registered",
+   "via": "rdap"
+  },
+  "love.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "love.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-03",
+   "registrar": "Netfirms, LTD",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-19",
+   "registrar": "Dynadot Inc",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "love.ch": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "love.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "love.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "love.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "love.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.com": {
+   "checked": "2026-12-16",
+   "registered": "1998-10-22",
+   "registrar": "SafeNames Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.cz": {
+   "checked": "2026-12-16",
+   "registered": "2002-06-26",
+   "registrar": "ACTIVE 24, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-01",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.fr": {
+   "checked": "2026-12-16",
+   "registered": "1998-12-06",
+   "registrar": "OVH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-08-15",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "love.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.info": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2001-07-31",
+   "registrar": "Dynadot Inc",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "love.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "love.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.live": {
+   "checked": "2026-12-16",
+   "registered": "2024-10-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.net": {
+   "checked": "2026-12-16",
+   "registered": "1998-10-21",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.nl": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-04",
+   "registrar": "Realtime Register",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "love.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-05-01",
+   "registrar": "eNom, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.pl": {
+   "checked": "2026-12-16",
+   "registered": "1999-08-16",
+   "registrar": "Aftermarket.pl Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-01-20",
+   "registrar": "EnCirca, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.pt": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "love.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.se": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "love.shop": {
+   "checked": "2026-12-16",
+   "registered": "2024-11-13",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "love.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.top": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "love.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "love.tv": {
+   "checked": "2026-12-16",
+   "registered": "2000-06-01",
+   "registrar": "Alibaba Cloud Computing (Beijing) Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "NET-CHINESE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.ua": {
+   "checked": "2026-12-16",
+   "registered": "2003-12-25",
+   "registrar": "Internet Invest LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "love.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-11",
+   "registrar": "Unison Automotive Limited t/a Unison Automotive Limited (03143909)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-14",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "love.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "love.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2019-11-03",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "love.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Zenaida.cate.ai",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-02",
+   "registrar": "Dynadot LLC.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.ar": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "InternetX GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-03",
+   "registrar": "Rebel.ca Corp.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.cc": {
+   "checked": "2026-12-16",
+   "registered": "2017-04-29",
+   "registrar": "NameCheap, Inc.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "mail.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.co": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "mail.com": {
+   "checked": "2026-12-16",
+   "registered": "1997-03-24",
+   "registrar": "World4You Internet Services GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.cz": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-20",
+   "registrar": "Seznam.cz, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.fi": {
+   "checked": "2026-12-16",
+   "registered": "2009-10-01",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.fr": {
+   "checked": "2026-12-16",
+   "registered": "2011-08-30",
+   "registrar": "INWX GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.hu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.id": {
+   "checked": "2026-12-16",
+   "registered": "2023-02-14",
+   "registrar": "PT Cloud Hosting Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "mail.info": {
+   "checked": "2026-12-16",
+   "registered": "2025-02-05",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.it": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.kr": {
+   "checked": "2026-12-16",
+   "condition": "Local presence in Korea required; registrars supply a local presence service",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-11-22",
+   "registrar": "INWX GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.me": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-05-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.nl": {
+   "checked": "2026-12-16",
+   "registered": "2004-09-29",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "mail.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.org": {
+   "checked": "2026-12-16",
+   "registered": "1997-01-14",
+   "registrar": "Register.com - Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-03-25",
+   "registrar": "NASK",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.pro": {
+   "checked": "2026-12-16",
+   "registered": "2004-08-18",
+   "registrar": "Squarespace Domains II LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.site": {
+   "checked": "2026-12-16",
+   "registered": "2015-02-16",
+   "registrar": "Radix Technologies Inc. SEZC / CO Services Cayman Limited",
+   "status": "reserved",
+   "via": "rdap+dns"
+  },
+  "mail.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.top": {
+   "checked": "2026-12-16",
+   "registered": "2016-06-12",
+   "registrar": "上海美橙科技信息发展有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.tv": {
+   "checked": "2026-12-16",
+   "registered": "2001-05-07",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "mail.ua": {
+   "checked": "2026-12-16",
+   "registered": "2004-04-13",
+   "registrar": "Internet Invest LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "mail.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-11-02",
+   "registrar": "INWX GmbH t/a INWX",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.us": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "mail.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-20",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "mail.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "mail.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2016-01-28",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "mail.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.app": {
+   "checked": "2026-12-16",
+   "registered": "2021-07-17",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2019-10-08",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "money.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Chengdu West Dimension Digital Technology Co., Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "money.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "money.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-11-06",
+   "registrar": "SN Domains LTD.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.cc": {
+   "checked": "2026-12-16",
+   "registered": "2007-12-30",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "money.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "money.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "money.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.com": {
+   "checked": "2026-12-16",
+   "registered": "1995-04-10",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.cz": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-29",
+   "registrar": "Webglobe, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.eu": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "money.fi": {
+   "checked": "2026-12-16",
+   "registered": "2006-12-29",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.fr": {
+   "checked": "2026-12-16",
+   "registered": "2020-04-21",
+   "registrar": "GANDI",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-08-18",
+   "registrar": "PT Biznet Gio Nusantara",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-30",
+   "registrar": "Moniker Online Services LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.io": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.kr": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "money.live": {
+   "checked": "2026-12-16",
+   "registered": "2024-02-05",
+   "registrar": "Sav.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.me": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.net": {
+   "checked": "2026-12-16",
+   "registered": "1997-08-14",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.nl": {
+   "checked": "2026-12-16",
+   "registered": "1998-04-29",
+   "registrar": "CSC Corporate Domains, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "money.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-08-15",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.pl": {
+   "checked": "2026-12-16",
+   "registered": "2001-05-24",
+   "registrar": "AZ.pl Sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-01-19",
+   "registrar": "Gandi SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.se": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.shop": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "money.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.top": {
+   "checked": "2026-12-16",
+   "registered": "2017-01-08",
+   "registrar": "厦门易名科技股份有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "money.tv": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2001-02-21",
+   "registrar": "eNom, LLC",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "money.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "FET/NCIC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.ua": {
+   "checked": "2026-12-16",
+   "registered": "2004-10-27",
+   "registrar": "PE Cherkashin Vyacheslav",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-09-30",
+   "registrar": "Blue Spark Limited t/a Blue Spark",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-07-12",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "money.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2021-11-25",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "money.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "music.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-01",
+   "registrar": "united-domains AG",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.ar": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.ca": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2000-09-25",
+   "registrar": "CanSpace Solutions Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "music.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-10-31",
+   "registrar": "$$$ Private Label Internet Service Kiosk, Inc. (dba \"PLISK.com\")",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "music.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.com": {
+   "checked": "2026-12-16",
+   "registered": "1993-11-09",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.cz": {
+   "checked": "2026-12-16",
+   "registered": "2004-11-21",
+   "registrar": "WEDOS Internet, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.eu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "music.fi": {
+   "checked": "2026-12-16",
+   "registered": "2026-09-10",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.fr": {
+   "checked": "2026-12-16",
+   "registered": "1999-04-28",
+   "registrar": "OVH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.id": {
+   "checked": "2026-12-16",
+   "registered": "2020-07-04",
+   "registrar": "PT JC Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.io": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "music.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "music.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-09-21",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.me": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "music.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.net": {
+   "checked": "2026-12-16",
+   "registered": "1999-01-04",
+   "registrar": "GoDaddy Corporate Domains, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.nl": {
+   "checked": "2026-12-16",
+   "registered": "1996-12-26",
+   "registrar": "Realtime Register",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.org": {
+   "checked": "2026-12-16",
+   "registered": "1994-06-09",
+   "registrar": "Squarespace Domains II LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.pl": {
+   "checked": "2026-12-16",
+   "registered": "2022-11-03",
+   "registrar": "Aftermarket.pl Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-01-16",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "music.pt": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "music.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.ru": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "music.se": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "music.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.site": {
+   "checked": "2026-12-16",
+   "registered": "2026-08-22",
+   "registrar": "Spaceship, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.top": {
+   "checked": "2026-12-16",
+   "registered": "2015-01-05",
+   "registrar": "阿里云计算有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.tr": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "music.tv": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-03",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.ua": {
+   "checked": "2026-12-16",
+   "registered": "2022-08-15",
+   "registrar": "BUREAU OF PATENT ATTORNEYS OF 'PATENTSERVIS LTD'",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-10",
+   "registrar": "Hey.co.uk Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "music.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-09-26",
+   "registrar": "Gname.com Pte. Ltd.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "music.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "music.xyz": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "music.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Zenaida AXA",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-02",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.ar": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "news.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.biz": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2004-06-04",
+   "registrar": "1API GmbH",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "news.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "news.ca": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2000-09-24",
+   "registrar": "CanSpace Solutions Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "news.cc": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2000-10-12",
+   "registrar": "Spaceship, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "news.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "news.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2026-02-09",
+   "registrar": "GMO Internet, Inc. d/b/a Onamae.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.com": {
+   "checked": "2026-12-16",
+   "registered": "1996-05-29",
+   "registrar": "CSC Corporate Domains, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.cz": {
+   "checked": "2026-12-16",
+   "registered": "1996-12-28",
+   "registrar": "Webglobe, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-01",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.fr": {
+   "checked": "2026-12-16",
+   "registered": "2006-06-01",
+   "registrar": "MARKMONITOR Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.hu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-13",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-10",
+   "registrar": "#1 Indian Domains dba Mitsu.in",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.io": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.it": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "news.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-09-21",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.mx": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "news.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-11-07",
+   "registrar": "GoDaddy Online Services Cayman Islands Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.nl": {
+   "checked": "2026-12-16",
+   "registered": "1999-09-17",
+   "registrar": "Mediahuis TPS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.online": {
+   "checked": "2026-12-16",
+   "registered": "2026-02-09",
+   "registrar": "GMO Internet Group, Inc. d/b/a Onamae.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-02-17",
+   "registrar": "DomainSpot LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.pl": {
+   "checked": "2026-12-16",
+   "registered": "1998-02-02",
+   "registrar": "home.pl sp. z o.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-04",
+   "registrar": "EnCirca, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "news.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "news.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.top": {
+   "checked": "2026-12-16",
+   "registered": "2016-02-26",
+   "registrar": "厦门易名科技股份有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.tv": {
+   "checked": "2026-12-16",
+   "registered": "2016-01-04",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "news.ua": {
+   "checked": "2026-12-16",
+   "registered": "2004-07-06",
+   "registrar": "DMedia LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-07-11",
+   "registrar": "Markmonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.vip": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2020-08-15",
+   "registrar": "Dynadot Inc",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "news.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "news.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2026-02-09",
+   "registrar": "GMO Internet Group, Inc. d/b/a Onamae.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "news.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "pay.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Dynadot Inc",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "pay.app": {
+   "checked": "2026-12-16",
+   "registered": "2019-05-30",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2022-01-14",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "pay.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "Megazone Corp.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "pay.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-15",
+   "registrar": "Go Daddy Domains Canada, Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.cc": {
+   "checked": "2026-12-16",
+   "registered": "2007-12-30",
+   "registrar": "Cloudflare, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.ch": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "pay.cl": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "pay.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "pay.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "pay.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.com": {
+   "checked": "2026-12-16",
+   "registered": "1995-04-17",
+   "registrar": "SafeNames Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.cz": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2002-05-21",
+   "registrar": "INTERNET CZ, a.s.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "pay.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-04",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.fr": {
+   "checked": "2026-12-16",
+   "registered": "2004-05-17",
+   "registrar": "Combell NV",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.id": {
+   "checked": "2026-12-16",
+   "registered": "2015-02-25",
+   "registrar": "PT Biznet Gio Nusantara",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.info": {
+   "checked": "2026-12-16",
+   "registered": "2002-07-13",
+   "registrar": "Cloudflare, Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.ir": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "pay.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.live": {
+   "checked": "2026-12-16",
+   "registered": "2026-10-15",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-06-21",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.nl": {
+   "checked": "2026-12-16",
+   "registered": "2001-11-23",
+   "registrar": "Realtime Register",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "pay.org": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "1998-07-24",
+   "registrar": "Spaceship, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "pay.pl": {
+   "checked": "2026-12-16",
+   "registered": "2000-06-21",
+   "registrar": "Aftermarket.pl Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.pro": {
+   "checked": "2026-12-16",
+   "registered": "2025-12-18",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "pay.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "pay.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.top": {
+   "checked": "2026-12-16",
+   "registered": "2025-07-07",
+   "registrar": "Dynadot LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "pay.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.tv": {
+   "checked": "2026-12-16",
+   "registered": "2016-11-23",
+   "registrar": "Dynadot Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.tw": {
+   "checked": "2026-12-16",
+   "registered": "2005-10-27",
+   "registrar": "FET/NCIC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "pay.ua": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2008-10-10",
+   "registrar": "DMedia LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "pay.uk": {
+   "checked": "2026-12-16",
+   "registered": "2019-06-12",
+   "registrar": "Fasthosts Internet Ltd",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.us": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "pay.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-05-31",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "pay.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "pay.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2020-05-22",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "pay.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "shop.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.app": {
+   "checked": "2026-12-16",
+   "registered": "2018-05-01",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.ar": {
+   "checked": "2026-12-16",
+   "registered": "2020-11-03",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "shop.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "shop.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.biz": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2002-03-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "shop.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "shop.ca": {
+   "checked": "2026-12-16",
+   "registered": "2009-08-19",
+   "registrar": "MarkMonitor International Canada Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-18",
+   "registrar": "eName Technology Co., Ltd.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.cl": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "shop.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.com": {
+   "checked": "2026-12-16",
+   "registered": "1994-06-02",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.cz": {
+   "checked": "2026-12-16",
+   "registered": "1997-07-10",
+   "registrar": "ACTIVE 24, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.fi": {
+   "checked": "2026-12-16",
+   "registered": "2006-12-01",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.fr": {
+   "checked": "2026-12-16",
+   "registered": "1999-11-03",
+   "registrar": "Hosting Concepts B.V. d/b/a Openprovider",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.hu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "shop.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-13",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "Dynadot Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.jp": {
+   "checked": "2026-12-16",
+   "status": "unknown"
+  },
+  "shop.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.live": {
+   "checked": "2026-12-16",
+   "registered": "2017-06-30",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.mx": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.net": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "1994-06-25",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "shop.nl": {
+   "checked": "2026-12-16",
+   "registered": "1996-09-22",
+   "registrar": "Registrar.eu",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "shop.org": {
+   "checked": "2026-12-16",
+   "registered": "1996-10-01",
+   "registrar": "CSC Corporate Domains, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-03-25",
+   "registrar": "NASK",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.pro": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-10",
+   "registrar": "GoDaddy Corporate Domains, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.pt": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "shop.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.shop": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "shop.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "shop.sk": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "shop.top": {
+   "checked": "2026-12-16",
+   "registered": "2015-01-06",
+   "registrar": "成都西维数码科技有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.tv": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "registered": "2001-05-16",
+   "registrar": "eNom, LLC",
+   "status": "parked",
+   "via": "rdap+dns"
+  },
+  "shop.tw": {
+   "checked": "2026-12-16",
+   "registered": "2021-06-17",
+   "registrar": "NET-CHINESE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.ua": {
+   "checked": "2026-12-16",
+   "registered": "2023-12-01",
+   "registrar": "BUREAU OF PATENT ATTORNEYS OF 'PATENTSERVIS LTD'",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-12",
+   "registrar": "Hosting Concepts B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-07-27",
+   "registrar": "22net, Inc.",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "shop.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "shop.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2021-12-02",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "shop.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "tech.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-15",
+   "registrar": "NameCheap, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.app": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2018-05-05",
+   "registrar": "Name.com, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "tech.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2024-12-18",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "tech.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.au": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "GMO Internet, Inc. d/b/a Onamae.com",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "tech.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "tech.ca": {
+   "checked": "2026-12-16",
+   "registered": "2020-05-20",
+   "registrar": "MyID.ca INC.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.cc": {
+   "checked": "2026-12-16",
+   "registered": "2006-03-16",
+   "registrar": "Key-Systems GmbH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.cl": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.cloud": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "tech.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "tech.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.com": {
+   "checked": "2026-12-16",
+   "registered": "1992-09-15",
+   "registrar": "Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.cz": {
+   "checked": "2026-12-16",
+   "registered": "1997-11-11",
+   "registrar": "WEDOS Internet, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "tech.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.fi": {
+   "checked": "2026-12-16",
+   "registered": "2010-11-30",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "tech.fr": {
+   "checked": "2026-12-16",
+   "registered": "2002-07-11",
+   "registrar": "OVH",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.hu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.id": {
+   "checked": "2026-12-16",
+   "registered": "2022-12-30",
+   "registrar": "PT Dewabisnis Digital Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-25",
+   "registrar": "Lexsynergy Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.jp": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "tech.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.live": {
+   "checked": "2026-12-16",
+   "registered": "2026-11-24",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.mx": {
+   "checked": "2026-12-16",
+   "parking": "ParkingCrew",
+   "status": "parked",
+   "via": "dns"
+  },
+  "tech.net": {
+   "checked": "2026-12-16",
+   "registered": "1998-11-12",
+   "registrar": "Tucows Domains Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.nl": {
+   "checked": "2026-12-16",
+   "registered": "1999-04-14",
+   "registrar": "team.blue nl B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "tech.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-02-03",
+   "registrar": "Squarespace Domains II LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-01-16",
+   "registrar": "Aftermarket.pl Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.pro": {
+   "checked": "2026-12-16",
+   "registered": "2020-05-03",
+   "registrar": "Dynadot7 LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "tech.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "tech.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.top": {
+   "checked": "2026-12-16",
+   "registered": "2018-10-15",
+   "registrar": "阿里云计算有限公司",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.tv": {
+   "checked": "2026-12-16",
+   "registered": "2010-03-18",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.tw": {
+   "checked": "2026-12-16",
+   "registered": "2024-02-19",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.ua": {
+   "checked": "2026-12-16",
+   "condition": "Direct .ua requires a trademark registered/valid in Ukraine; com.ua and other public SLDs open to all",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "tech.uk": {
+   "checked": "2026-12-16",
+   "registered": "2020-01-04",
+   "registrar": "Mr George Marshall t/a Brandwise",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.vip": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2018-12-27",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "tech.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "tech.xyz": {
+   "checked": "2026-12-16",
+   "registered": "2021-06-16",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "tech.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Nom-iq Ltd. dba COM LAUDE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.app": {
+   "checked": "2026-12-16",
+   "registered": "2023-07-18",
+   "registrar": "Global Domains International, Inc. DBA DomainCostClub.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.ar": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "registered": "2021-11-23",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "travel.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.au": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "travel.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.biz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-27",
+   "registrar": "PDR Ltd. d/b/a PublicDomainRegistry.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.br": {
+   "checked": "2026-12-16",
+   "condition": "Brazilian CPF (individuals) or CNPJ (companies) required; foreign companies only via a legal representative (procurador) in Brazil",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "travel.ca": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2000-09-25",
+   "registrar": "CanSpace Solutions Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "travel.cc": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2000-10-12",
+   "registrar": "22net, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "travel.ch": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.cl": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2016-02-17",
+   "registrar": "Gandi SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.cn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.co": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.com": {
+   "checked": "2026-12-16",
+   "registered": "1992-09-21",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.cz": {
+   "checked": "2026-12-16",
+   "registered": "1996-08-26",
+   "registrar": "WEDOS Internet, a.s.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.dk": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.es": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.eu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.fi": {
+   "checked": "2026-12-16",
+   "registered": "1991-01-01",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.fr": {
+   "checked": "2026-12-16",
+   "registered": "2009-01-20",
+   "registrar": "GANDI",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.gr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.hu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.id": {
+   "checked": "2026-12-16",
+   "registered": "2014-04-17",
+   "registrar": "PT Digital Registra Indonesia",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.in": {
+   "checked": "2026-12-16",
+   "registered": "2004-12-31",
+   "registrar": "National Informatics Centre",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "travel.info": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-31",
+   "registrar": "Squarespace Domains II LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.kr": {
+   "checked": "2026-12-16",
+   "condition": "Local presence in Korea required; registrars supply a local presence service",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "travel.live": {
+   "checked": "2026-12-16",
+   "registered": "2024-12-05",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.mx": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.net": {
+   "checked": "2026-12-16",
+   "registered": "1994-08-11",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.nl": {
+   "checked": "2026-12-16",
+   "registered": "1996-12-26",
+   "registrar": "Realtime Register",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.online": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "travel.org": {
+   "checked": "2026-12-16",
+   "registered": "1995-04-17",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-03-25",
+   "registrar": "NASK",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.pro": {
+   "checked": "2026-12-16",
+   "registered": "2004-11-10",
+   "registrar": "EnCirca, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.pt": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.se": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.site": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "travel.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.top": {
+   "checked": "2026-12-16",
+   "registered": "2018-11-12",
+   "registrar": "West263 International Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "travel.tv": {
+   "checked": "2026-12-16",
+   "registered": "2001-07-30",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.tw": {
+   "checked": "2026-12-16",
+   "condition": "No residency needed for .tw; some 2LDs (.gov.tw, .edu.tw, .mil.tw) limited to Taiwanese entities",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "travel.ua": {
+   "checked": "2026-12-16",
+   "registered": "2003-05-28",
+   "registrar": "PE Soloviov Valentyn",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-17",
+   "registrar": "Team Blue Internet Services UK Limited t/a Team Blue Internet Services Limited t/a LCN",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "travel.us": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.vip": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2021-01-23",
+   "registrar": "Go France Domains Inc",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "travel.vn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "travel.xyz": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "travel.za": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.ai": {
+   "checked": "2026-12-16",
+   "registered": "2017-12-16",
+   "registrar": "Zenaida AXA",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.app": {
+   "checked": "2026-12-16",
+   "registered": "2019-01-08",
+   "registrar": "MarkMonitor Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.ar": {
+   "checked": "2026-12-16",
+   "status": "available",
+   "via": "rdap+dns"
+  },
+  "web.at": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.au": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.be": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.biz": {
+   "checked": "2026-12-16",
+   "registered": "2012-05-02",
+   "registrar": "PDR Ltd. d/b/a PublicDomainRegistry.com",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.br": {
+   "checked": "2026-12-16",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "web.ca": {
+   "checked": "2026-12-16",
+   "registered": "2000-10-18",
+   "registrar": "Tucows.com Co.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.cc": {
+   "checked": "2026-12-16",
+   "registered": "1997-10-01",
+   "registrar": "Web Commerce Communications Limited dba WebNic.cc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.ch": {
+   "checked": "2026-12-16",
+   "marketplace": "Sedo",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "web.cl": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.cloud": {
+   "checked": "2026-12-16",
+   "registered": "2026-09-06",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.cn": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.co": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.com": {
+   "checked": "2026-12-16",
+   "registered": "1996-07-02",
+   "registrar": "Register.com - Network Solutions, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.cz": {
+   "checked": "2026-12-16",
+   "registered": "2002-03-13",
+   "registrar": "Webglobe, s.r.o.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.de": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.dk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.es": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.eu": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.fi": {
+   "checked": "2026-12-16",
+   "registered": "2003-09-01",
+   "status": "registered",
+   "via": "rdap+dns"
+  },
+  "web.fr": {
+   "checked": "2026-12-16",
+   "registered": "2011-04-21",
+   "registrar": "GIP RENATER",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.gr": {
+   "checked": "2026-12-16",
+   "marketplace": "Dan.com",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "web.hu": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.id": {
+   "checked": "2026-12-16",
+   "registered": "2011-11-25",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.in": {
+   "checked": "2026-12-16",
+   "registered": "2005-02-16",
+   "registrar": "Endurance International Group India Private Limited",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.info": {
+   "checked": "2026-12-16",
+   "registered": "2025-11-12",
+   "registrar": "Gransy, s.r.o.",
+   "status": "registered",
+   "via": "rdap"
+  },
+  "web.io": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.ir": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.it": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.jp": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.kr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.live": {
+   "checked": "2026-12-16",
+   "registered": "2023-09-21",
+   "registrar": "Name.com, Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.me": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.mx": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "status": "for_sale",
+   "via": "dns"
+  },
+  "web.net": {
+   "checked": "2026-12-16",
+   "registered": "1993-05-26",
+   "registrar": "Tucows Domains Inc.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.nl": {
+   "checked": "2026-12-16",
+   "registered": "1999-09-16",
+   "registrar": "Exonet B.V.",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.online": {
+   "checked": "2026-12-16",
+   "registered": "2026-09-11",
+   "registrar": "Porkbun LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.org": {
+   "checked": "2026-12-16",
+   "registered": "1994-11-21",
+   "registrar": "DomainSpot LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.pl": {
+   "checked": "2026-12-16",
+   "registered": "2003-08-20",
+   "registrar": "OVH SAS",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.pro": {
+   "checked": "2026-12-16",
+   "registered": "2025-11-12",
+   "registrar": "GoDaddy.com, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.pt": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.ro": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.ru": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.se": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.shop": {
+   "checked": "2026-12-16",
+   "status": "unknown",
+   "via": "dns"
+  },
+  "web.site": {
+   "checked": "2026-12-16",
+   "registered": "2021-02-16",
+   "registrar": "Namify Domains Inc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.sk": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.top": {
+   "checked": "2026-12-16",
+   "registered": "2016-01-13",
+   "registrar": "厦门易名科技股份有限公司",
+   "status": "registered",
+   "via": "rdap"
+  },
+  "web.tr": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.tv": {
+   "checked": "2026-12-16",
+   "registered": "2001-09-14",
+   "registrar": "eNom, LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.tw": {
+   "checked": "2026-12-16",
+   "registered": "2021-06-17",
+   "registrar": "GoDaddy",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.ua": {
+   "checked": "2026-12-16",
+   "registered": "2005-11-29",
+   "registrar": "Hosting Ukraine LLC",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.uk": {
+   "checked": "2026-12-16",
+   "registered": "2014-06-10",
+   "registrar": "Ionos SE",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.us": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.vip": {
+   "checked": "2026-12-16",
+   "registered": "2016-12-21",
+   "registrar": "Web Commerce Communications Limited dba WebNic.cc",
+   "status": "in_use",
+   "via": "rdap+dns"
+  },
+  "web.vn": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  },
+  "web.xyz": {
+   "checked": "2026-12-16",
+   "marketplace": "Afternic",
+   "registered": "2021-06-17",
+   "registrar": "Spaceship, Inc.",
+   "status": "for_sale",
+   "via": "rdap+dns"
+  },
+  "web.za": {
+   "checked": "2026-12-16",
+   "status": "in_use",
+   "via": "dns"
+  }
+ },
+ "renewal": {
+  "ai": 82.7,
+  "app": 14.93,
+  "ar": null,
+  "at": null,
+  "au": 7.79,
+  "be": null,
+  "biz": 19.05,
+  "br": null,
+  "ca": 9.04,
+  "cc": 8.55,
+  "ch": null,
+  "cl": null,
+  "cloud": 21.11,
+  "cn": null,
+  "co": 31.2,
+  "com": 11.81,
+  "cz": null,
+  "de": 4.07,
+  "dk": null,
+  "es": null,
+  "eu": 5.88,
+  "fi": null,
+  "fr": null,
+  "gr": null,
+  "hu": null,
+  "id": 18.33,
+  "in": 7.83,
+  "info": 22.14,
+  "io": 51.8,
+  "ir": null,
+  "it": null,
+  "jp": null,
+  "kr": null,
+  "live": 31.41,
+  "me": 17.27,
+  "mx": 41.23,
+  "net": 12.52,
+  "nl": 7.33,
+  "online": 28.84,
+  "org": 11.84,
+  "pl": null,
+  "pro": 22.14,
+  "pt": null,
+  "ro": null,
+  "ru": null,
+  "se": null,
+  "shop": 31.41,
+  "site": 28.84,
+  "sk": null,
+  "top": 4.63,
+  "tr": null,
+  "tv": 26.26,
+  "tw": 17.71,
+  "ua": null,
+  "uk": 5.66,
+  "us": 7.0,
+  "vip": 5.15,
+  "vn": null,
+  "xyz": 14.21,
+  "za": null
+ },
+ "tlds": [
+  "com",
+  "net",
+  "org",
+  "uk",
+  "de",
+  "ru",
+  "nl",
+  "jp",
+  "it",
+  "br",
+  "in",
+  "cn",
+  "io",
+  "fr",
+  "pl",
+  "xyz",
+  "ca",
+  "us",
+  "au",
+  "co",
+  "eu",
+  "cc",
+  "es",
+  "top",
+  "cz",
+  "shop",
+  "info",
+  "id",
+  "online",
+  "ua",
+  "ai",
+  "app",
+  "kr",
+  "se",
+  "ro",
+  "site",
+  "ch",
+  "ir",
+  "gr",
+  "be",
+  "ar",
+  "mx",
+  "me",
+  "at",
+  "hu",
+  "tr",
+  "za",
+  "cloud",
+  "tv",
+  "tw",
+  "vn",
+  "pro",
+  "cl",
+  "dk",
+  "fi",
+  "pt",
+  "vip",
+  "biz",
+  "live",
+  "sk"
+ ],
+ "words": [
+  "ai",
+  "app",
+  "art",
+  "bank",
+  "best",
+  "bet",
+  "car",
+  "cloud",
+  "crypto",
+  "food",
+  "free",
+  "game",
+  "hello",
+  "home",
+  "love",
+  "mail",
+  "money",
+  "music",
+  "news",
+  "pay",
+  "shop",
+  "tech",
+  "travel",
+  "web"
+ ]
+}

@@ -1,0 +1,202 @@
+.ex-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+  padding: 16px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.ex-filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.ex-filters input[type="search"],
+.ex-filters select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--step--1);
+  color: var(--ink);
+}
+
+.ex-filters select {
+  padding-right: 28px;
+}
+
+.ex-filters input[type="search"]:focus,
+.ex-filters select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ex-search {
+  flex: 1 1 260px;
+}
+
+.ex-search input {
+  width: 100%;
+}
+
+.ex-filters .ex-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.ex-check input {
+  accent-color: var(--accent);
+}
+
+.ex-count {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  font-family: var(--font-data);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.ex-count button,
+.ex-empty button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+
+.ex-empty {
+  padding: 48px 0;
+  color: var(--ink-2);
+}
+
+.ex-table {
+  margin-top: 4px;
+}
+
+.ex-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+/* Virtuoso pins the header with an inline top: 0; keep it below the sticky site header */
+.ex-table thead {
+  top: var(--header-h) !important;
+  z-index: 4 !important;
+  background: var(--bg);
+}
+
+.ex-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+  padding: 0 10px;
+}
+
+.ex-table th button {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ex-table th[aria-sort="ascending"],
+.ex-table th[aria-sort="descending"] {
+  color: var(--accent);
+}
+
+.ex-table th.r button {
+  text-align: right;
+}
+
+.ex-arrow {
+  display: inline-block;
+  width: 1ch;
+  margin-left: 2px;
+}
+
+.ex-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ex-table tr:hover td {
+  background: var(--surface);
+}
+
+.ex-table .r {
+  text-align: right;
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-table .up {
+  color: var(--good);
+}
+
+.ex-table .down {
+  color: var(--bad);
+}
+
+.ex-kind {
+  margin-left: 10px;
+}
+
+.ex-op {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+}
+
+.ex-op a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ex-op a:hover {
+  color: var(--accent);
+}
+
+.ex-access {
+  color: var(--ink-2);
+}
+
+.ex-table abbr {
+  text-decoration: none;
+  color: var(--ink-3);
+  cursor: help;
+}
+
+
+
+.ex-table th.r {
+  font-family: var(--font-ui);
+}
+
+/* a scroll container would break the sticky header, so only narrow screens get one */
+@media (max-width: 1180px) {
+  .explorer {
+    overflow-x: auto;
+  }
+}

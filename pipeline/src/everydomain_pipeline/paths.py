@@ -17,3 +17,6 @@ INTERIM_DIR = REPO_ROOT / "data" / "interim"
 
 OUT_DIR = REPO_ROOT / "data" / "out"
 """Built dataset the site reads (committed)."""
+
+HISTORY_DIR = REPO_ROOT / "data" / "history"
+"""Per-month source totals kept over time (committed; growth is computed from it)."""

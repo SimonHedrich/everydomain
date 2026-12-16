@@ -20,7 +20,13 @@ from importlib.metadata import version
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import truststore
+
 from .store import read_json, write_json
+
+# Verify TLS against the operating system's trust store, not Python's bundled one: some
+# registries (e.g. SIDN for .nl) use chains that only the OS store completes.
+truststore.inject_into_ssl()
 
 log = logging.getLogger(__name__)
 
@@ -34,6 +40,10 @@ HOST_DELAYS = {
 }
 
 RETRIES = 4
+
+MAX_BACKOFF = 300.0
+"""Longest wait honoured for ``Retry-After``; a server asking for more (some RDAP servers
+say "come back tomorrow") gets the error raised instead, so one host can't stall a run."""
 
 
 class NotFound(Exception):
@@ -147,6 +157,8 @@ class Fetcher:
                 if e.code != 429 and e.code < 500 or attempt == RETRIES:
                     raise
                 backoff = _retry_after(e.headers.get("Retry-After")) or delay * 2**attempt
+                if backoff > MAX_BACKOFF:
+                    raise
                 log.warning("%s: HTTP %s, retrying in %.0f s", url, e.code, backoff)
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 if attempt == RETRIES:

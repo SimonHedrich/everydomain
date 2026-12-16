@@ -1,0 +1,544 @@
+{
+ "sales": [
+  {
+   "buyer": "Shopify",
+   "domain": "shop.com",
+   "list": "alltime",
+   "note": "estimated: $99M intangible-asset purchase in Shopify SEC filing matched to the domain; price not confirmed by parties",
+   "price_usd": 99000000,
+   "source_url": "https://domainnamewire.com/2026/11/03/shopify-filing-confirms-99-million-acquisition-of-shop-com-domain-name/",
+   "tld": "com",
+   "year": 2026
+  },
+  {
+   "buyer": null,
+   "domain": "ai.com",
+   "list": "alltime",
+   "note": "reported; paid in crypto; closed Apr 2025, announced Feb 2026",
+   "price_usd": 70000000,
+   "source_url": "https://www.theblock.co/post/388975/crypto-com-ceo-kris-marszalek-bought-ai-com-for-70-million-in-crypto-plans-super-bowl-debut",
+   "tld": "com",
+   "year": 2025
+  },
+  {
+   "buyer": "QuinStreet",
+   "domain": "carinsurance.com",
+   "list": "alltime",
+   "note": "cash; acquisition of CarInsurance.com Inc. (website business incl. domain), not domain-only",
+   "price_usd": 49700000,
+   "source_url": "https://www.sec.gov/Archives/edgar/data/0001117297/000095012310103839/f57288e10vq.htm",
+   "tld": "com",
+   "year": 2010
+  },
+  {
+   "buyer": "QuinStreet",
+   "domain": "insurance.com",
+   "list": "alltime",
+   "note": "$33.0M cash + $2.6M note; website business incl. domain, not domain-only",
+   "price_usd": 35600000,
+   "source_url": "https://www.sec.gov/Archives/edgar/data/0001117297/000119312513340993/d556251d10k.htm",
+   "tld": "com",
+   "year": 2010
+  },
+  {
+   "buyer": "HomeAway",
+   "domain": "vacationrentals.com",
+   "list": "alltime",
+   "note": "reported; website business incl. domain, price not officially disclosed",
+   "price_usd": 35000000,
+   "source_url": "https://domaininvesting.com/homeaway-ceo-on-vacationsrental-com/",
+   "tld": "com",
+   "year": 2007
+  },
+  {
+   "buyer": "Nations Luxury Transportation",
+   "domain": "privatejet.com",
+   "list": "alltime",
+   "note": "announced; cash + stock; disputed by industry press",
+   "price_usd": 30180000,
+   "source_url": "https://www.thedomains.com/2012/02/21/privatejet-com-sold-for-30-million-in-what-maybe-the-highest-priced-pure-domain-sale-ever/",
+   "tld": "com",
+   "year": 2012
+  },
+  {
+   "buyer": "Block.one",
+   "domain": "voice.com",
+   "list": "alltime",
+   "note": "cash; disclosed by seller MicroStrategy",
+   "price_usd": 30000000,
+   "source_url": "https://web.archive.org/web/20200331040649/https://www.businesswire.com/news/home/20190618005248/en/MicroStrategy-Sells-Voice.com-Domain-30-Million",
+   "tld": "com",
+   "year": 2019
+  },
+  {
+   "buyer": "QuinStreet",
+   "domain": "internet.com",
+   "list": "alltime",
+   "note": "cash; Internet.com business division incl. domain, not domain-only",
+   "price_usd": 18000000,
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1083712/000101968709004323/webmedia_8k-ex9901.htm",
+   "tld": "com",
+   "year": 2009
+  },
+  {
+   "buyer": "Qihoo 360",
+   "domain": "360.com",
+   "list": "alltime",
+   "note": "reported; not confirmed by parties",
+   "price_usd": 17000000,
+   "source_url": "https://www.forbes.com/sites/dougyoung/2015/02/06/qihoo-eyes-360-brand-with-record-domain-buy/",
+   "tld": "com",
+   "year": 2015
+  },
+  {
+   "buyer": "QuinStreet",
+   "domain": "insure.com",
+   "list": "alltime",
+   "note": "cash; brand name and related media assets",
+   "price_usd": 16000000,
+   "source_url": "https://www.sec.gov/Archives/edgar/data/0001079996/000119312509207012/dex991.htm",
+   "tld": "com",
+   "year": 2009
+  },
+  {
+   "buyer": null,
+   "domain": "chat.com",
+   "list": "alltime",
+   "note": "reported; resold to OpenAI in 2024, reportedly partly for OpenAI shares (price undisclosed)",
+   "price_usd": 15500000,
+   "source_url": "https://techcrunch.com/2024/11/06/openai-acquired-chat-com/",
+   "tld": "com",
+   "year": 2023
+  },
+  {
+   "buyer": null,
+   "domain": "nfts.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 15000000,
+   "source_url": "https://domainnamewire.com/2022/08/03/nfts-com-domain-sells-for-whopping-15-million/",
+   "tld": "com",
+   "year": 2022
+  },
+  {
+   "buyer": "Rocket Companies",
+   "domain": "rocket.com",
+   "list": "alltime",
+   "note": "reported; price surfaced via filings",
+   "price_usd": 14000000,
+   "source_url": "https://freespeech.com/2024/10/25/rocket-com-domain-name-changed-hands-for-usd-14-million/",
+   "tld": "com",
+   "year": 2024
+  },
+  {
+   "buyer": "Clover Holdings",
+   "domain": "sex.com",
+   "list": "alltime",
+   "note": "cash",
+   "price_usd": 13000000,
+   "source_url": "https://web.archive.org/web/20101121164305/http://www.businesswire.com/news/home/20101117007122/en/Escom-Sells-Sex.com-Sedo-Record-13-Million",
+   "tld": "com",
+   "year": 2010
+  },
+  {
+   "buyer": "Monaco (now Crypto.com)",
+   "domain": "crypto.com",
+   "list": "alltime",
+   "note": "reported (Cheddar, anonymous source); later cited by buyer's CEO",
+   "price_usd": 12000000,
+   "source_url": "https://domaininvesting.com/crypto-com-was-acquired-for-12-million/",
+   "tld": "com",
+   "year": 2018
+  },
+  {
+   "buyer": "Icon",
+   "domain": "icon.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 12000000,
+   "source_url": "https://www.dnjournal.com/archive/lowdown/2025/dailyposts/0424.htm",
+   "tld": "com",
+   "year": 2025
+  },
+  {
+   "buyer": "Tesla",
+   "domain": "tesla.com",
+   "list": "alltime",
+   "note": "price disclosed by Elon Musk in 2018",
+   "price_usd": 11000000,
+   "source_url": "https://electrek.co/2016/02/18/tesla-motors-domain-tesla-com/",
+   "tld": "com",
+   "year": 2016
+  },
+  {
+   "buyer": "Hotel Reservations Network (Hotels.com)",
+   "domain": "hotels.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 11000000,
+   "source_url": "http://news.bbc.co.uk/today/hi/today/newsid_9765000/9765923.stm",
+   "tld": "com",
+   "year": 2001
+  },
+  {
+   "buyer": "Club Cash",
+   "domain": "club.com",
+   "list": "alltime",
+   "note": "reported by broker; closed Jun 2025",
+   "price_usd": 10000000,
+   "source_url": "https://dnjournal.com/archive/lowdown/2026/posts/0414.htm",
+   "tld": "com",
+   "year": 2025
+  },
+  {
+   "buyer": "HubSpot",
+   "domain": "connect.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 10000000,
+   "source_url": "https://www.dnjournal.com/archive/lowdown/2022/dailyposts/20220807.htm",
+   "tld": "com",
+   "year": 2022
+  },
+  {
+   "buyer": "MXN Ltd",
+   "domain": "porn.com",
+   "list": "alltime",
+   "note": "cash",
+   "price_usd": 9500000,
+   "source_url": "https://www.dnjournal.com/archive/domainsales/2007/domainsales05-22-07.htm",
+   "tld": "com",
+   "year": 2007
+  },
+  {
+   "buyer": "Walmart (ShoeBuy)",
+   "domain": "shoes.com",
+   "list": "alltime",
+   "note": "domain + related IP (logos, social accounts) from bankruptcy",
+   "price_usd": 9000000,
+   "source_url": "https://www.retailtouchpoints.com/news/walmart-buys-shoes-com-intellectual-property-for-9-million/18109/",
+   "tld": "com",
+   "year": 2017
+  },
+  {
+   "buyer": "WGCZ",
+   "domain": "porno.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 8888888,
+   "source_url": "https://domainincite.com/17947-schwartz-sells-porno-com-for-8-9-million",
+   "tld": "com",
+   "year": 2015
+  },
+  {
+   "buyer": "JM Bullion",
+   "domain": "gold.com",
+   "list": "alltime",
+   "note": "reported; confirmed by broker",
+   "price_usd": 8515000,
+   "source_url": "https://domaininvesting.com/andrew-miller-confirms-gold-com-price/",
+   "tld": "com",
+   "year": 2024
+  },
+  {
+   "buyer": "Facebook",
+   "domain": "fb.com",
+   "list": "alltime",
+   "note": "disclosed by seller",
+   "price_usd": 8500000,
+   "source_url": "https://mashable.com/archive/facebook-paid-8-5-million-to-acquire-fb-com",
+   "tld": "com",
+   "year": 2010
+  },
+  {
+   "buyer": "Health Insurance Associates",
+   "domain": "healthinsurance.com",
+   "list": "alltime",
+   "note": "reported; price surfaced via filings",
+   "price_usd": 8133000,
+   "source_url": "https://www.dnjournal.com/archive/domainsales/dnjournal-all-time-top-20-cash-domain-sales.htm",
+   "tld": "com",
+   "year": 2019
+  },
+  {
+   "buyer": "Tencent",
+   "domain": "we.com",
+   "list": "alltime",
+   "note": "reported; not officially disclosed",
+   "price_usd": 8000000,
+   "source_url": "https://www.namepros.com/blog/we-com-sales-price-was-8-million-buyer-revealed.873017/",
+   "tld": "com",
+   "year": 2015
+  },
+  {
+   "buyer": null,
+   "domain": "diamond.com",
+   "list": "alltime",
+   "note": "reported (also sold for $7.5M in 2006 to Odimo)",
+   "price_usd": 7500000,
+   "source_url": "https://www.dnjournal.com/archive/domainsales/dnjournal-all-time-top-20-cash-domain-sales.htm",
+   "tld": "com",
+   "year": 2024
+  },
+  {
+   "buyer": null,
+   "domain": "green.com",
+   "list": "alltime",
+   "note": "from seller IAC's SEC filing (unnamed domain, matched to Green.com)",
+   "price_usd": 7500000,
+   "source_url": "https://freespeech.com/2026/05/11/attribution-original-research-and-the-green-com-aftermath/",
+   "tld": "com",
+   "year": 2026
+  },
+  {
+   "buyer": "eCompanies",
+   "domain": "business.com",
+   "list": "alltime",
+   "note": "reported; largely stock, later said to be worth about $2M",
+   "price_usd": 7500000,
+   "source_url": "https://www.theregister.com/1999/12/02/big_bucks_url/",
+   "tld": "com",
+   "year": 1999
+  },
+  {
+   "buyer": "Interbrew",
+   "domain": "beer.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 7000000,
+   "source_url": "https://dnjournal.com/cover/2005/september.htm",
+   "tld": "com",
+   "year": 2004
+  },
+  {
+   "buyer": "GMO Internet",
+   "domain": "z.com",
+   "list": "alltime",
+   "note": "reported (about $6.8M)",
+   "price_usd": 6784000,
+   "source_url": "https://www.thedomains.com/2014/11/21/z-com-sold-for-6-8-million-dollars/",
+   "tld": "com",
+   "year": 2014
+  },
+  {
+   "buyer": null,
+   "domain": "slots.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 5500000,
+   "source_url": "https://techcrunch.com/2010/05/13/slots-com-changes-hands-for-5-5-million/",
+   "tld": "com",
+   "year": 2010
+  },
+  {
+   "buyer": "Mansion Group",
+   "domain": "casino.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 5500000,
+   "source_url": "https://www.dnjournal.com/archive/domainsales/2003/domainsales11_04_03.htm",
+   "tld": "com",
+   "year": 2003
+  },
+  {
+   "buyer": "Toys \"R\" Us",
+   "domain": "toys.com",
+   "list": "alltime",
+   "note": "court-approved bankruptcy sale",
+   "price_usd": 5100000,
+   "source_url": "https://domainnamewire.com/2009/03/04/court-approves-toyscom-sale/",
+   "tld": "com",
+   "year": 2009
+  },
+  {
+   "buyer": "LA Group",
+   "domain": "asseenontv.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 5100000,
+   "source_url": "https://web.archive.org/web/20070715015235/http://findarticles.com/p/articles/mi_m0EIN/is_2000_Jan_18/ai_58619762",
+   "tld": "com",
+   "year": 2000
+  },
+  {
+   "buyer": null,
+   "domain": "korea.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 5000000,
+   "source_url": "https://www.digitalpacific.com.au/blog/the-13-highest-selling-domain-names-of-all-time/",
+   "tld": "com",
+   "year": 2000
+  },
+  {
+   "buyer": "Zappos",
+   "domain": "clothes.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 4900000,
+   "source_url": "https://techcrunch.com/2009/08/07/when-amazon-bought-zappos-clothescom-also-came-in-the-box/",
+   "tld": "com",
+   "year": 2008
+  },
+  {
+   "buyer": "eHealth",
+   "domain": "medicare.com",
+   "list": "alltime",
+   "note": "reported",
+   "price_usd": 4800000,
+   "source_url": "https://domainnamewire.com/2014/05/02/medicare-com-domain-name-sells-for-4-8-million/",
+   "tld": "com",
+   "year": 2014
+  },
+  {
+   "buyer": "Apple",
+   "domain": "icloud.com",
+   "list": "alltime",
+   "note": "reported; price not confirmed by Apple",
+   "price_usd": 4500000,
+   "source_url": "https://www.macrumors.com/2011/04/28/apple-purchases-icloud-com-for-4-5-million/",
+   "tld": "com",
+   "year": 2011
+  },
+  {
+   "buyer": "Barron Innovations",
+   "domain": "sex.xxx",
+   "list": "tld_top",
+   "note": "reported; part of a $5M package of 40+ .xxx names from the registry",
+   "price_usd": 3000000,
+   "source_url": "https://www.dnjournal.com/archive/domainsales/2014/20140611.htm",
+   "tld": "xxx",
+   "year": 2014
+  },
+  {
+   "buyer": "Unister",
+   "domain": "shopping.de",
+   "list": "tld_top",
+   "note": "converted from EUR 1.96M (buyer's figure) at ~1.47 USD/EUR",
+   "price_usd": 2880000,
+   "source_url": "https://www.pressetext.com/news/shoppingde-deutschlands-teuerste-internet-adresse-startet-als-kaufhaus-durch.html",
+   "tld": "de",
+   "year": 2008
+  },
+  {
+   "buyer": "Independent Reserve",
+   "domain": "bitcoin.com.au",
+   "list": "tld_top",
+   "note": "converted from AUD 3.0M at ~0.67; AUD 2.25M cash + AUD 0.75M equity; package incl. coinloft.com.au and buyabitcoin.com.au",
+   "price_usd": 2010000,
+   "source_url": "https://freespeech.com/2022/09/19/banxa-announces-aud-3-million-sale-of-crypto-related-domain-names-with-more-to-come",
+   "tld": "au",
+   "year": 2022
+  },
+  {
+   "buyer": null,
+   "domain": "bot.ai",
+   "list": "tld_top",
+   "note": "reported (Sedo buy-it-now)",
+   "price_usd": 1200000,
+   "source_url": "https://www.dnjournal.com/archive/lowdown/2026/posts/0224.htm",
+   "tld": "ai",
+   "year": 2026
+  },
+  {
+   "buyer": "BullionByPost",
+   "domain": "gold.co.uk",
+   "list": "tld_top",
+   "note": "converted from GBP 600,000 at ~1.53 USD/GBP",
+   "price_usd": 918000,
+   "source_url": "https://www.thebusinessdesk.com/westmidlands/news/726131-bullionbypost-founder-sets-new-uk-record-for-domain-name-deal",
+   "tld": "uk",
+   "year": 2015
+  },
+  {
+   "buyer": "ADX Labs",
+   "domain": "poker.net",
+   "list": "tld_top",
+   "note": "reported",
+   "price_usd": 750000,
+   "source_url": "https://dnjournal.com/archive/lowdown/2021/dailyposts/20210318.htm",
+   "tld": "net",
+   "year": 2021
+  },
+  {
+   "buyer": null,
+   "domain": "game.cn",
+   "list": "tld_top",
+   "note": "converted from CNY 3.098M auction bid; reported",
+   "price_usd": 511972,
+   "source_url": "https://www.thedomains.com/2014/01/07/domain-name-game-cn-sells-for-a-record-511000/",
+   "tld": "cn",
+   "year": 2013
+  },
+  {
+   "buyer": null,
+   "domain": "meet.me",
+   "list": "tld_top",
+   "note": "reported by broker",
+   "price_usd": 450000,
+   "source_url": "https://www.thedomains.com/2011/11/10/mostwanteddomains-com-brokers-the-sale-of-meet-me-for-a-world-record-price-of-450000/",
+   "tld": "me",
+   "year": 2011
+  },
+  {
+   "buyer": "Overstock.com",
+   "domain": "o.co",
+   "list": "tld_top",
+   "note": "cash; sold by the .co registry",
+   "price_usd": 350000,
+   "source_url": "https://prnewswire.com/news-releases/overstockcom-announces-purchase-of-oco-domain-name-98809579.html",
+   "tld": "co",
+   "year": 2010
+  },
+  {
+   "buyer": null,
+   "domain": "super.xyz",
+   "list": "tld_top",
+   "note": "reported",
+   "price_usd": 287607,
+   "source_url": "https://domaininvesting.com/super-xyz-sold-via-atom-for-287k/",
+   "tld": "xyz",
+   "year": 2025
+  },
+  {
+   "buyer": null,
+   "domain": "z.org",
+   "list": "tld_top",
+   "note": "reported",
+   "price_usd": 257000,
+   "source_url": "https://www.dnjournal.com/archive/domainsales/2022/2022-top-100-sales-charts.htm",
+   "tld": "org",
+   "year": 2022
+  },
+  {
+   "buyer": null,
+   "domain": "mint.io",
+   "list": "tld_top",
+   "note": "reported",
+   "price_usd": 230000,
+   "source_url": "https://domaininvesting.com/fluid-io-becomes-2nd-largest-publicly-reported-io-sale/",
+   "tld": "io",
+   "year": 2021
+  },
+  {
+   "buyer": "Shopify",
+   "domain": "shop.app",
+   "list": "tld_top",
+   "note": "reported",
+   "price_usd": 200000,
+   "source_url": "https://domainnamewire.com/2020/03/26/shop-app-domain-name-sells-for-200000/",
+   "tld": "app",
+   "year": 2020
+  },
+  {
+   "buyer": null,
+   "domain": "x.gg",
+   "list": "tld_top",
+   "note": "reported",
+   "price_usd": 115000,
+   "source_url": "https://dnjournal.com/ytd-sales-charts.htm",
+   "tld": "gg",
+   "year": 2026
+  }
+ ]
+}

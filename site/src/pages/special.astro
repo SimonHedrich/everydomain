@@ -1,0 +1,191 @@
+---
+import BarList from "../components/BarList.astro";
+import Base from "../layouts/Base.astro";
+import { active, dot, fmtCount, tlds, type Tld } from "../lib/data";
+
+const special = tlds.filter((t) => t.kind === "special");
+const brands = active.filter((t) => t.kind === "brand");
+const brandRegs = [...brands].filter((t) => t.registrations).sort((a, b) => b.registrations!.count - a.registrations!.count);
+const emptyBrands = brands.filter((t) => (t.registrations?.count ?? 0) <= 10).length;
+const sponsored = active.filter((t) => t.kind === "sponsored");
+const retired = tlds.filter((t) => t.status === "retired");
+const retiredG = retired.filter((t) => t.kind !== "country" && t.kind !== "test").sort((a, b) => (b.removed ?? "").localeCompare(a.removed ?? ""));
+const retiredCc = retired.filter((t) => t.kind === "country");
+const retiredTest = retired.filter((t) => t.kind === "test");
+const eligible = tlds.filter((t) => t.status === "eligible");
+const byYear = new Map<string, number>();
+for (const t of retiredG) if (t.removed) byYear.set(t.removed.slice(0, 4), (byYear.get(t.removed.slice(0, 4)) ?? 0) + 1);
+const brandByCountry = new Map<string, Tld[]>();
+for (const t of brands) {
+  const c = t.manager_country ?? "Unknown";
+  brandByCountry.set(c, [...(brandByCountry.get(c) ?? []), t]);
+}
+const brandCountries = [...brandByCountry.entries()].sort((a, b) => b[1].length - a[1].length);
+const CC_RETIRED: Record<string, string> = {
+  yu: "Yugoslavia – replaced by .rs and .me, removed 2010",
+  zr: "Zaire – became the Democratic Republic of the Congo (.cd), removed 2001",
+  tp: "East Timor – replaced by .tl, removed 2015",
+  an: "Netherlands Antilles – dissolved 2010, removed 2015",
+};
+const short = (s: string | null) => (s ?? "").replace(/\(the\)/g, "").replace(/ of America/, "").trim();
+---
+
+<Base
+  title="Special endings"
+  description="Brand TLDs, sponsored and restricted endings, reserved special-use names like .onion and .localhost, and the TLDs that were retired."
+>
+  <header class="wrap page-head">
+    <h1>The odd ones</h1>
+    <p>
+      Not every ending is for sale. Some belong to one company, some to a community, some are reserved
+      so they never resolve – and {retired.length} strings have been retired altogether.
+    </p>
+  </header>
+
+  <section class="wrap section" id="brands">
+    <div class="section-head">
+      <h2>{brands.length} brand TLDs</h2>
+      <p>
+        From ICANN's 2012 round: companies applied for their own name as an ending (about $185,000 in
+        fees, plus running costs). Most never used it: {emptyBrands} hold ten domains or fewer. Only
+        the brand and its affiliates may register.
+      </p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="sub">Most domains</h3>
+        <BarList caption="Brand TLDs with the most registered domains" items={brandRegs.slice(0, 12).map((t) => ({ label: dot(t), href: `/tld/${t.tld}/`, value: t.registrations!.count, display: fmtCount(t.registrations!.count), kind: "brand", sub: t.parent ?? undefined }))} />
+        <p class="source">A few flagged as brands (Specification 13 of the ICANN contract) are open to the public anyway, like .sbs.</p>
+      </div>
+      <div>
+        <h3 class="sub">Where the brand owners sit</h3>
+        <BarList plain caption="Brand TLDs by country of the owner" items={brandCountries.slice(0, 12).map(([c, list]) => ({ label: short(c), value: list.length, display: String(list.length), kind: "brand" }))} />
+      </div>
+    </div>
+    <details class="all">
+      <summary>All {brands.length} brand TLDs</summary>
+      <p class="chips">{brands.map((t) => <a class="tld-name" href={`/tld/${t.tld}/`} title={t.manager ?? ""}>{dot(t)}</a>)}</p>
+    </details>
+  </section>
+
+  <section class="wrap section" id="sponsored">
+    <div class="section-head">
+      <h2>Sponsored and restricted</h2>
+      <p>The older community endings. Some are as strict as ever (.gov, .edu, .mil); others opened up long ago.</p>
+    </div>
+    <div class="scroll-x">
+      <table class="table">
+        <thead><tr><th>TLD</th><th>Who may register</th><th>Operator</th><th class="r">Domains</th><th>Since</th></tr></thead>
+        <tbody>
+          {sponsored.concat(special.filter((t) => t.tld === "arpa")).map((t) => (
+            <tr>
+              <td><a class="tld-name" href={`/tld/${t.tld}/`}>{dot(t)}</a></td>
+              <td>{t.policy.note}</td>
+              <td class="muted">{t.manager}</td>
+              <td class="r">{fmtCount(t.registrations?.count)}</td>
+              <td class="faint">{t.delegated?.slice(0, 4) ?? "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" id="special-use">
+    <div class="section-head">
+      <h2>Never in the public DNS</h2>
+      <p>Names the IETF reserved so software can rely on them: they will never be sold or resolve on the internet.</p>
+    </div>
+    <dl class="reserved">
+      {special.filter((t) => t.status === "reserved").map((t) => (
+        <div><dt class="data">{dot(t)}</dt><dd>{t.manager}</dd></div>
+      ))}
+    </dl>
+    <p class="source"><a href="https://www.iana.org/assignments/special-use-domain-names/">IANA special-use domain names registry</a></p>
+  </section>
+
+  <section class="wrap section" id="retired">
+    <div class="section-head">
+      <h2>Switched off</h2>
+      <p>{retiredG.length} generic and brand TLDs were removed, almost all brands that gave up their ending. Countries that ceased to exist took theirs along.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="sub">Removed per year</h3>
+        <BarList plain caption="Retired gTLDs per year" items={[...byYear.entries()].sort().map(([y, n]) => ({ label: y, value: n, display: String(n) }))} />
+      </div>
+      <div>
+        <h3 class="sub">Countries that changed</h3>
+        <ul class="plain">
+          {retiredCc.map((t) => <li><a class="tld-name" href={`/tld/${t.tld}/`}>{dot(t)}</a> <span class="muted">{CC_RETIRED[t.tld] ?? "retired"}</span></li>)}
+        </ul>
+        <h3 class="sub gap">Codes waiting for a TLD</h3>
+        <p class="muted">{eligible.map((t) => dot(t)).join(", ")} are ISO country codes with no TLD delegated – eligible, but nobody has asked.</p>
+        <h3 class="sub gap">Test endings</h3>
+        <p class="muted">{retiredTest.length} IDN test TLDs ({retiredTest.slice(0, 4).map((t) => dot(t)).join(" ")} …) meaning “test” in eleven languages, used in 2007–2013 to try out non-Latin endings.</p>
+      </div>
+    </div>
+    <details class="all">
+      <summary>All {retiredG.length} removed gTLDs</summary>
+      <p class="chips">{retiredG.map((t) => <a class="tld-name" href={`/tld/${t.tld}/`} title={t.removed ?? ""}>{dot(t)}</a>)}</p>
+    </details>
+  </section>
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px 56px;
+  }
+  .sub {
+    font-family: var(--font-ui);
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .gap {
+    margin-top: 28px;
+  }
+  .source {
+    margin-top: 16px;
+  }
+  .all {
+    margin-top: 32px;
+  }
+  .all summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 16px;
+    font-size: var(--step--1);
+  }
+  .chips .tld-name {
+    color: var(--ink-2);
+  }
+  .reserved {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 18px 40px;
+    margin: 0;
+  }
+  .reserved dt {
+    font-size: var(--step-1);
+  }
+  .reserved dd {
+    margin: 2px 0 0;
+    color: var(--ink-2);
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+</style>

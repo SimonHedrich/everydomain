@@ -1,0 +1,203 @@
+---
+/**
+ * Shared page frame: header with navigation and ⌘K search, footer with data date and sources.
+ * `bare` drops the content wrapper for full-bleed pages (the galaxy).
+ */
+import "../styles/global.css";
+import Search from "../components/Search.tsx";
+import { fmtMonth, meta } from "../lib/data";
+
+interface Props {
+  title: string;
+  description: string;
+  bare?: boolean;
+}
+const { title, description, bare = false } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  ["/", "Galaxy"],
+  ["/explore/", "Explore"],
+  ["/insights/", "Insights"],
+  ["/countries/", "Countries"],
+  ["/special/", "Special"],
+  ["/names/", "Names"],
+  ["/operators/", "Operators"],
+  ["/about/", "About"],
+];
+const fullTitle = path === "/" ? title : `${title} · everydomain.space`;
+const canonical = new URL(path, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#06070b" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body class:list={{ bare }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="/" aria-label="everydomain.space home">
+        every<span>domain</span><em>.space</em>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          {
+            nav.map(([href, label]) => (
+              <li>
+                <a
+                  href={href}
+                  aria-current={
+                    href === "/" ? (path === "/" ? "page" : undefined) : path.startsWith(href) ? "page" : undefined
+                  }
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <Search client:idle />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <p>
+          <span class="foot-brand">everydomain<em>.space</em></span> – every top-level domain, from
+          the official records. Data as of {fmtMonth(meta.as_of)}; registrations lag up to three
+          months.
+        </p>
+        <p class="faint">
+          <a href="/about/">Sources and method</a> · <a href="/data-flow/">How the data is built</a> ·{" "}
+          <a href="https://github.com/SimonHedrich/everydomain">Code on GitHub</a> (MIT)
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 8px 12px;
+    border-radius: var(--radius-s);
+  }
+  .skip:focus {
+    left: 8px;
+  }
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px var(--gutter);
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid var(--line);
+  }
+  .bare .top {
+    position: fixed;
+    inset: 0 0 auto 0;
+    background: linear-gradient(to bottom, rgb(6 7 11 / 0.96) 55%, rgb(6 7 11 / 0));
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand span {
+    font-style: italic;
+  }
+  .brand em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  nav {
+    flex: 1;
+    min-width: 0;
+  }
+  nav ul {
+    display: flex;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: var(--radius-s);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav a:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  nav a[aria-current="page"] {
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .top {
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-inline: -10px;
+    }
+    /* fade the right edge so it's clear the nav scrolls */
+    nav ul {
+      mask-image: linear-gradient(to right, #000 85%, transparent);
+    }
+  }
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-block: 36px 48px;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .foot-inner {
+    display: grid;
+    gap: 8px;
+  }
+  .foot-brand {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .foot-brand em {
+    font-style: normal;
+    color: var(--accent);
+  }
+</style>

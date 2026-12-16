@@ -1,12 +1,10 @@
 # Roadmap
 
-1. **Data spike:** Porkbun prices; merge the IANA and ICANN files with them into one
-   `data/out/tlds.json`; parent-company mapping for the ~30 largest operator entities.
-2. **Registrations:** ccTLD counts by hand for the top ~30. Scheduled job that re-runs the
-   pipeline and commits `data/out/`.
-3. **Frontend decision** and first version: galaxy + side panel + table, deployed to
-   everydomain.space.
-4. **Depth:** popularity (Cloudflare Radar, Tranco), restrictions, full report history
-   (growth over time).
-5. **Reach:** a page per TLD and per company, price history charts, tracker for the 2026-round
-   applications.
+1. **Merge `build/full-site` into `main`** after review; check the deploy, tick *Enforce
+   HTTPS*.
+2. **Growth for every gTLD:** fetch the year-earlier report month once (`reports --month`),
+   commit `data/history/`, rebuild.
+3. **More ccTLD counts:** .ir, .pt, .ar, .gr and the other registries without a sourced figure;
+   spot-check the curated policy rows against registry pages.
+4. **Depth:** price history charts from the git history of `data/out/`; more registrars if one
+   opens a price API; Open Graph images per TLD; tracker for the 2026-round applications.

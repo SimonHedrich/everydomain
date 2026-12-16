@@ -1,0 +1,92 @@
+---
+import Base from "../../layouts/Base.astro";
+import { fmtCount, operators } from "../../lib/data";
+
+const multi = operators.filter((o) => o.tlds.length > 1);
+const single = operators.length - multi.length;
+const total = operators.reduce((s, o) => s + o.tlds.length, 0);
+const top10 = operators.slice(0, 10).reduce((s, o) => s + o.tlds.length, 0);
+---
+
+<Base
+  title="Operators"
+  description="Which companies run the world's top-level domains – parent companies behind shell entities, with their TLDs and registrations."
+>
+  <header class="wrap page-head">
+    <h1>Who runs the endings</h1>
+    <p>
+      {operators.length} organisations manage the {total.toLocaleString("en")} active TLDs. The ten largest
+      hold {top10}; {single} run just one – mostly brands and country registries. Shell entities
+      are grouped under their parent company where it is known.
+    </p>
+  </header>
+  <div class="wrap section">
+    <div class="scroll-x">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th class="r">TLDs</th>
+            <th class="r">Domains</th>
+            <th class="r">Top sites</th>
+            <th>Mix</th>
+            <th>Largest TLDs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            multi.map((o) => (
+              <tr>
+                <td>
+                  <a href={`/operators/${o.slug}/`}>{o.name}</a>
+                  {o.entities.length > 1 && <span class="faint"> · {o.entities.length} entities</span>}
+                </td>
+                <td class="r">{o.tlds.length}</td>
+                <td class="r">{fmtCount(o.registrations)}</td>
+                <td class="r">{o.top_sites ? o.top_sites.toLocaleString("en") : "–"}</td>
+                <td>
+                  <span class="mix" aria-label={Object.entries(o.kinds).map(([k, n]) => `${n} ${k}`).join(", ")}>
+                    {Object.entries(o.kinds).map(([k, n]) => (
+                      <span class="seg" data-kind={k} style={`flex-grow:${n}`} title={`${n} ${k}`} />
+                    ))}
+                  </span>
+                </td>
+                <td class="data faint">{o.tlds.slice(0, 6).map((t) => `.${t}`).join(" ")}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="source note">
+      Plus {single} operators with a single TLD – find them through search or the <a href="/explore/">explorer</a>.
+      Parent companies: IANA's manager names, grouped by a curated table (<a
+        href="https://github.com/SimonHedrich/everydomain/blob/main/data/manual/operators.csv">operators.csv</a>, one source per row).
+    </p>
+  </div>
+</Base>
+
+<style>
+  .mix {
+    display: flex;
+    gap: 2px;
+    width: 120px;
+    height: 8px;
+    margin-top: 6px;
+  }
+  .seg {
+    border-radius: 2px;
+    background: var(--ink-3);
+  }
+  .seg[data-kind="generic"] { background: var(--k-generic); }
+  .seg[data-kind="country"] { background: var(--k-country); }
+  .seg[data-kind="brand"] { background: var(--k-brand); }
+  .seg[data-kind="sponsored"] { background: var(--k-sponsored); }
+  .seg[data-kind="special"] { background: var(--k-special); }
+  .note {
+    margin-top: 24px;
+  }
+  td a {
+    text-decoration: none;
+  }
+</style>

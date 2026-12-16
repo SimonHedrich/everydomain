@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import { fmtFull, meta } from "../lib/data";
+
+const t = meta.totals;
+const order = ["iana", "icann", "icann_reports", "registries", "porkbun", "cloudflare", "tranco", "names"];
+const sources = order.filter((k) => meta.sources[k]).map((k) => ({ key: k, ...meta.sources[k] }));
+const what: Record<string, string> = {
+  iana: "Which TLDs exist, their type, manager, country and dates; RDAP and WHOIS servers",
+  icann: "gTLD contracts: operator, delegation and removal dates, brand flag",
+  icann_reports: "Registered domains, adds, deletes and registrars per gTLD",
+  registries: "Registered domains per ccTLD, from each registry (or flagged estimates)",
+  porkbun: "Retail first-year, renewal and transfer prices",
+  cloudflare: "At-cost renewal prices – close to wholesale",
+  tranco: "Sites in the top million per TLD",
+  names: "Availability of sought-after names (RDAP + DNS)",
+};
+---
+
+<Base title="About" description="Where the data on everydomain.space comes from, how it is processed, and its limits.">
+  <header class="wrap page-head">
+    <h1>Sources and method</h1>
+    <p>
+      everydomain.space charts all {fmtFull(t.active)} top-level domains in the root zone from the official
+      records, adds market prices and popularity, and says for every figure where it comes from.
+    </p>
+  </header>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Sources</h2>
+      <p><a href="/data-flow/">See the full data flow</a> – which file feeds which page.</p>
+    </div>
+    <div class="scroll-x">
+      <table class="table">
+        <thead><tr><th>Source</th><th>Provides</th><th>As of</th></tr></thead>
+        <tbody>
+          {sources.map((s) => (
+            <tr>
+              <td>{s.url?.startsWith("http") ? <a href={s.url}>{s.name}</a> : s.name}</td>
+              <td class="muted">{what[s.key]}</td>
+              <td class="data">{s.as_of}</td>
+            </tr>
+          ))}
+          <tr>
+            <td>Curated tables</td>
+            <td class="muted">Parent companies, registry back-ends, ccTLD rules, record sales – one source URL per row (<a href="https://github.com/SimonHedrich/everydomain/tree/main/data/manual">data/manual</a>)</td>
+            <td class="data">by hand</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="two prose-cols">
+      <div class="prose">
+        <h2>Limits</h2>
+        <p>
+          <b>Registrations lag.</b> ICANN publishes registry reports about three months late; ccTLD
+          registries publish when they like, so their dates differ. {t.with_registrations.toLocaleString("en")} of
+          {fmtFull(t.active)} TLDs have a count.
+        </p>
+        <p>
+          <b>Prices are list prices</b> of two registrars, in USD, for one year. Premium names, promotions
+          and other registrars differ. The renewal price is what matters after year one.
+        </p>
+        <p>
+          <b>Availability is a snapshot.</b> Registries answer "not found" for reserved and premium names too,
+          so "not registered" isn't a promise you can buy it at the standard price.
+        </p>
+        <p>
+          <b>Popularity</b> counts domains in the Tranco list; it favours large sites and can be inflated
+          by spam-heavy TLDs.
+        </p>
+      </div>
+      <div class="prose">
+        <h2>The project</h2>
+        <p>
+          A static site rebuilt from a public pipeline: Python fetches and parses the sources, an offline
+          build merges them into one dataset that is committed to git – its history is the price and
+          size history. The site is Astro; the galaxy uses Three.js.
+        </p>
+        <p>
+          Code, data and decisions are open: <a href="https://github.com/SimonHedrich/everydomain">github.com/SimonHedrich/everydomain</a> (MIT).
+          Found a wrong number? Open an issue with a source.
+        </p>
+        <p>No cookies, no tracking, no ads.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px 64px;
+  }
+  .prose h2 {
+    font-size: var(--step-2);
+    margin-bottom: 18px;
+  }
+  .prose p {
+    color: var(--ink-2);
+  }
+  .prose b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>
