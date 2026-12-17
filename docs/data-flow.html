@@ -103,7 +103,7 @@
 <body>
 <header class="top">
   <a class="brand" href="/">every<i>domain</i><b>.space</b></a>
-  <nav><a href="/">Galaxy</a><a href="/explore/">Explore</a><a href="/about/">About</a><a href="https://github.com/SimonHedrich/everydomain">GitHub</a></nav>
+  <nav><a href="/">Overview</a><a href="/explore/">Explore</a><a href="/about/">About</a><a href="https://github.com/SimonHedrich/everydomain">GitHub</a></nav>
 </header>
 
 <main class="wrap">
@@ -232,8 +232,8 @@
 
       <div class="col stage">
         <h3>Dataset (data/out, in git)</h3>
-        <div class="node" data-kind="out" id="o-tlds" data-to="w-galaxy w-explore w-tld w-insights w-countries w-special" tabindex="0"><div class="t">tlds.json</div><div class="m">1 record per TLD · 1.6 MB</div></div>
-        <div class="node" data-kind="out" id="o-ops" data-to="w-ops w-galaxy" tabindex="0"><div class="t">operators.json</div><div class="m">738 operators</div></div>
+        <div class="node" data-kind="out" id="o-tlds" data-to="w-overview w-explore w-tld w-insights w-countries w-special" tabindex="0"><div class="t">tlds.json</div><div class="m">1 record per TLD · 1.6 MB</div></div>
+        <div class="node" data-kind="out" id="o-ops" data-to="w-ops w-overview" tabindex="0"><div class="t">operators.json</div><div class="m">738 operators</div></div>
         <div class="node" data-kind="out" id="o-names" data-to="w-names w-tld" tabindex="0"><div class="t">names.json</div></div>
         <div class="node" data-kind="out" id="o-sales" data-to="w-names w-tld" tabindex="0"><div class="t">sales.json</div></div>
         <div class="node" data-kind="out" id="o-meta" data-to="w-about" tabindex="0"><div class="t">meta.json</div><div class="m">sources, dates, totals</div></div>
@@ -241,7 +241,7 @@
 
       <div class="col stage">
         <h3>Site (Astro, static)</h3>
-        <div class="node" data-kind="out" id="w-galaxy" tabindex="0"><div class="t">Galaxy</div><div class="d">3D network: size, kind, operator clusters.</div></div>
+        <div class="node" data-kind="out" id="w-overview" tabindex="0"><div class="t">Overview</div><div class="d">Packed circles: size by registrations, price or top sites; grouped by category, operator, back-end or access.</div></div>
         <div class="node" data-kind="out" id="w-explore" tabindex="0"><div class="t">Explore</div><div class="d">Sort and filter every TLD.</div></div>
         <div class="node" data-kind="out" id="w-tld" tabindex="0"><div class="t">1,603 TLD pages</div><div class="d">Everything about one ending, with sources.</div></div>
         <div class="node" data-kind="out" id="w-insights" tabindex="0"><div class="t">Insights</div><div class="d">Largest, growth, prices, popularity, timeline.</div></div>
@@ -265,7 +265,7 @@
       <li><div><h3>Made availability honest</h3><p>"Free" is hard to know: registries answer RDAP 404 for reserved and premium names too. So each name is checked twice – RDAP at the registry and NS records in DNS – and every result says which check supports it. Nameservers at a marketplace mean "listed for sale"; anything ambiguous is shown as unsure.</p></div></li>
       <li><div><h3>Curated what has no API</h3><p>ccTLD counts, registration rules, parent companies and record sales were researched by hand into CSV files in <code>data/manual/</code>, every row with a source URL. Aggregator figures (e.g. DomainTools) are flagged as estimates on the site.</p></div></li>
       <li><div><h3>Merged offline</h3><p>The build step has no network access: it merges interim and manual files by TLD, classifies kinds, groups shell companies under parents (Binky Moon and Dog Beach → Identity Digital), derives the back-end from RDAP hosts, computes growth, and writes the dataset with sorted keys so unchanged data gives an unchanged file.</p></div></li>
-      <li><div><h3>Rendered statically</h3><p>Astro renders one page per TLD and per operator at build time; only the galaxy, the explorer, search and two charts run in the browser, and they fetch a slim 200 KB JSON instead of the full dataset. GitHub Actions builds and deploys on every push.</p></div></li>
+      <li><div><h3>Rendered statically</h3><p>Astro renders one page per TLD and per operator at build time; only the overview chart, the explorer, search and two charts run in the browser, and they fetch a slim 200 KB JSON instead of the full dataset; the overview's detail panel loads one small JSON per TLD on click. GitHub Actions builds and deploys on every push.</p></div></li>
     </ol>
   </section>
 

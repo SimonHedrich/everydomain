@@ -1,5 +1,5 @@
 /**
- * /data/tlds.json – slim per-TLD rows for the galaxy, the explorer and search.
+ * /data/tlds.json – slim per-TLD rows for the overview chart, the explorer and search.
  * Built from data/out/tlds.json at build time; ~1,435 active TLDs.
  */
 import type { APIRoute } from "astro";

@@ -59,6 +59,13 @@ export default function Search() {
   const go = (href: string) => {
     window.location.href = href;
   };
+  /** On the overview, a TLD opens in the chart's detail panel; elsewhere, on its page. */
+  const pick = (t: string) => {
+    if (window.location.pathname === "/") {
+      setOpen(false);
+      window.location.hash = t;
+    } else go(`/tld/${t}/`);
+  };
 
   return (
     <>
@@ -106,7 +113,7 @@ export default function Search() {
           {results.tlds.length > 0 && (
             <Command.Group heading={query ? "Top-level domains" : "Largest TLDs"}>
               {results.tlds.map((r) => (
-                <Command.Item key={r.t} value={r.t} onSelect={() => go(`/tld/${r.t}/`)}>
+                <Command.Item key={r.t} value={r.t} onSelect={() => pick(r.t)}>
                   <span className="search-dot" style={{ background: KIND_COLOR[r.k] }} />
                   <span className="search-tld">.{r.l}</span>
                   <span className="search-sub">{r.c ?? r.o}</span>

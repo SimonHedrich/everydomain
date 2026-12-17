@@ -9,7 +9,7 @@ web
 ## Stack
 
 Delegated: Astro (static output, one HTML page per TLD and per operator for search engines)
-with React islands only where the page is interactive (3D network, explorer table, charts,
+with React islands only where the page is interactive (overview chart, explorer table, charts,
 search). Data comes from the committed `data/out/` JSON at build time. Hosted on GitHub Pages
 (`docs/hosting.md`). Reasoning in `docs/decisions.md`.
 
@@ -34,7 +34,7 @@ answer a concrete question ("cheapest ccTLD open to foreigners?") without leavin
 
 Existing TLD sites are tables built from one source each. everydomain combines the official
 records (IANA root zone, ICANN contracts and monthly registry reports) with registrar prices
-and popularity, shows the operator network visually, and documents every number's source
+and popularity, shows who runs what visually, and documents every number's source
 and date in a public, reproducible pipeline.
 
 ## Operating Context
@@ -51,9 +51,9 @@ lag about three months.
 
 ## Brand Commitments
 
-- Name and domain: everydomain.space. "Every" = all of them; ".space" = the galaxy metaphor.
-- The placeholder established a dark night-sky look with a warm gold accent (`#f2c46d`) and
-  1,435 twinkling stars – one per TLD (owner approved the placeholder).
+- Name and domain: everydomain.space. "Every" = all of them; ".space" = room for all of them.
+- A dark night-sky look with a warm gold accent (`#f2c46d`), kept from the approved
+  placeholder.
 
 ## Evidence on Hand
 

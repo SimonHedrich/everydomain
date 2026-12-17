@@ -1,7 +1,7 @@
 ---
 /**
  * Shared page frame: header with navigation and ⌘K search, footer with data date and sources.
- * `bare` drops the content wrapper for full-bleed pages (the galaxy).
+ * `bare` is the full-viewport app frame (the overview chart): no footer, no page scroll.
  */
 import "../styles/global.css";
 import Search from "../components/Search.tsx";
@@ -15,7 +15,7 @@ interface Props {
 const { title, description, bare = false } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-  ["/", "Galaxy"],
+  ["/", "Overview"],
   ["/explore/", "Explore"],
   ["/insights/", "Insights"],
   ["/countries/", "Countries"],
@@ -72,6 +72,7 @@ const canonical = new URL(path, Astro.site);
     <main id="main">
       <slot />
     </main>
+    {!bare && (
     <footer class="foot">
       <div class="wrap foot-inner">
         <p>
@@ -85,6 +86,7 @@ const canonical = new URL(path, Astro.site);
         </p>
       </div>
     </footer>
+    )}
   </body>
 </html>
 
@@ -114,12 +116,9 @@ const canonical = new URL(path, Astro.site);
     backdrop-filter: blur(12px) saturate(1.2);
     border-bottom: 1px solid var(--line);
   }
-  .bare .top {
-    position: fixed;
-    inset: 0 0 auto 0;
-    background: linear-gradient(to bottom, rgb(6 7 11 / 0.96) 55%, rgb(6 7 11 / 0));
-    border-bottom-color: transparent;
-    backdrop-filter: none;
+  :global(body.bare) {
+    height: 100dvh;
+    overflow: hidden;
   }
   .brand {
     font-family: var(--font-display);

@@ -1,5 +1,5 @@
 /**
- * The slim row format of /data/tlds.json, shared by the islands (galaxy, explorer, search).
+ * The slim row format of /data/tlds.json, shared by the islands (overview, explorer, search).
  * Short keys keep the file small; this type is the one place that names them.
  */
 import type { Access, Kind } from "./data";

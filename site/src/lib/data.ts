@@ -114,7 +114,7 @@ export interface Sale {
 
 export const tlds = tldsJson.tlds as unknown as Tld[];
 export const active = tlds.filter((t) => t.status === "active");
-export const operators = operatorsJson.operators as Operator[];
+export const operators = operatorsJson.operators as unknown as Operator[];
 export const meta = metaJson as unknown as {
   as_of: string;
   sources: Record<string, Source>;

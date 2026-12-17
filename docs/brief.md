@@ -22,14 +22,12 @@ explorable view or shows the operator → TLD network.
 
 ## Concept
 
-- **Galaxy (3D):** each TLD a star, size = registrations on a **log scale** (otherwise .com
-  dwarfs everything), colour = type (generic, country, brand, sponsored). TLDs cluster around
-  their parent company; country endings form their own region.
+- **Overview (circle chart):** each TLD a circle, full screen. Size = registrations, price or
+  top sites (area ∝ √value, so .com doesn't dwarf everything; true area on a switch). Colour and
+  grouping = category, operator, back-end or access. Info dots explain each figure.
 - **Click a TLD** → side panel: operator and parent company, country, created, restrictions,
-  registrations, first-year and renewal price, popularity, a short fun fact.
-- **Click a company** → its TLDs light up, the rest dims; sortable list.
-- **Morph:** the same stars rearrange into a chart – price vs. registrations. Shows at a
-  glance who charges a lot for little use.
+  registrations, every price, popularity, sought-after names, record sales, a short fun fact.
+- **Price vs. registrations** scatter on the insights page: who charges a lot for little use.
 - **Table view** with filters and sorting: same data, for phones, accessibility and search
   engines.
 - **One static page per TLD and per company** (~1,450 + ~300) for search engines.

@@ -62,6 +62,25 @@ const backends = new Map<string, number>();
 for (const t of active) if (t.backend) backends.set(t.backend, (backends.get(t.backend) ?? 0) + 1);
 const topBackends = [...backends.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
 const withBackend = [...backends.values()].reduce((a, b) => a + b, 0);
+
+// headline findings (top of the page)
+const t0 = meta.totals;
+const withRegs = active.filter((x) => x.registrations);
+const bySize = [...withRegs].sort((a, b) => b.registrations!.count - a.registrations!.count);
+const com = bySize[0];
+const comShare = com.registrations!.count / t0.registrations;
+const fGrowers = withRegs
+  .filter((x) => x.registrations!.yoy != null && (x.registrations!.count_year_before ?? 0) >= 50_000)
+  .sort((a, b) => b.registrations!.yoy! - a.registrations!.yoy!);
+const priced = active.filter((x) => renewal(x) != null && x.kind !== "brand");
+const priciestOne = [...priced].sort((a, b) => renewal(b)! - renewal(a)!)[0];
+const cheapestOne = [...priced].sort((a, b) => renewal(a)! - renewal(b)!)[0];
+const topOp = operators[0];
+const punchOne = active
+  .filter((x) => x.registrations && x.registrations.count >= 500_000 && x.popularity)
+  .map((x) => ({ t: x, ratio: x.popularity!.top_1000000 / (x.registrations!.count / 1000) }))
+  .sort((a, b) => b.ratio - a.ratio)[0];
+const brands = t0.kinds.brand ?? 0;
 ---
 
 <Base
@@ -74,6 +93,72 @@ const withBackend = [...backends.values()].reduce((a, b) => a + b, 0);
       Size, growth, price and popularity rarely line up. Each chart links through to the TLDs it shows.
     </p>
   </header>
+
+  <section class="wrap findings" aria-labelledby="findings-title">
+    <h2 id="findings-title">What the records say</h2>
+    <ol class="facts">
+      <li>
+        <p class="fact-figure">{fmtPct(comShare).replace("+", "")}</p>
+        <p>
+          of the {fmtCount(t0.registrations)} domains we can count are <a href="/tld/com/">.com</a>:{" "}
+          {fmtCount(com.registrations!.count)} names. The next largest, <a
+            href={`/tld/${bySize[1].tld}/`}>{dot(bySize[1])}</a
+          >, has {fmtCount(bySize[1].registrations!.count)}.
+        </p>
+      </li>
+      <li>
+        <p class="fact-figure">{topOp.tlds.length}</p>
+        <p>
+          TLDs belong to <a href={`/operators/${topOp.slug}/`}>{topOp.name}</a>, hidden behind
+          entity names like “Binky Moon, LLC” and “Dog Beach, LLC”. No one runs more.
+        </p>
+      </li>
+      <li>
+        <p class="fact-figure">{brands}</p>
+        <p>
+          are <a href="/special/#brands">brand TLDs</a> such as .google or .bmw – in the root zone,
+          but closed to everyone except the company that owns them.
+        </p>
+      </li>
+      {
+        fGrowers[0] && (
+          <li>
+            <p class="fact-figure">{fmtPct(fGrowers[0].registrations!.yoy!)}</p>
+            <p>
+              in a year: <a href={`/tld/${fGrowers[0].tld}/`}>{dot(fGrowers[0])}</a> grew fastest among
+              gTLDs with 50k+ names (to {fmtMonth(fGrowers[0].registrations!.as_of)}).
+              <a href="#growth">See all movers</a>.
+            </p>
+          </li>
+        )
+      }
+      <li>
+        <p class="fact-figure">{fmtUsd(renewal(priciestOne)!, 0)}</p>
+        <p>
+          a year renews <a href={`/tld/${priciestOne.tld}/`}>{dot(priciestOne)}</a>, the most expensive
+          public ending. The cheapestOne, <a href={`/tld/${cheapestOne.tld}/`}>{dot(cheapestOne)}</a>, renews
+          for {fmtUsd(renewal(cheapestOne)!)}. Median: {fmtUsd(t0.median_renewal)}.
+        </p>
+      </li>
+      {
+        punchOne && (
+          <li>
+            <p class="fact-figure">{punchOne.ratio.toFixed(1)}</p>
+            <p>
+              top-million sites per thousand registrations make{" "}
+              <a href={`/tld/${punchOne.t.tld}/`}>{dot(punchOne.t)}</a> the ending real projects use most,
+              relative to its size. <a href="#popularity">Popularity vs size</a>.
+            </p>
+          </li>
+        )
+      }
+    </ol>
+    <p class="findings-more">
+      <a href="/explore/">Sort and filter all {t0.active.toLocaleString("en")}</a>
+      <a href="/countries/">Country codes on a map</a>
+      <a href="/names/">Which famous names are still free</a>
+    </p>
+  </section>
 
   <section class="wrap section" id="largest">
     <div class="section-head">
@@ -174,6 +259,53 @@ const withBackend = [...backends.values()].reduce((a, b) => a + b, 0);
 </Base>
 
 <style>
+  .findings {
+    padding-block: clamp(56px, 9vw, 120px);
+  }
+  .findings h2 {
+    font-size: var(--step-3);
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 40px clamp(24px, 4vw, 56px);
+  }
+  .facts li {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+  }
+  .fact-figure {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .facts p:not(.fact-figure) {
+    color: var(--ink-2);
+  }
+  .findings-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: clamp(40px, 6vw, 72px);
+    font-weight: 500;
+  }
+  .findings-more a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .findings-more a::after {
+    content: " →";
+  }
+  .findings-more a:hover {
+    text-decoration: underline;
+  }
+
   .two {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));

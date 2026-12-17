@@ -1,11 +1,11 @@
 # everydomain.space
 
 Every domain ending on the internet – .com, .de, .dev, .ai and the other ~1,430 – as an
-explorable 3D map. Each ending is a star, sized by how many domains are registered under it and
-grouped by the company that runs it. Click one for its owner, prices, restrictions and history;
-click a company to see everything it runs.
+explorable circle chart. Each ending is a circle, sized by registrations, price or top sites and
+grouped and coloured by category, operator, registry back-end or who may register. Click one for
+its owner, prices, popularity, restrictions and history.
 
-Live at **[everydomain.space](https://everydomain.space)**: the galaxy, a sortable explorer of
+Live at **[everydomain.space](https://everydomain.space)**: the overview chart, a sortable explorer of
 every TLD, insights (largest, growth, prices, popularity), country codes on a map, brand and
 retired endings, which sought-after names are still free, and a page per TLD and operator.
 How the data is built: [docs/data-flow.html](docs/data-flow.html). Next:

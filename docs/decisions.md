@@ -1,7 +1,7 @@
 # Decisions
 
 - **Name and domain: everydomain.space.** "Domain" is a word everyone knows ("TLD" is
-  jargon); "every" says the site shows all of them; `.space` fits the galaxy view.
+  jargon); "every" says the site shows all of them; `.space` suggests room for all of them.
 - **Code on GitHub, public, MIT.** Anyone can read how the data is built and reuse it; MIT is
   the least friction for that.
 - **Pipeline in Python with uv.** Fetching and parsing CSV/JSON/HTML is Python's home turf; uv
@@ -44,14 +44,22 @@
 - **"Sponsored" kept as a fixed list.** IANA's 2026 root zone database no longer shows the
   class; the 15 historical sponsored TLDs are a constant in `build.py`.
 - **Frontend: Astro, static, React islands only where interactive.** One prerendered page per
-  TLD (1,603) and operator (738) for search engines and phones; the galaxy, explorer, search
+  TLD (1,603) and operator (738) for search engines and phones; the overview chart, explorer, search
   and two charts hydrate and fetch a slim `/data/tlds.json` (~200 KB) instead of the 1.6 MB
   dataset. Chosen over SvelteKit for zero-JS pages by default.
-- **Libraries:** 3d-force-graph (Three.js) for the galaxy; recharts for interactive charts,
+- **Overview: a packed circle chart, not a 3D galaxy.** The galaxy looked good but hid the
+  figures: star size and position couldn't be read or compared. Circles packed per group
+  (d3-hierarchy `packSiblings`) show size at a glance, label the big ones in place, and let the
+  same 1,435 circles regroup by category, operator, back-end or access. Area follows the square
+  root of the value by default so small TLDs stay visible next to .com; a switch shows true area.
+  SVG, not canvas: 1,435 circles are cheap, and CSS transforms animate the regrouping. Detail
+  loads per TLD on click (`/data/tld/<tld>.json`).
+- **Libraries:** d3-hierarchy + d3-zoom for the overview; Base UI for popovers (info dots),
+  toggle groups and the switch; recharts for interactive charts,
   plain HTML bars for rankings (no JS, readable as text); react-virtuoso for the 1,400-row
   table; cmdk for ⌘K search; d3-geo + world-atlas for the map, rendered to SVG at build time.
 - **Look: a star catalogue.** Night-sky ground, warm ink, gold only for selection; Instrument
   Serif for names, Instrument Sans for UI, JetBrains Mono for figures, all self-hosted. Kind
-  colours validated for colour-vision deficiency. No bloom pass in the galaxy – it greyed the
-  sky and costs phones; the star texture carries its own glow.
+  colours validated for colour-vision deficiency; operator and back-end groups use the dataviz
+  palette's dark steps (order validated on the page background) and always carry a group label.
 - **Node 24** (`site/.nvmrc`); Astro 7 needs ≥ 22.23.
